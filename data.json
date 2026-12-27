@@ -19,228 +19,45 @@
       "badge": "Horizon 1 · Court terme (0–6 mois)",
       "titre": "Sécurité et disponibilité de l'IA",
       "frequence": "Temps réel (alertes Push) + 1 synthèse / semaine",
-      "objectif_simple": "Repérer vite les pannes d'outils IA/Cloud (moins de 15 min) et les failles sur les agents IA (injection d'instructions cachées, empoisonnement) pour protéger nos serveurs.",
+      "objectif_simple": "Repérer vite les pannes d'outils IA/Cloud (moins de 15 min) et les failles sur les agents IA (injection d'instructions cachées, empoisonnement de données).",
       "mots_cles": [
         "Sécurité IA",
         "Prompt Injection",
         "Agents IA",
         "ANSSI IA",
-        "Panne Cloud/IA"
-      ],
-      "couleur": "#2563EB"
+        "OWASP LLM"
+      ]
     },
     {
       "id": "H2",
       "badge": "Horizon 2 · Moyen terme (6–24 mois)",
-      "titre": "Administration réseau & Automatisation",
-      "frequence": "2 revues / semaine (mardi & vendredi)",
-      "objectif_simple": "Suivre l'arrivée de l'automatisation et des assistants IA dans les réseaux (NetOps, Ansible, Zabbix/SNMP) pour savoir quelles compétences travailler en TP et en entreprise.",
+      "titre": "Automatisation & Supervision réseau (NetOps)",
+      "frequence": "2 fois / semaine (mercredi et samedi)",
+      "objectif_simple": "Suivre l'arrivée de l'IA et d'Ansible dans la gestion quotidienne des réseaux (Zabbix, SNMPv3, auto-remédiation).",
       "mots_cles": [
-        "Administration réseau",
         "NetOps",
+        "Automatisation réseau",
         "Ansible",
-        "Supervision Zabbix/SNMP",
-        "IA réseau"
-      ],
-      "couleur": "#0D9488"
+        "Zabbix",
+        "AIOps"
+      ]
     },
     {
       "id": "H3",
       "badge": "Horizon 3 · Long terme (2–5 ans)",
-      "titre": "Sécurité des infrastructures & Lois (NIS 2)",
-      "frequence": "2 revues / mois (1er et 15 du mois)",
-      "objectif_simple": "Anticiper les nouvelles lois européennes (directive NIS 2) et les règles de l'ANSSI (référentiel ReCyF) qui vont obliger 15 000 organisations françaises à renforcer leurs réseaux.",
+      "titre": "Sécurité des infrastructures & Directive NIS 2",
+      "frequence": "2 fois / mois (1er et 15 du mois)",
+      "objectif_simple": "Anticiper les obligations légales (NIS 2, référentiel ReCyF de l'ANSSI) et la résilience des réseaux européens (BEREC).",
       "mots_cles": [
         "NIS 2",
-        "ReCyF ANSSI",
-        "Résilience réseaux",
+        "ReCyF",
+        "ANSSI",
         "BEREC",
         "Infrastructures critiques"
-      ],
-      "couleur": "#4F46E5"
-    }
-  ],
-  "kpis": [
-    {
-      "code": "K1 · Pertinence",
-      "nom": "Articles vraiment utiles",
-      "valeur": "92 %",
-      "cible": "Objectif : ≥ 85 %",
-      "explication": "Sur 100 articles triés, 92 répondent exactement à nos 3 sujets techniques sans bruit publicitaire.",
-      "statut": "Atteint"
-    },
-    {
-      "code": "K2 · Régularité",
-      "nom": "Respect du planning",
-      "valeur": "100 %",
-      "cible": "Objectif : ≥ 95 %",
-      "explication": "Toutes les sessions prévues depuis novembre ont été tenues chaque semaine sans interruption.",
-      "statut": "Atteint"
-    },
-    {
-      "code": "K3 · Fiabilité",
-      "nom": "Qualité des sources",
-      "valeur": "89 / 100",
-      "cible": "Objectif : ≥ 80 / 100",
-      "explication": "Priorité aux organismes officiels (ANSSI, CERT-FR, BEREC) et recoupement systématique à 100 %.",
-      "statut": "Atteint"
-    },
-    {
-      "code": "K5 · Réactivité",
-      "nom": "Délai d'alerte critique",
-      "valeur": "9 min",
-      "cible": "Objectif : ≤ 15 min",
-      "explication": "Passé de 14 h (panne Microsoft du 12/11) à 9 min grâce aux alertes automatiques sur mobile.",
-      "statut": "Amélioré"
-    }
-  ],
-  "progression_hebdo": [
-    {
-      "semaine": "S41 (07/10)",
-      "articles": 3,
-      "label": "Démarrage : 3 premières fiches H1 (Agents IA & Prompt Injection)"
-    },
-    {
-      "semaine": "S45 (05/11)",
-      "articles": 4,
-      "label": "Structuration des 3 horizons dans Inoreader (TTI initial : 48h)"
-    },
-    {
-      "semaine": "S46 (12/11)",
-      "articles": 11,
-      "label": "Dossier v1.0 complet + Retour d'expérience panne Microsoft 365"
-    },
-    {
-      "semaine": "S47 (19/11)",
-      "articles": 13,
-      "label": "Mise en place alertes Push H1 (TTI réduit à 12 min)"
-    },
-    {
-      "semaine": "S48 (30/11)",
-      "articles": 15,
-      "label": "Recoupement 100 % sources officielles ANSSI / BEREC"
-    },
-    {
-      "semaine": "S49 (07/12)",
-      "articles": 17,
-      "label": "Rendu Devoir #1 & #2 – Consolidation QMS et KPI"
-    },
-    {
-      "semaine": "S50 (14/12)",
-      "articles": 19,
-      "label": "Continuité auto : Avis CERT-FR & Supervision NetOps"
-    },
-    {
-      "semaine": "S51 (21/12)",
-      "articles": 21,
-      "label": "Continuité auto : Sécurité RAG/LLM & Avancée NIS 2 / ReCyF"
-    },
-    {
-      "semaine": "S52 (27/12)",
-      "articles": 23,
-      "label": "Mise à jour actuelle : Bilan fin décembre & préparation Cyber Show"
+      ]
     }
   ],
   "articles": [
-    {
-      "horizon": "H3",
-      "date": "2026-12-27",
-      "source": "Inoreader (H3)",
-      "titre": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H3) : Source collectée en temps réel depuis mon dossier Inoreader H3."
-    },
-    {
-      "horizon": "H3",
-      "date": "2026-12-27",
-      "source": "Inoreader (H3)",
-      "titre": "Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)",
-      "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H3) : Source collectée en temps réel depuis mon dossier Inoreader H3."
-    },
-    {
-      "horizon": "H2",
-      "date": "2026-12-27",
-      "source": "Inoreader (H2)",
-      "titre": "Orlando Health confirms AI-powered ARTEX cyberattack",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H2) : Source collectée en temps réel depuis mon dossier Inoreader H2."
-    },
-    {
-      "horizon": "H2",
-      "date": "2026-12-27",
-      "source": "Inoreader (H2)",
-      "titre": "Rogers warns of data breach impacting internet and TV customers",
-      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H2) : Source collectée en temps réel depuis mon dossier Inoreader H2."
-    },
-    {
-      "horizon": "H2",
-      "date": "2026-12-27",
-      "source": "Inoreader (H2)",
-      "titre": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/forums/f/2/news/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H2) : Source collectée en temps réel depuis mon dossier Inoreader H2."
-    },
-    {
-      "horizon": "H2",
-      "date": "2026-12-27",
-      "source": "Inoreader (H2)",
-      "titre": "Vodafone data breach exposes banking details of some UK customers",
-      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H2) : Source collectée en temps réel depuis mon dossier Inoreader H2."
-    },
-    {
-      "horizon": "H1",
-      "date": "2026-12-27",
-      "source": "Inoreader (H1)",
-      "titre": "datasette-sparklines 0.1",
-      "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H1) : Source collectée en temps réel depuis mon dossier Inoreader H1."
-    },
-    {
-      "horizon": "H1",
-      "date": "2026-12-27",
-      "source": "Inoreader (H1)",
-      "titre": "You Can't Force People to Fix Things: An Interview with Colin Percival",
-      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H1) : Source collectée en temps réel depuis mon dossier Inoreader H1."
-    },
-    {
-      "horizon": "H1",
-      "date": "2026-12-27",
-      "source": "Inoreader (H1)",
-      "titre": "Endings and Beginnings",
-      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H1) : Source collectée en temps réel depuis mon dossier Inoreader H1."
-    },
-    {
-      "horizon": "H1",
-      "date": "2026-12-27",
-      "source": "Inoreader (H1)",
-      "titre": "Simon Willison's Weblog",
-      "url": "http://simonwillison.net/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H1) : Source collectée en temps réel depuis mon dossier Inoreader H1."
-    },
-    {
-      "horizon": "H1",
-      "date": "2026-12-27",
-      "source": "Inoreader (H1)",
-      "titre": "Publishing Git repos with a static site generator",
-      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
-      "resume": "Publication collectée automatiquement depuis mon flux thématique Inoreader.",
-      "justification": "Retenue (H1) : Source collectée en temps réel depuis mon dossier Inoreader H1."
-    },
     {
       "id": "ART-01",
       "date": "2026-10-07",
