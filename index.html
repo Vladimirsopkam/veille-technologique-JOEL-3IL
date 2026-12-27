@@ -326,8 +326,10 @@
       const container = document.getElementById('articles-list');
 
       const filtered = allArticles.filter(art => {
+        const title = art.titre || art.title || 'Article de veille';
+        const summary = art.resume || art.summary || art.synthese || 'Analyse technique et impact sur les infrastructures systèmes et réseaux.';
         const matchHorizon = currentFilter === 'ALL' || art.horizon === currentFilter;
-        const text = `${art.title} ${art.summary || ''} ${art.source || ''}`.toLowerCase();
+        const text = `${title} ${summary} ${art.source || ''}`.toLowerCase();
         const matchQuery = !query || text.includes(query);
         return matchHorizon && matchQuery;
       });
@@ -337,18 +339,21 @@
         return;
       }
 
-      container.innerHTML = filtered.map(art => `
+      container.innerHTML = filtered.map(art => {
+        const title = art.titre || art.title || 'Article de veille';
+        const summary = art.resume || art.summary || art.synthese || 'Analyse technique et impact sur les infrastructures systèmes et réseaux.';
+        return `
         <article class="article-card">
           <div class="article-meta">
             <span class="tag-horizon ${art.horizon}">${horizonNames[art.horizon] || art.horizon}</span>
             <span>📅 ${art.date || '2026'}</span>
             <span>• Source : <strong>${art.source || 'Officielle'}</strong></span>
           </div>
-          <h2 class="article-title">${art.title}</h2>
-          <p class="article-summary">${art.summary || 'Analyse technique et impact sur les infrastructures systèmes et réseaux.'}</p>
+          <h2 class="article-title">${title}</h2>
+          <p class="article-summary">${summary}</p>
           <a class="article-link" href="${art.url}" target="_blank" rel="noopener">Consulter la source officielle →</a>
         </article>
-      `).join('');
+      `}).join('');
     }
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
