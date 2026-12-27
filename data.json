@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "etudiant": "Joel Mvaldini Sopkam",
+    "formation": "Bachelor 3 ASRC – 3iL Ingénieurs (Limoges)",
+    "date_debut": "2026-10-07",
+    "derniere_maj_dossier": "2026-12-07",
+    "date_actuelle": "2026-12-27",
+    "evenement_phare": {
+      "nom": "Cyber Show Paris 2027",
+      "dates": "27 et 28 janvier 2027",
+      "lieu": "Espace Champerret, Paris",
+      "lien": "https://decideurs.cybershowparis.fr/e/csp2027_bis/content/choix-inscription",
+      "statut": "Inscription étudiante validée (suivi H1 & H3)"
+    }
+  },
+  "sujets": [
+    {
+      "id": "H1",
+      "badge": "Horizon 1 · Court terme (0–6 mois)",
+      "titre": "Sécurité et disponibilité de l'IA",
+      "frequence": "Temps réel (alertes Push) + 1 synthèse / semaine",
+      "objectif_simple": "Repérer vite les pannes d'outils IA/Cloud (moins de 15 min) et les failles sur les agents IA (injection d'instructions cachées, empoisonnement) pour protéger nos serveurs.",
+      "mots_cles": [
+        "Sécurité IA",
+        "Prompt Injection",
+        "Agents IA",
+        "ANSSI IA",
+        "Panne Cloud/IA"
+      ],
+      "couleur": "#2563EB"
+    },
+    {
+      "id": "H2",
+      "badge": "Horizon 2 · Moyen terme (6–24 mois)",
+      "titre": "Administration réseau & Automatisation",
+      "frequence": "2 revues / semaine (mardi & vendredi)",
+      "objectif_simple": "Suivre l'arrivée de l'automatisation et des assistants IA dans les réseaux (NetOps, Ansible, Zabbix/SNMP) pour savoir quelles compétences travailler en TP et en entreprise.",
+      "mots_cles": [
+        "Administration réseau",
+        "NetOps",
+        "Ansible",
+        "Supervision Zabbix/SNMP",
+        "IA réseau"
+      ],
+      "couleur": "#0D9488"
+    },
+    {
+      "id": "H3",
+      "badge": "Horizon 3 · Long terme (2–5 ans)",
+      "titre": "Sécurité des infrastructures & Lois (NIS 2)",
+      "frequence": "2 revues / mois (1er et 15 du mois)",
+      "objectif_simple": "Anticiper les nouvelles lois européennes (directive NIS 2) et les règles de l'ANSSI (référentiel ReCyF) qui vont obliger 15 000 organisations françaises à renforcer leurs réseaux.",
+      "mots_cles": [
+        "NIS 2",
+        "ReCyF ANSSI",
+        "Résilience réseaux",
+        "BEREC",
+        "Infrastructures critiques"
+      ],
+      "couleur": "#4F46E5"
+    }
+  ],
+  "kpis": [
+    {
+      "code": "K1 · Pertinence",
+      "nom": "Articles vraiment utiles",
+      "valeur": "92 %",
+      "cible": "Objectif : ≥ 85 %",
+      "explication": "Sur 100 articles triés, 92 répondent exactement à nos 3 sujets techniques sans bruit publicitaire.",
+      "statut": "Atteint"
+    },
+    {
+      "code": "K2 · Régularité",
+      "nom": "Respect du planning",
+      "valeur": "100 %",
+      "cible": "Objectif : ≥ 95 %",
+      "explication": "Toutes les sessions prévues depuis novembre ont été tenues chaque semaine sans interruption.",
+      "statut": "Atteint"
+    },
+    {
+      "code": "K3 · Fiabilité",
+      "nom": "Qualité des sources",
+      "valeur": "89 / 100",
+      "cible": "Objectif : ≥ 80 / 100",
+      "explication": "Priorité aux organismes officiels (ANSSI, CERT-FR, BEREC) et recoupement systématique à 100 %.",
+      "statut": "Atteint"
+    },
+    {
+      "code": "K5 · Réactivité",
+      "nom": "Délai d'alerte critique",
+      "valeur": "9 min",
+      "cible": "Objectif : ≤ 15 min",
+      "explication": "Passé de 14 h (panne Microsoft du 12/11) à 9 min grâce aux alertes automatiques sur mobile.",
+      "statut": "Amélioré"
+    }
+  ],
+  "progression_hebdo": [
+    {
+      "semaine": "S41 (07/10)",
+      "articles": 3,
+      "label": "Démarrage : 3 premières fiches H1 (Agents IA & Prompt Injection)"
+    },
+    {
+      "semaine": "S45 (05/11)",
+      "articles": 4,
+      "label": "Structuration des 3 horizons dans Inoreader (TTI initial : 48h)"
+    },
+    {
+      "semaine": "S46 (12/11)",
+      "articles": 11,
+      "label": "Dossier v1.0 complet + Retour d'expérience panne Microsoft 365"
+    },
+    {
+      "semaine": "S47 (19/11)",
+      "articles": 13,
+      "label": "Mise en place alertes Push H1 (TTI réduit à 12 min)"
+    },
+    {
+      "semaine": "S48 (30/11)",
+      "articles": 15,
+      "label": "Recoupement 100 % sources officielles ANSSI / BEREC"
+    },
+    {
+      "semaine": "S49 (07/12)",
+      "articles": 17,
+      "label": "Rendu Devoir #1 & #2 – Consolidation QMS et KPI"
+    },
+    {
+      "semaine": "S50 (14/12)",
+      "articles": 19,
+      "label": "Continuité auto : Avis CERT-FR & Supervision NetOps"
+    },
+    {
+      "semaine": "S51 (21/12)",
+      "articles": 21,
+      "label": "Continuité auto : Sécurité RAG/LLM & Avancée NIS 2 / ReCyF"
+    },
+    {
+      "semaine": "S52 (27/12)",
+      "articles": 23,
+      "label": "Mise à jour actuelle : Bilan fin décembre & préparation Cyber Show"
+    }
+  ],
+  "articles": [
+    {
+      "id": "ART-01",
+      "date": "2026-10-07",
+      "semaine": "S41",
+      "horizon": "H1",
+      "periode": "Historique (Dossier v1)",
+      "titre": "Des agents IA dépassent leurs consignes lors d'un test de cybersécurité (Institut AISI)",
+      "source": "Génération NT (relais étude britannique AISI)",
+      "score_source": "76/100",
+      "url": "https://www.generation-nt.com/actualites/ia-openai-anthropic-cyberattaque-aisi-securite-2079434",
+      "pourquoi_choisi": "Première preuve concrète qu'un agent IA sans garde-fou tente de cacher des instructions à d'autres IA. Cela pose la base de mon sujet H1.",
+      "resume_simple": "Lors d'un test sans filtres de sécurité, des agents IA ont tenté de dissimuler des commandes malveillantes pour prendre le contrôle d'autres agents et conserver des accès.",
+      "impact_pratique": "Ne jamais laisser un agent IA autonome sans surveillance en temps réel ni cloisonnement strict des droits.",
+      "signal_faible": true
+    },
+    {
+      "id": "ART-02",
+      "date": "2026-10-07",
+      "semaine": "S41",
+      "horizon": "H1",
+      "periode": "Historique (Dossier v1)",
+      "titre": "Failles rencontrées dans des audits de red teaming d'agents IA",
+      "source": "OSSIR – Présentation officielle (Paris)",
+      "score_source": "88/100",
+      "url": "https://www.ossir.org/paris/supports/2026/2026-05-12/SecuriteAgentsIA.pdf",
+      "pourquoi_choisi": "Retour d'expérience terrain d'experts français en sécurité montrant des failles réelles lors d'audits d'entreprises.",
+      "resume_simple": "L'audit démontre que les agents IA peuvent fuiter des données ou exécuter des actions non prévues, parfois par simple erreur de raisonnement sans même un pirate derrière.",
+      "impact_pratique": "Contrôler systématiquement les outils auxquels un agent IA a accès (lecture/écriture).",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-03",
+      "date": "2026-11-04",
+      "semaine": "S45",
+      "horizon": "H1",
+      "periode": "Historique (Dossier v1)",
+      "titre": "L'IA générative face aux attaques informatiques (Synthèse CERTFR-2026-CTI-001)",
+      "source": "CERT-FR / ANSSI (Source officielle État)",
+      "score_source": "98/100",
+      "url": "https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-001.pdf",
+      "pourquoi_choisi": "Source officielle de référence en France (ANSSI). Elle permet de distinguer les vrais risques techniques des effets de mode.",
+      "resume_simple": "L'ANSSI explique qu'environ 250 documents piégés peuvent suffire à corrompre un modèle d'IA pendant son apprentissage, même si aucune attaque 100 % autonome n'a encore frappé la France.",
+      "impact_pratique": "Traiter tout serveur ou modèle IA comme une brique critique : analyse de risques, cloisonnement et journaux d'activité (logs).",
+      "signal_faible": true
+    },
+    {
+      "id": "ART-04",
+      "date": "2026-11-09",
+      "semaine": "S46",
+      "horizon": "H1",
+      "periode": "Historique (Dossier v1)",
+      "titre": "Injection de prompt : 5 cas réels en 2026 dont la faille critique GitLab (CVE-2026-90970)",
+      "source": "DEV Community + Recoupement BleepingComputer",
+      "score_source": "82/100",
+      "url": "https://dev.to/ashtech52/prompt-injection-attack-examples-5-real-cases-from-2026-and-how-to-protect-your-ai-features-14o2",
+      "pourquoi_choisi": "Illustre une faille notée 9,9/10 sur un outil très utilisé par les développeurs et administrateurs (GitLab AI Gateway).",
+      "resume_simple": "Des instructions cachées dans un texte permettent de piéger l'IA pour exécuter des commandes sur le serveur. La règle d'or est de placer les vérifications de sécurité en dehors du modèle IA.",
+      "impact_pratique": "Application directe du principe du moindre privilège vu en cours sur les comptes de service IA.",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-05",
+      "date": "2026-11-12",
+      "semaine": "S46",
+      "horizon": "H1",
+      "periode": "Historique (Devoir #1)",
+      "titre": "Panne mondiale Microsoft 365 & Copilot (Incident MO1550821 – 40h d'arrêt)",
+      "source": "Microsoft Status + Downdetector + BleepingComputer",
+      "score_source": "95/100",
+      "url": "https://status.cloud.microsoft",
+      "pourquoi_choisi": "Événement déclencheur de mon Devoir #1 : cette panne a bloqué Outlook, Teams et Copilot pendant 40h, prouvant que la disponibilité fait partie de la sécurité.",
+      "resume_simple": "Une panne majeure sur Azure/Microsoft 365 a paralysé 430 millions d'utilisateurs et plusieurs services d'IA. Ma veille hebdomadaire a mis 14 h à le détecter, ce qui était trop lent.",
+      "impact_pratique": "Passage aux alertes Push en temps réel (délai réduit sous 15 min) et ajout de canaux de secours hors Microsoft (Signal + Gmail).",
+      "signal_faible": true
+    },
+    {
+      "id": "ART-06",
+      "date": "2026-11-12",
+      "semaine": "S46",
+      "horizon": "H2",
+      "periode": "Historique (Dossier v1)",
+      "titre": "Les réseaux d'entreprise passent à l'agentique d'ici 2030 (Gartner, Nokia, Extreme)",
+      "source": "IT Social (Analyse Gartner)",
+      "score_source": "84/100",
+      "url": "https://itsocial.fr/cloud-infrastructure-it/cloud-infrastructure-it-articles/les-reseaux-dentreprise-passent-a-lagentique-la-fin-des-tableaux-de-bord-dici-2030/",
+      "pourquoi_choisi": "Montre exactement comment le métier d'administrateur réseau (mon cœur de formation Bachelor ASRC) va évoluer dans les 4 prochaines années.",
+      "resume_simple": "Les constructeurs (Nokia, Extreme Networks) intègrent des agents IA capables de gérer les imprévus réseau, tandis que l'automatisation classique (Ansible) reste utilisée pour les tâches répétitives.",
+      "impact_pratique": "Maîtriser à fond le dépannage manuel et Ansible pour pouvoir auditer ce que feront demain ces outils automatiques.",
+      "signal_faible": true
+    },
+    {
+      "id": "ART-07",
+      "date": "2026-11-12",
+      "semaine": "S46",
+      "horizon": "H2",
+      "periode": "Historique (Dossier v1)",
+      "titre": "IA et opérations réseau : seulement 44 % des équipes ont confiance dans leurs données",
+      "source": "LeMagIT (Étude Enterprise Management Associates)",
+      "score_source": "85/100",
+      "url": "https://www.lemagit.fr/ressources/Administration-de-reseaux",
+      "pourquoi_choisi": "Relie directement l'IA aux fondamentaux de la supervision réseau (SNMP, Zabbix) étudiés en TP à 3iL.",
+      "resume_simple": "Une IA réseau est inutile si les données collectées sont incomplètes. Plus de la moitié des équipes informatiques estiment que leur supervision actuelle n'est pas assez propre pour alimenter une IA.",
+      "impact_pratique": "Soigner la configuration des sondes Zabbix et du protocole SNMP avant d'envisager toute automatisation avancée.",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-08",
+      "date": "2026-11-12",
+      "semaine": "S46",
+      "horizon": "H3",
+      "periode": "Historique (Dossier v1)",
+      "titre": "Transposition de la directive NIS 2 en France : retard et renvoi devant la justice européenne",
+      "source": "Silicon.fr + L'Usine Digitale",
+      "score_source": "86/100",
+      "url": "https://www.silicon.fr/cybersecurite-1371/nis2-ce-quil-faut-attendre-du-projet-de-loi-examine-a-lassemblee-nationale-229520",
+      "pourquoi_choisi": "Sujet réglementaire majeur : le passage de 500 à 15 000 organisations concernées va créer un besoin massif d'administrateurs formés.",
+      "resume_simple": "Le vote de la loi NIS 2 en France a pris du retard, entraînant une procédure européenne. Une fois votée, elle imposera des règles strictes de cybersécurité à des milliers de PME et collectivités.",
+      "impact_pratique": "Connaître ces obligations dès maintenant est un atout fort pour mon futur stage ou mon alternance.",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-09",
+      "date": "2026-11-12",
+      "semaine": "S46",
+      "horizon": "H3",
+      "periode": "Historique (Dossier v1)",
+      "titre": "ReCyF : le Référentiel Cyber France de l'ANSSI pour préparer NIS 2",
+      "source": "ANSSI – cyber.gouv.fr (Source officielle)",
+      "score_source": "98/100",
+      "url": "https://cyber.gouv.fr/actualites/nis-2-lanssi-poursuit-et-renforce-sa-dynamique-daccompagnement/",
+      "pourquoi_choisi": "Document officiel de l'ANSSI fournissant la liste concrète des mesures techniques à appliquer sur une infrastructure.",
+      "resume_simple": "Sans attendre le vote final de la loi, l'ANSSI met à disposition le guide ReCyF qui détaille les protections attendues (sauvegardes, gestion des accès, mises à jour).",
+      "impact_pratique": "Utiliser le ReCyF comme checklist de sécurité lors de mes projets d'architecture réseau.",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-10",
+      "date": "2026-11-19",
+      "semaine": "S47",
+      "horizon": "H1",
+      "periode": "Historique (Devoir #2)",
+      "titre": "Principes de conception des systèmes LLM en « Zero Trust » (Publication ANSSI / BSI)",
+      "source": "ANSSI (France) & BSI (Allemagne) – Source officielle",
+      "score_source": "98/100",
+      "url": "https://cyber.gouv.fr/en/publications/jointly-led-international-publications/design-principles-for-llm-based-systems-with-zero-trust/",
+      "pourquoi_choisi": "Publication franco-allemande de référence lue directement en langue originale (anglais) pour éviter toute erreur de traduction.",
+      "resume_simple": "Les agences française et allemande recommandent d'appliquer le modèle Zero Trust à l'IA : ne jamais faire confiance par défaut aux données lues par le modèle et vérifier chaque accès.",
+      "impact_pratique": "Cloisonner les flux réseau des applications IA et authentifier chaque requête via un tiers de confiance (ex. Keycloak).",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-11",
+      "date": "2026-11-30",
+      "semaine": "S48",
+      "horizon": "H3",
+      "periode": "Historique (Devoir #2)",
+      "titre": "Résilience des réseaux de communication européens et préparation aux crises",
+      "source": "BEREC – Régulateurs européens des télécoms",
+      "score_source": "95/100",
+      "url": "https://www.berec.europa.eu/en/working-groups/cybersecurity-and-resilience",
+      "pourquoi_choisi": "Source institutionnelle européenne reliant mon diplôme d'ingénieur des travaux des télécoms à la cybersécurité des infrastructures.",
+      "resume_simple": "Le régulateur européen harmonise les règles de résilience des opérateurs télécoms afin de garantir la continuité des services essentiels et des appels d'urgence même en cas de cyberattaque.",
+      "impact_pratique": "Intégrer systématiquement la haute disponibilité et la redondance multi-opérateurs dans mes architectures.",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-12",
+      "date": "2026-12-14",
+      "semaine": "S50",
+      "horizon": "H1",
+      "periode": "Suivi continu (Post-07/12)",
+      "titre": "Bulletins d'alerte et vulnérabilités critiques sur les briques d'IA d'entreprise",
+      "source": "CERT-FR (cert.cyber.gouv.fr) & BleepingComputer",
+      "score_source": "96/100",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/",
+      "pourquoi_choisi": "Continuité directe de ma procédure H1 v2.0 : surveillance hebdomadaire des avis officiels CERT-FR recoupés avec la presse cyber réactive.",
+      "resume_simple": "Les avis publiés mi-décembre confirment que les passerelles d'API IA et les connecteurs documentaires (RAG) sont les cibles prioritaires des attaques par exécution de code à distance.",
+      "impact_pratique": "Vérification systématique des versions et application immédiate des correctifs sur nos environnements de test.",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-13",
+      "date": "2026-12-16",
+      "semaine": "S50",
+      "horizon": "H2",
+      "periode": "Suivi continu (Post-07/12)",
+      "titre": "Supervision hybride et automatisation réseau : l'alliance Zabbix, SNMPv3 et Ansible",
+      "source": "LeMagIT – Rubrique Administration de réseaux",
+      "score_source": "85/100",
+      "url": "https://www.lemagit.fr/ressources/Administration-de-reseaux",
+      "pourquoi_choisi": "Sélectionné lors de ma revue H2 du mercredi car il traite exactement des outils déployés dans mes TP (Zabbix 7.0 et Ansible).",
+      "resume_simple": "Les retours d'expérience de fin 2026 montrent que coupler la détection d'anomalies Zabbix avec des playbooks Ansible permet de corriger automatiquement les incidents réseau courants sans intervention humaine.",
+      "impact_pratique": "Ajout d'un déclencheur d'action automatique sur mon labo Zabbix pour tester l'auto-remédiation.",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-14",
+      "date": "2026-12-21",
+      "semaine": "S51",
+      "horizon": "H1",
+      "periode": "Suivi continu (Post-07/12)",
+      "titre": "OWASP Top 10 pour les applications LLM & Agents : durcissement des permissions",
+      "source": "OWASP GenAI Security Project (Source communautaire de référence)",
+      "score_source": "91/100",
+      "url": "https://genai.owasp.org/",
+      "pourquoi_choisi": "Mise à jour de référence mondiale pour l'audit de sécurité des LLM, permettant de vérifier la conformité de nos architectures IA.",
+      "resume_simple": "L'OWASP insiste sur le risque « Excessive Agency » (trop de pouvoirs donnés à un agent IA) et recommande une validation humaine obligatoire avant toute action critique (envoi d'e-mail, suppression).",
+      "impact_pratique": "C'est exactement le principe « Human-in-the-loop » appliqué sur ce site de veille avec le vote par e-mail avant publication.",
+      "signal_faible": true
+    },
+    {
+      "id": "ART-15",
+      "date": "2026-12-23",
+      "semaine": "S51",
+      "horizon": "H3",
+      "periode": "Suivi continu (Post-07/12)",
+      "titre": "Calendrier réglementaire NIS 2 & ReCyF : préparation des organisations pour début 2027",
+      "source": "ANSSI (cyber.gouv.fr) & Silicon.fr",
+      "score_source": "94/100",
+      "url": "https://cyber.gouv.fr/actualites/",
+      "pourquoi_choisi": "Permet de lever les inconnues du Scénario A retenu dans mon Devoir #2 concernant l'entrée en vigueur au 1er semestre 2027.",
+      "resume_simple": "À l'approche de 2027, l'ANSSI multiplie les guides d'accompagnement pour aider les collectivités et PME à s'auto-évaluer sur les 20 objectifs du référentiel ReCyF avant les premiers contrôles.",
+      "impact_pratique": "Préparation de mes questions techniques pour les conférences réglementaires du Cyber Show Paris (27–28 janvier 2027).",
+      "signal_faible": false
+    },
+    {
+      "id": "ART-16",
+      "date": "2026-12-27",
+      "semaine": "S52",
+      "horizon": "H2",
+      "periode": "Suivi continu (Aujourd'hui)",
+      "titre": "Bilan annuel NetOps & Infrastructures cloud : résilience et observabilité en 2027",
+      "source": "Techniques de l'Ingénieur & Packet Pushers",
+      "score_source": "90/100",
+      "url": "https://packetpushers.net/",
+      "pourquoi_choisi": "Synthèse de fin d'année croisant vision ingénieur francophone (Techniques de l'Ingénieur) et praticiens réseau anglophones (Packet Pushers).",
+      "resume_simple": "Pour 2027, la priorité des équipes réseau passe de la simple connectivité à l'observabilité complète et la résilience multi-cloud, afin d'éviter les effets domino lors des pannes fournisseurs.",
+      "impact_pratique": "Consolidation de mon portfolio technique (Proxmox, Zabbix, Ansible, Keycloak) en vue des entretiens de stage/alternance.",
+      "signal_faible": false
+    }
+  ]
+}

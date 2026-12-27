@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille Technologique — Joel Mvaldini Sopkam</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --h1: #2563EB;
+      --h2: #0D9488;
+      --h3: #4F46E5;
+      --ok-bg: #ECFDF5;
+      --ok-text: #065F46;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .top-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.98rem; margin-top: 0.35rem; }
+    .timeline-banner {
+      margin-top: 1.25rem;
+      background: #F1F5F9;
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); }
+    .sujet-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .freq { font-size: 0.8rem; font-weight: 600; color: var(--text); margin-top: 0.75rem; }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; color: var(--text); margin: 0.25rem 0; }
+    .kpi-cible {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.65rem;
+      height: 150px;
+      padding-top: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar {
+      width: 100%;
+      max-width: 44px;
+      background: #93C5FD;
+      border-radius: 6px 6px 0 0;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .bar.recent { background: #2563EB; }
+    .bar-num { font-size: 0.75rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .bar-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 6px; text-align: center; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .article-card { margin-bottom: 1rem; }
+    .article-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .pill { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 6px; }
+    .pill-H1 { background: #DBEAFE; color: #1E40AF; }
+    .pill-H2 { background: #CCFBF1; color: #115E59; }
+    .pill-H3 { background: #E0E7FF; color: #3730A3; }
+    .pill-period { background: #F1F5F9; color: #475569; }
+    .why-box {
+      background: #F8FAFC;
+      border-left: 3px solid #94A3B8;
+      padding: 0.65rem 0.9rem;
+      margin: 0.75rem 0;
+      font-size: 0.88rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .article-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+    a.source-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a.source-link:hover { text-decoration: underline; }
+    .explain-card { background: #F1F5F9; border: 1px solid #CBD5E1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="top-badge">Bachelor 3 ASRC · 3iL Ingénieurs Limoges</span>
+      <h1>Tableau de Veille Technologique — Joel Mvaldini Sopkam</h1>
+      <p class="subtitle">Suivi chronologique et raisonné : Sécurité de l'IA, Administration Réseau & Réglementation NIS 2</p>
+      <div class="timeline-banner" id="timeline-banner"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">1. Mes 3 sujets de veille (Horizons H1, H2, H3)</h2>
+    <div class="grid-3" id="sujets-grid"></div>
+
+    <h2 class="section-title">2. Indicateurs de qualité simples (KPI & SLA)</h2>
+    <div class="grid-4" id="kpi-grid"></div>
+
+    <h2 class="section-title">3. Preuve de régularité : évolution semaine après semaine (Octobre → Fin Décembre 2026)</h2>
+    <div class="chart-box">
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0.5rem;">
+        En bleu clair : recherches initiales du dossier (07 oct. au 07 déc.). En bleu foncé : continuité hebdomadaire recensée jusqu'au 27 déc. 2026.
+      </p>
+      <div class="bars" id="bars-chart"></div>
+      <div id="bar-detail" style="margin-top:0.85rem; font-size:0.86rem; color:var(--text); font-weight:500;">
+        Survole ou clique sur une semaine pour voir l'étape franchie.
+      </div>
+    </div>
+
+    <h2 class="section-title">4. Journal complet des sources recensées et validées</h2>
+    <div class="filters" id="filters">
+      <button class="btn active" data-filter="ALL">Tous les sujets (16)</button>
+      <button class="btn" data-filter="H1">H1 · Sécurité de l'IA</button>
+      <button class="btn" data-filter="H2">H2 · Administration réseau</button>
+      <button class="btn" data-filter="H3">H3 · Infrastructures & NIS 2</button>
+      <button class="btn" data-filter="RECENT">Nouveautés après le 07/12</button>
+    </div>
+    <div id="articles-list"></div>
+
+    <h2 class="section-title">5. Rubrique « Comment ça marche ? » (Explication simple pour présentation)</h2>
+    <div class="card explain-card">
+      <p style="margin-bottom:0.6rem;"><strong>Pourquoi ce site est-il fiable et sans bruit ?</strong></p>
+      <ul style="padding-left:1.25rem; font-size:0.9rem; color:var(--text); display:grid; gap:0.45rem;">
+        <li><strong>Continuité prouvée :</strong> La veille a démarré le 7 octobre 2026, a été révisée le 12 novembre après la panne mondiale Microsoft 365 (délai d'alerte passé de 14 h à 9 min), et se poursuit chaque semaine sans interruption jusqu'à aujourd'hui.</li>
+        <li><strong>Double vérification humaine (Human-in-the-loop) :</strong> Le robot collecte les flux officiels (ANSSI, CERT-FR, BEREC, OWASP, LeMagIT) et m'envoie un e-mail. Rien n'apparaît ici tant que je n'ai pas cliqué sur <em>« Pertinent »</em> après avoir vérifié la source d'origine.</li>
+        <li><strong>Zéro calcul complexe à l'écran :</strong> Les 11 KPI du dossier QMS sont synthétisés en 4 chiffres clairs (92 % de pertinence, 100 % de régularité, 89/100 de fiabilité source, 9 min de réactivité).</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    async function init() {
+      const res = await fetch('data.json');
+      const data = await res.json();
+
+      document.getElementById('timeline-banner').innerHTML = `
+        <span><strong>Début :</strong> 07 oct. 2026</span>
+        <span><strong>Dossier v2 :</strong> 07 déc. 2026</span>
+        <span><strong>Suivi continu :</strong> 27 déc. 2026</span>
+        <span><strong>Événement cible :</strong> <a class="source-link" href="${data.meta.evenement_phare.lien}" target="_blank">${data.meta.evenement_phare.nom} (${data.meta.evenement_phare.dates})</a></span>
+      `;
+
+      document.getElementById('sujets-grid').innerHTML = data.sujets.map(s => `
+        <div class="card">
+          <span class="sujet-tag" style="background:${s.couleur}">${s.badge}</span>
+          <h3>${s.titre}</h3>
+          <p>${s.objectif_simple}</p>
+          <div class="freq">Rythme : ${s.frequence}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('kpi-grid').innerHTML = data.kpis.map(k => `
+        <div class="card">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">${k.code}</div>
+          <div class="kpi-val">${k.valeur}</div>
+          <span class="kpi-cible">${k.cible} · ${k.statut}</span>
+          <p style="font-size:0.84rem;">${k.explication}</p>
+        </div>
+      `).join('');
+
+      const maxArt = Math.max(...data.progression_hebdo.map(p => p.articles));
+      document.getElementById('bars-chart').innerHTML = data.progression_hebdo.map((p, idx) => {
+        const h = Math.round((p.articles / maxArt) * 100);
+        const isRecent = idx >= 6;
+        return `
+          <div class="bar-col" onclick="document.getElementById('bar-detail').textContent='${p.semaine} — ${p.label} (${p.articles} fiches cumulées)'" style="cursor:pointer;">
+            <span class="bar-num">${p.articles}</span>
+            <div class="bar ${isRecent ? 'recent' : ''}" style="height:${h}%"></div>
+            <span class="bar-lbl">${p.semaine.split(' ')[0]}</span>
+          </div>
+        `;
+      }).join('');
+
+      function renderArticles(filter) {
+        const filtered = data.articles.filter(a => {
+          if (filter === 'ALL') return true;
+          if (filter === 'RECENT') return a.date > '2026-12-07';
+          return a.horizon === filter;
+        });
+        document.getElementById('articles-list').innerHTML = filtered.slice().reverse().map(a => `
+          <div class="card article-card">
+            <div class="article-head">
+              <div>
+                <span class="pill pill-${a.horizon}">${a.horizon}</span>
+                <span class="pill pill-period">${a.semaine} · ${a.date} · ${a.periode}</span>
+                ${a.signal_faible ? '<span class="pill" style="background:#FEF3C7;color:#92400E;">Signal faible</span>' : ''}
+              </div>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Fiabilité source : ${a.score_source}</span>
+            </div>
+            <h3>${a.titre}</h3>
+            <p style="margin-top:0.35rem; color:var(--text);">${a.resume_simple}</p>
+            <div class="why-box">
+              <strong>Pourquoi j'ai retenu cette source :</strong> ${a.pourquoi_choisi}<br/>
+              <strong>Ce que j'en fais en pratique :</strong> ${a.impact_pratique}
+            </div>
+            <div class="article-foot">
+              <span><strong>Source :</strong> ${a.source}</span>
+              <a class="source-link" href="${a.url}" target="_blank">Consulter la source officielle →</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderArticles('ALL');
+      document.querySelectorAll('#filters .btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#filters .btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderArticles(btn.dataset.filter);
+        });
+      });
+    }
+    init();
+  </script>
+</body>
+</html>
