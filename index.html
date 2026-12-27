@@ -38,7 +38,6 @@
       margin: 0 auto;
     }
 
-    /* En-tête épuré */
     header {
       border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 1.75rem;
@@ -73,7 +72,6 @@
       max-width: 720px;
     }
 
-    /* Cartes KPI */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -108,7 +106,6 @@
       margin-top: 0.2rem;
     }
 
-    /* Barre de filtres et recherche */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -163,7 +160,6 @@
       border-color: var(--olive-main);
     }
 
-    /* Grille des fiches de veille */
     .articles-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -203,4 +199,170 @@
     }
 
     .tag-horizon.H2 {
-      background: rgba(127, 163, 168, 0.14
+      background: rgba(127, 163, 168, 0.14);
+      color: var(--accent-slate);
+    }
+
+    .tag-horizon.H3 {
+      background: rgba(201, 169, 110, 0.14);
+      color: var(--accent-amber);
+    }
+
+    .article-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .article-summary {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .article-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--olive-main);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .article-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge-top">Bachelor 3 ASRC • 3iL Ingénieurs</span>
+      <h1>Observatoire de Veille Technologique</h1>
+      <p class="subtitle">
+        Suivi continu et automatisé de l'actualité cybersécurité, administration des infrastructures réseaux et conformité réglementaire européenne — par <strong>Joel Sopkam</strong>.
+      </p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Fiches analysées</div>
+        <div class="kpi-value" id="kpi-retained">16</div>
+        <div class="kpi-sub">Sélectionnées sur 48 sources lues</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Période de suivi</div>
+        <div class="kpi-value">Oct – Déc 2026</div>
+        <div class="kpi-sub">Progression hebdomadaire continue</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Axes stratégiques</div>
+        <div class="kpi-value">3 Horizons</div>
+        <div class="kpi-sub">IA Sécurité • NetOps • NIS 2 / ReCyF</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="ALL">Tous les thèmes</button>
+        <button class="filter-btn" data-filter="H1">H1 • Sécurité & Disponibilité IA</button>
+        <button class="filter-btn" data-filter="H2">H2 • Réseau & Automatisation</button>
+        <button class="filter-btn" data-filter="H3">H3 • NIS 2 & Résilience</button>
+      </div>
+      <input type="text" class="search-box" id="search-input" placeholder="Rechercher un mot-clé (ex: ANSSI, Zabbix...)" />
+    </section>
+
+    <main class="articles-grid" id="articles-list">
+      <p style="color: var(--text-secondary);">Chargement des fiches de veille...</p>
+    </main>
+
+    <footer>
+      <span>Joel Sopkam • Administrateur Systèmes, Réseaux & Cybersécurité</span>
+      <span>Synchronisé via GitHub Actions & Flux Officiels (CERT-FR, ANSSI, BEREC)</span>
+    </footer>
+  </div>
+
+  <script>
+    let allArticles = [];
+    let currentFilter = 'ALL';
+
+    const horizonNames = {
+      H1: 'H1 • Sécurité & Disponibilité IA',
+      H2: 'H2 • Réseau & Automatisation',
+      H3: 'H3 • NIS 2 & Résilience'
+    };
+
+    async function loadData() {
+      try {
+        const response = await fetch('data.json?v=' + Date.now());
+        const data = await response.json();
+        allArticles = data.articles || [];
+        if (allArticles.length > 0) {
+          document.getElementById('kpi-retained').textContent = allArticles.length;
+        }
+        renderArticles();
+      } catch (err) {
+        document.getElementById('articles-list').innerHTML =
+          '<p style="color:#c9a96e;">Impossible de charger data.json. Vérifie que le fichier est présent à la racine du dépôt.</p>';
+      }
+    }
+
+    function renderArticles() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const container = document.getElementById('articles-list');
+
+      const filtered = allArticles.filter(art => {
+        const matchHorizon = currentFilter === 'ALL' || art.horizon === currentFilter;
+        const text = `${art.title} ${art.summary || ''} ${art.source || ''}`.toLowerCase();
+        const matchQuery = !query || text.includes(query);
+        return matchHorizon && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-secondary);">Aucune fiche ne correspond à ce filtre.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(art => `
+        <article class="article-card">
+          <div class="article-meta">
+            <span class="tag-horizon ${art.horizon}">${horizonNames[art.horizon] || art.horizon}</span>
+            <span>📅 ${art.date || '2026'}</span>
+            <span>• Source : <strong>${art.source || 'Officielle'}</strong></span>
+          </div>
+          <h2 class="article-title">${art.title}</h2>
+          <p class="article-summary">${art.summary || 'Analyse technique et impact sur les infrastructures systèmes et réseaux.'}</p>
+          <a class="article-link" href="${art.url}" target="_blank" rel="noopener">Consulter la source officielle →</a>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderArticles();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', renderArticles);
+
+    loadData();
+  </script>
+</body>
+</html>
