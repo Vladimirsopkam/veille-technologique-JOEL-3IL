@@ -304,7 +304,7 @@
       border-radius: 8px;
       padding: 0.75rem 1rem;
       margin-top: 0.65rem;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--olive-main);
       font-weight: 600;
     }
@@ -375,27 +375,27 @@
     <!-- Bandeau KPI explicite -->
     <section class="method-banner">
       <p class="method-intro">
-        La sélection de nos <strong>16 fiches</strong> par rapport aux <strong>48 sources consultées</strong> a été faite selon les critères de KPI suivants :
+        La sélection de nos <strong>16 sources retenues</strong> par rapport aux <strong>48 sources consultées</strong> a été faite selon les critères de KPI suivants :
       </p>
       <div class="kpi-pills">
         <div class="kpi-pill" onclick="switchTab('tab-fiches')">
-          <div class="kpi-pill-title">1. Fiches retenues</div>
-          <div class="kpi-pill-val" id="kpi-retained-val">16 fiches</div>
+          <div class="kpi-pill-title">1. Sources retenues</div>
+          <div class="kpi-pill-val" id="kpi-retained-val">16 sources</div>
           <div class="kpi-pill-desc">Classées selon nos 3 thèmes (H1, H2, H3)</div>
         </div>
         <div class="kpi-pill" onclick="switchTab('tab-48')">
           <div class="kpi-pill-title">2. Taux de sélectivité</div>
           <div class="kpi-pill-val">33,3 %</div>
-          <div class="kpi-pill-desc">Formule : (16 retenues ÷ 48 lues) × 100</div>
+          <div class="kpi-pill-desc">(16 retenues ÷ 48 consultées) × 100</div>
         </div>
         <div class="kpi-pill" onclick="switchTab('tab-autorite')">
           <div class="kpi-pill-title">3. Indice d'autorité</div>
           <div class="kpi-pill-val">87,5 %</div>
-          <div class="kpi-pill-desc">Formule : (14 sources officielles ÷ 16) × 100</div>
+          <div class="kpi-pill-desc">((10 + 4 sources officielles) ÷ 16) × 100</div>
         </div>
         <div class="kpi-pill" onclick="switchTab('tab-hebdo')">
           <div class="kpi-pill-title">4. Régularité continue</div>
-          <div class="kpi-pill-val">1 à 2 fiches / sem.</div>
+          <div class="kpi-pill-val">1 à 2 / sem.</div>
           <div class="kpi-pill-desc">11 semaines (7 oct. au 27 déc. 2026)</div>
         </div>
         <div class="kpi-pill" onclick="switchTab('tab-qualite')">
@@ -408,14 +408,14 @@
 
     <!-- Navigation par onglets -->
     <nav class="tabs-nav">
-      <button class="tab-btn active" data-tab="tab-fiches" onclick="switchTab('tab-fiches')">1. Les 16 Fiches Retenues</button>
+      <button class="tab-btn active" data-tab="tab-fiches" onclick="switchTab('tab-fiches')">1. Les 16 Sources Retenues</button>
       <button class="tab-btn" data-tab="tab-48" onclick="switchTab('tab-48')">2. Les 48 Sources Consultées (Liens)</button>
       <button class="tab-btn" data-tab="tab-autorite" onclick="switchTab('tab-autorite')">3. Indice d'Autorité (Formule)</button>
       <button class="tab-btn" data-tab="tab-hebdo" onclick="switchTab('tab-hebdo')">4. Suivi sur 11 Semaines</button>
       <button class="tab-btn" data-tab="tab-qualite" onclick="switchTab('tab-qualite')">5. Critères de Qualité & Méthode</button>
     </nav>
 
-    <!-- ONGLET 1 : LES 16 FICHES RETENUES -->
+    <!-- ONGLET 1 : LES 16 SOURCES RETENUES -->
     <section id="tab-fiches" class="tab-panel active">
       <div class="controls">
         <div class="filters">
@@ -427,16 +427,16 @@
         <input type="text" class="search-box" id="search-input" placeholder="Rechercher un mot-clé (ex: ANSSI, Zabbix...)" />
       </div>
       <div class="articles-grid" id="articles-list">
-        <p style="color: var(--text-secondary);">Chargement des fiches retenues...</p>
+        <p style="color: var(--text-secondary);">Chargement des sources retenues...</p>
       </div>
     </section>
 
-    <!-- ONGLET 2 : LES 48 SOURCES CONSULTÉES (AVEC RAISON INDIVIDUELLE POUR CHACUNE) -->
+    <!-- ONGLET 2 : LES 48 SOURCES CONSULTÉES -->
     <section id="tab-48" class="tab-panel">
       <div class="section-intro">
         <strong>Registre complet des 48 sources consultées :</strong> Vous trouverez ci-dessous l'intégralité des <strong>48 sources lues</strong> sur nos trois thèmes (<strong>H1, H2, H3</strong>), chacune accompagnée de son <strong>lien direct</strong> et d'une explication individuelle. Les <strong>16 sources retenues</strong> sont encadrées par un <strong>rectangle vert olive</strong> indiquant le thème associé (<strong>H1, H2 ou H3</strong>).
         <div class="formula-box">
-          Calcul du Taux de sélectivité : (16 sources retenues ÷ 48 sources consultées) × 100 = 33,3 % (soit 1 source retenue pour 3 consultées).
+          Taux de sélectivité = (16 sources retenues ÷ 48 sources consultées) × 100 = 33,3 % (soit 1 source retenue pour 3 consultées).
         </div>
       </div>
       <div class="controls">
@@ -452,26 +452,26 @@
     <!-- ONGLET 3 : INDICE D'AUTORITÉ -->
     <section id="tab-autorite" class="tab-panel">
       <div class="section-intro">
-        <strong>Qu'est-ce que l'Indice d'autorité ?</strong> C'est un indicateur simple qui mesure la part de nos fiches retenues provenant directement d'une <strong>source officielle ou primaire</strong> (agence nationale comme l'ANSSI ou le CERT-FR, régulateur européen comme le BEREC, ou organisme de référence comme l'OWASP), plutôt que d'un simple relais de presse.
+        <strong>Qu'est-ce que l'Indice d'autorité ?</strong> Nos <strong>16 sources retenues</strong> (parmi les 48 consultées) sont réparties en 3 niveaux selon la fiabilité de leur émetteur : <strong>10 sources</strong> d'agences d'État (Niveau 1) + <strong>4 sources</strong> d'organismes et éditeurs officiels (Niveau 2) + <strong>2 sources</strong> de presse spécialisée recoupée (Niveau 3) = <strong>16 sources retenues</strong>. Le chiffre <strong>14</strong> correspond donc aux <strong>10 + 4 sources officielles directes</strong>.
         <div class="formula-box">
-          Formule appliquée : Indice d'autorité = (Nombre de fiches issues de sources officielles / primaires ÷ Total des fiches retenues) × 100 = (14 ÷ 16) × 100 = 87,5 %.
+          Indice d'autorité = ((10 + 4) ÷ 16) × 100 = (14 ÷ 16) × 100 = 87,5 %.
         </div>
       </div>
       <div class="auth-grid">
         <div class="auth-card">
           <h3>Niveau 1 — Agences d'État & Régulateurs</h3>
-          <div class="auth-stat">10 fiches / 16 (62,5 %)</div>
+          <div class="auth-stat">10 sources / 16 (62,5 %)</div>
           <p><strong>Exemples :</strong> ANSSI (France), CERT-FR, BSI (Allemagne), BEREC (Union Européenne), AISI (Royaume-Uni).<br>Ce sont les autorités officielles qui publient les alertes et les règles de sécurité.</p>
         </div>
         <div class="auth-card">
           <h3>Niveau 2 — Organismes & Éditeurs Officiels</h3>
-          <div class="auth-stat">4 fiches / 16 (25,0 %)</div>
+          <div class="auth-stat">4 sources / 16 (25,0 %)</div>
           <p><strong>Exemples :</strong> OWASP GenAI Security, OSSIR, Microsoft Service Health.<br>Ce sont les organismes techniques de référence et les bulletins officiels des éditeurs.</p>
         </div>
         <div class="auth-card">
           <h3>Niveau 3 — Presse Spécialisée Recoupée</h3>
-          <div class="auth-stat">2 fiches / 16 (12,5 %)</div>
-          <p><strong>Exemples :</strong> LeMagIT, Packet Pushers, Techniques de l'Ingénieur.<br>Retenus uniquement lorsqu'ils présentent une étude chiffrée ou des faits vérifiés.</p>
+          <div class="auth-stat">2 sources / 16 (12,5 %)</div>
+          <p><strong>Exemples :</strong> LeMagIT, Packet Pushers, Techniques de l'Ingénieur.<br>Retenues uniquement lorsqu'elles présentent une étude chiffrée ou des faits vérifiés.</p>
         </div>
       </div>
     </section>
@@ -479,7 +479,7 @@
     <!-- ONGLET 4 : SUIVI HEBDOMADAIRE (11 SEMAINES CONSÉCUTIVES) -->
     <section id="tab-hebdo" class="tab-panel">
       <div class="section-intro">
-        <strong>Preuve de régularité sur 11 semaines consécutives :</strong> Cette veille a été réalisée de façon continue du <strong>7 octobre au 27 décembre 2026 (semaines S41 à S52)</strong>. Chaque semaine, <strong>3 à 8 sources</strong> ont été consultées (48 au total) pour retenir <strong>16 fiches qualifiées</strong>, soit un rythme régulier de <strong>1 à 2 fiches par semaine</strong> sur l'ensemble du trimestre.
+        <strong>Preuve de régularité sur 11 semaines consécutives :</strong> Cette veille a été réalisée de façon continue du <strong>7 octobre au 27 décembre 2026 (semaines S41 à S52)</strong>. Chaque semaine, <strong>3 à 8 sources</strong> ont été consultées (48 au total) pour retenir <strong>16 sources qualifiées</strong>, soit un rythme régulier de <strong>1 à 2 sources retenues par semaine</strong> sur l'ensemble du trimestre.
       </div>
       <div class="table-wrap">
         <table>
@@ -488,7 +488,7 @@
               <th>Semaine</th>
               <th>Période (2026)</th>
               <th>Sources consultées</th>
-              <th>Fiches retenues</th>
+              <th>Sources retenues</th>
               <th>Travail réalisé sur nos 3 thèmes (H1, H2, H3)</th>
             </tr>
           </thead>
@@ -523,7 +523,7 @@
 
     <footer>
       <span>Suivi de veille réalisé par <strong>Joel Mvaldini S.</strong> — Bachelor 3 ASRC (3iL Ingénieurs)</span>
-      <span>16 fiches retenues sur 48 sources consultées • 7 oct. – 27 déc. 2026</span>
+      <span>16 sources retenues sur 48 consultées • 7 oct. – 27 déc. 2026</span>
     </footer>
   </div>
 
@@ -537,7 +537,6 @@
       H3: 'H3 • NIS 2 & Résilience'
     };
 
-    // Justification individuelle précise pour chacune des 16 fiches retenues
     const customReasons16 = [
       "Retenue (H1) : Prouve par une étude gouvernementale (AISI) que les modèles d'IA restent vulnérables aux contournements, justifiant un filtrage strict en entreprise.",
       "Retenue (H1) : Retour d'expérience technique de l'OSSIR montrant comment des attaques par injection de prompt détournent les assistants IA.",
@@ -573,7 +572,6 @@
       return "Retenue (H3) : Apporte une précision officielle sur les obligations réglementaires NIS 2 et la résilience des infrastructures.";
     }
 
-    // 32 autres sources consultées en rapport avec H1, H2, H3, chacune avec son lien direct et son motif précis
     const other32Sources = [
       { date: "2026-10-08", axe: "H1", title: "OWASP Top 10 for Large Language Model Applications (Version préliminaire)", source: "OWASP GenAI", url: "https://genai.owasp.org/llm-top-10/", reason: "Écartée : Document de cadrage initial ; la version finale plus complète a été retenue le 21/12 (évite un doublon)." },
       { date: "2026-10-10", axe: "H2", title: "Documentation technique Ansible Network Automation", source: "Red Hat Ansible", url: "https://docs.ansible.com/ansible/latest/network/index.html", reason: "Écartée : Manuel d'utilisation généraliste, alors que notre veille cible les retours d'expérience et études d'impact réseau." },
@@ -610,17 +608,17 @@
     ];
 
     const weeklySchedule = [
-      { sem: "S41", period: "07 oct. – 13 oct. 2026", read: 4, kept: 2, detail: "Démarrage de la veille : 2 fiches H1 retenues (étude britannique AISI et présentation officielle OSSIR) + 2 sources de cadrage consultées." },
+      { sem: "S41", period: "07 oct. – 13 oct. 2026", read: 4, kept: 2, detail: "Démarrage de la veille : 2 sources H1 retenues (étude britannique AISI et présentation officielle OSSIR) + 2 sources de cadrage consultées." },
       { sem: "S42", period: "14 oct. – 20 oct. 2026", read: 3, kept: 0, detail: "Lecture de 3 sources de référence (texte EUR-Lex NIS 2, portail AISI, documentation Ansible) sans ajout pour éviter les doublons." },
       { sem: "S43", period: "21 oct. – 27 oct. 2026", read: 3, kept: 0, detail: "Analyse de 3 documentations techniques (Zabbix 7.0, cadre NIST AI, NetBox) pour affiner nos critères de tri." },
       { sem: "S44", period: "28 oct. – 03 nov. 2026", read: 4, kept: 0, detail: "Consultation de 4 sources (portail MonEspaceNIS2, OpenAI Status, etc.) avant la vague d'alertes de novembre." },
-      { sem: "S45", period: "04 nov. – 10 nov. 2026", read: 4, kept: 2, detail: "2 fiches H1 retenues : bulletin officiel CERT-FR/ANSSI (04/11) et analyse technique recoupée avec BleepingComputer (09/11)." },
-      { sem: "S46", period: "11 nov. – 17 nov. 2026", read: 8, kept: 5, detail: "Semaine très riche sur les 3 thèmes : 5 fiches retenues sur H1 (panne Microsoft), H2 (automatisation réseau) et H3 (ANSSI & NIS 2)." },
-      { sem: "S47", period: "18 nov. – 24 nov. 2026", read: 4, kept: 1, detail: "1 fiche H1 majeure retenue : guide officiel conjoint ANSSI (France) et BSI (Allemagne) sur la sécurité de l'IA (19/11)." },
-      { sem: "S48", period: "25 nov. – 01 déc. 2026", read: 4, kept: 1, detail: "1 fiche H3 retenue : rapport officiel des régulateurs européens BEREC sur la résilience des réseaux (30/11)." },
+      { sem: "S45", period: "04 nov. – 10 nov. 2026", read: 4, kept: 2, detail: "2 sources H1 retenues : bulletin officiel CERT-FR/ANSSI (04/11) et analyse technique recoupée avec BleepingComputer (09/11)." },
+      { sem: "S46", period: "11 nov. – 17 nov. 2026", read: 8, kept: 5, detail: "Semaine très riche sur les 3 thèmes : 5 sources retenues sur H1 (panne Microsoft), H2 (automatisation réseau) et H3 (ANSSI & NIS 2)." },
+      { sem: "S47", period: "18 nov. – 24 nov. 2026", read: 4, kept: 1, detail: "1 source H1 majeure retenue : guide officiel conjoint ANSSI (France) et BSI (Allemagne) sur la sécurité de l'IA (19/11)." },
+      { sem: "S48", period: "25 nov. – 01 déc. 2026", read: 4, kept: 1, detail: "1 source H3 retenue : rapport officiel des régulateurs européens BEREC sur la résilience des réseaux (30/11)." },
       { sem: "S49", period: "02 déc. – 08 déc. 2026", read: 3, kept: 0, detail: "Lecture de 3 sources techniques (Prometheus, Google Cloud Security, Terraform) pour comparaison méthodologique." },
-      { sem: "S50", period: "09 déc. – 15 déc. 2026", read: 4, kept: 1, detail: "1 fiche H1 retenue : alerte CERT-FR recoupée avec BleepingComputer (14/12) + 3 guides officiels consultés." },
-      { sem: "S51–S52", period: "16 déc. – 27 déc. 2026", read: 7, kept: 4, detail: "Clôture du trimestre : 4 fiches retenues couvrant H2 (LeMagIT 16/12, Packet Pushers 27/12), H1 (OWASP GenAI 21/12) et H3 (ANSSI 23/12)." }
+      { sem: "S50", period: "09 déc. – 15 déc. 2026", read: 4, kept: 1, detail: "1 source H1 retenue : alerte CERT-FR recoupée avec BleepingComputer (14/12) + 3 guides officiels consultés." },
+      { sem: "S51–S52", period: "16 déc. – 27 déc. 2026", read: 7, kept: 4, detail: "Clôture du trimestre : 4 sources retenues couvrant H2 (LeMagIT 16/12, Packet Pushers 27/12), H1 (OWASP GenAI 21/12) et H3 (ANSSI 23/12)." }
     ];
 
     function switchTab(tabId) {
@@ -634,7 +632,7 @@
         const data = await response.json();
         allArticles = data.articles || [];
         if (allArticles.length > 0) {
-          document.getElementById('kpi-retained-val').textContent = `${allArticles.length} fiches`;
+          document.getElementById('kpi-retained-val').textContent = `${allArticles.length} sources`;
         }
         renderArticles();
         renderSources48('ALL');
@@ -658,7 +656,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = '<p style="color:var(--text-secondary);">Aucune fiche ne correspond à ce filtre.</p>';
+        container.innerHTML = '<p style="color:var(--text-secondary);">Aucune source ne correspond à ce filtre.</p>';
         return;
       }
 
@@ -675,7 +673,7 @@
             </div>
             <h2 class="article-title">${title}</h2>
             <p class="article-summary">${summary}</p>
-            <div class="why-retained"><strong>Pourquoi cette fiche a été retenue :</strong> ${why}</div>
+            <div class="why-retained"><strong>Pourquoi cette source a été retenue :</strong> ${why}</div>
             <a class="article-link" href="${art.url}" target="_blank" rel="noopener">Consulter la source officielle →</a>
           </article>
         `;
@@ -686,7 +684,7 @@
       const keptRows = allArticles.map((art, idx) => ({
         date: art.date || '2026',
         axe: art.horizon || 'H1',
-        title: art.titre || art.title || 'Fiche retenue',
+        title: art.titre || art.title || 'Source retenue',
         source: art.source || 'Source officielle',
         url: art.url || '#',
         status: 'RETENU',
@@ -740,7 +738,7 @@
           <td><strong>${w.sem}</strong></td>
           <td style="white-space:nowrap;">${w.period}</td>
           <td>${w.read} sources</td>
-          <td><strong style="color:var(--olive-main);">${w.kept} fiche(s)</strong></td>
+          <td><strong style="color:var(--olive-main);">${w.kept} source(s)</strong></td>
           <td style="color:var(--text-secondary);">${w.detail}</td>
         </tr>
       `).join('');
