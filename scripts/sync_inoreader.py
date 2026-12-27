@@ -52,20 +52,32 @@ def build_kpi_justification(horizon, title, lang):
 
 
 def send_brevo_digest(new_articles):
-    if not BREVO_API_KEY or not new_articles:
-        print("Brevo : clé API absente ou aucun nouvel article à notifier.")
+    if not BREVO_API_KEY:
+        print("ERREUR : BREVO_API_KEY est vide dans GitHub Secrets.")
+        return
+    if not new_articles:
+        print("Aucun article à envoyer.")
         return
 
     rows_html = ""
     for art in new_articles:
+        horizon = art.get("horizon", "H1")
+        langue = art.get("langue", "FR")
+        origine = art.get("origine", "France")
+        date = art.get("date", "2026-12-27")
+        titre = art.get("titre", "Article de veille")
+        resume = art.get("resume") or art.get("resume_simple") or "Résumé disponible sur le site."
+        justif = art.get("justification") or art.get("pourquoi_choisi") or "Source validée pour le suivi Bachelor 3 ASRC."
+        url = art.get("url", "https://vladimirsopkam.github.io/veille-technologique-JOEL-3IL/")
+
         rows_html += f"""
         <div style="border-left:4px solid #172033;padding:12px 16px;margin-bottom:16px;background:#f6f8fa;">
-          <div style="font-size:12px;color:#586174;font-weight:bold;">{art['horizon']} • {art['langue']} ({art['origine']}) • {art['date']}</div>
-          <h3 style="margin:6px 0;font-size:16px;color:#172033;">{art['titre']}</h3>
-          <p style="margin:6px 0;font-size:14px;color:#333;">{art['resume']}</p>
-          <p style="margin:6px 0;font-size:13px;color:#1d7a3e;"><strong>Analyse KPI :</strong> {art['justification']}</p>
+          <div style="font-size:12px;color:#586174;font-weight:bold;">{horizon} • {langue} ({origine}) • {date}</div>
+          <h3 style="margin:6px 0;font-size:16px;color:#172033;">{titre}</h3>
+          <p style="margin:6px 0;font-size:14px;color:#333;">{resume}</p>
+          <p style="margin:6px 0;font-size:13px;color:#1d7a3e;"><strong>Analyse KPI :</strong> {justif}</p>
           <div style="margin-top:10px;">
-            <a href="{art['url']}" style="background:#1d7a3e;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin-right:8px;">✓ Lire & Valider dans la veille</a>
+            <a href="{url}" style="background:#1d7a3e;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin-right:8px;">✓ Lire & Valider dans la veille</a>
             <a href="https://vladimirsopkam.github.io/veille-technologique-JOEL-3IL/#sources" style="background:#dc2626;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;">Gérer / Décliner sur le site</a>
           </div>
         </div>
@@ -74,11 +86,11 @@ def send_brevo_digest(new_articles):
     payload = {
         "sender": {"name": "veille technologique", "email": USER_EMAIL},
         "to": [{"email": USER_EMAIL, "name": "Joel Mvaldini Sopkam"}],
-        "subject": f"[Veille 3iL] {len(new_articles)} nouvelle(s) source(s) à valider (H1/H2/H3)",
+        "subject": f"[Veille 3iL] {len(new_articles)} source(s) à valider (H1/H2/H3)",
         "htmlContent": f"""
         <html><body style="font-family:Segoe UI,sans-serif;color:#172033;max-width:650px;margin:auto;">
           <h2>Nouveaux articles collectés via Inoreader</h2>
-          <p>Bonjour Joel, voici le résumé des nouvelles sources détectées. Lis le résumé ci-dessous et clique pour valider ou gérer sur ton site :</p>
+          <p>Bonjour Joel, voici le résumé des sources détectées. Lis le résumé ci-dessous et clique pour valider ou gérer sur ton site :</p>
           {rows_html}
         </body></html>
         """,
@@ -96,11 +108,11 @@ def send_brevo_digest(new_articles):
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            print(f"E-mail Brevo envoyé avec succès à {USER_EMAIL} (statut {resp.status}).")
+            print(f"SUCCES BREVO : E-mail envoyé à {USER_EMAIL} (statut {resp.status}).")
     except urllib.error.HTTPError as exc:
-        print(f"Erreur HTTP Brevo {exc.code} : {exc.read().decode('utf-8', errors='ignore')}")
+        print(f"ERREUR HTTP BREVO {exc.code} : {exc.read().decode('utf-8', errors='ignore')}")
     except Exception as exc:
-        print(f"Erreur envoi Brevo : {exc}")
+        print(f"ERREUR BREVO : {exc}")
 
 
 def is_valid_article(href, title):
@@ -179,3 +191,7 @@ def main():
         print("Aucune nouvelle source — envoi d'un test Brevo avec le dernier article.")
         if data["articles"]:
             send_brevo_digest([data["articles"][0]])
+
+
+if __name__ == "__main__":
+    main()
