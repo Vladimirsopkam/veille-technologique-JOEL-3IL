@@ -1,0 +1,31 @@
+name: Synchronisation Veille Inoreader
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # Toutes les 6 heures automatiquement
+  workflow_dispatch:       # Déclenchement manuel en 1 clic
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Synchroniser les flux H1, H2 et H3 depuis Inoreader
+        run: python scripts/sync_inoreader.py
+
+      - name: Publier les nouvelles sources dans data.json
+        run: |
+          git config user.name "VeilleBot-Inoreader"
+          git config user.email "actions@github.com"
+          git add data.json
+          git diff --staged --quiet || (git commit -m "Sync automatique Inoreader (H1, H2, H3)" && git push)
