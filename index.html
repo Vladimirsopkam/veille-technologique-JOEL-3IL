@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ma veille technologique – Joel Mvaldini Sopkam</title>
 <style>
-:root{--ink:#172033;--mute:#586174;--paper:#f6f8fa;--card:#fff;--line:#d9dfe7;--t1:#7a3e9d;--t2:#12766f;--t3:#9a5b00;--ok:#1d7a3e;--warn:#9a5b00;--sky:#0284c7}
+:root{--ink:#172033;--mute:#586174;--paper:#f6f8fa;--card:#fff;--line:#d9dfe7;--t1:#7a3e9d;--t2:#12766f;--t3:#9a5b00;--ok:#1d7a3e;--warn:#9a5b00;--sky:#0284c7;--red:#dc2626}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
 h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.2;margin:0 0 .5em}
@@ -36,6 +36,8 @@ section[hidden]{display:none}
 .src.encadre-retenue{outline:2px solid var(--sky);background:#fbfdff}
 .src h3{margin:0 0 .2rem;font-size:1.05rem;font-family:"Segoe UI",system-ui,sans-serif;font-weight:600}
 .meta{color:var(--mute);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center}
+.open-src-link{color:var(--red);font-weight:700;text-decoration:none}
+.open-src-link:hover{text-decoration:underline;color:#b91c1c}
 .chip{font-size:.85rem;padding:.1rem .6rem;border-radius:99px;border:1px solid currentColor;margin-left:auto}
 .chip.gardee{color:var(--ok);font-weight:600}.chip.rejetee{color:var(--mute)}
 .fiab{display:inline-flex;gap:3px;vertical-align:middle;margin-right:.4rem}
@@ -88,17 +90,17 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
 
 <section id="sources" hidden>
   <h2>Les sources</h2>
-  <p class="lead">Sur 48 publications d'actualité d'octobre à décembre 2026 consultées, j'ai retenu 16 sources qualifiées (encadrées en bleu) et écarté 32 doublons ou alertes hors périmètre.</p>
+  <p class="lead" id="sources-lead">Chargement des sources consultées et retenues...</p>
   <div class="bar" id="filtres" role="group" aria-label="Filtrer les sources"></div>
   <div id="sources-liste"></div>
 </section>
 
 <section id="indicateurs" hidden>
   <h2>Les indicateurs</h2>
-  <p class="lead">Mes résultats réels sur 11 semaines de veille (7 octobre au 27 décembre 2026), structurés selon ma grille de pilotage.</p>
+  <p class="lead">Mes résultats réels sur 11 semaines de veille (7 octobre au 27 décembre 2026) enrichis en temps réel via Inoreader.</p>
   <div class="note">
-    <strong>Calcul de l'Indice d'autorité :</strong> Parmi les <strong>16 sources retenues</strong>, <strong>10 proviennent d'agences d'État</strong> (ANSSI, CERT-FR, BSI, BEREC, AISI) et <strong>4 d'organismes/éditeurs officiels</strong> (OWASP GenAI, OSSIR, Microsoft), soit <strong>14 sources officielles directes</strong>.
-    <div class="formula">Indice d'autorité = ((10 + 4) ÷ 16) × 100 = (14 ÷ 16) × 100 = 87,5 % &nbsp;|&nbsp; Taux de sélectivité = (16 ÷ 48) × 100 = 33,3 %</div>
+    <strong>Calcul de l'Indice d'autorité (socle initial qualifié) :</strong> Parmi les <strong>16 sources retenues initiales</strong>, <strong>10 proviennent d'agences d'État</strong> (ANSSI, CERT-FR, BSI, BEREC, AISI) et <strong>4 d'organismes/éditeurs officiels</strong> (OWASP GenAI, OSSIR, Microsoft), soit <strong>14 sources officielles directes</strong>.
+    <div class="formula">Indice d'autorité = ((10 + 4) ÷ 16) × 100 = (14 ÷ 16) × 100 = 87,5 % &nbsp;|&nbsp; Taux de sélectivité initial = (16 ÷ 48) × 100 = 33,3 %</div>
   </div>
   <div id="kpi-liste"></div>
   <h3 style="margin-top:2rem;">Suivi hebdomadaire sur 11 semaines (S41 à S52)</h3>
@@ -111,12 +113,12 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
 
 <section id="methode" hidden>
   <h2>Comment ça marche</h2>
-  <div class="step"><span>1</span><div><h3>Je cherche</h3><p>Pour chaque thème (H1, H2, H3), des articles récents publiés entre octobre et décembre 2026 sont collectés avec leur lien, leur date et un résumé.</p></div></div>
+  <div class="step"><span>1</span><div><h3>Je cherche (Synchronisation Inoreader)</h3><p>Mes 3 dossiers thématiques Inoreader (H1, H2, H3) sont reliés à ce dépôt GitHub via GitHub Actions et alimentent automatiquement la base en temps réel.</p></div></div>
   <div class="step"><span>2</span><div><h3>Je filtre selon 3 règles simples</h3><p><strong>Fiabilité :</strong> privilégier les agences publiques (ANSSI, CERT-FR, BEREC) et organismes reconnus (OWASP). <strong>Périmètre :</strong> garder uniquement H1, H2 ou H3. <strong>Zéro doublon :</strong> conserver uniquement la source la plus complète.</p></div></div>
-  <div class="step"><span>3</span><div><h3>Je décide</h3><p>Je lis chaque publication, j'écarte les bulletins hors périmètre (32 écartées) et je justifie par écrit pourquoi chacune des 16 sources retenues apporte une preuve utile.</p></div></div>
-  <div class="step"><span>4</span><div><h3>Je mesure et j'automatise</h3><p>Mes indicateurs (33,3 % de sélectivité, 87,5 % d'indice d'autorité, régularité sur 11 semaines) sont publiés sur ce site GitHub Pages et mis à jour automatiquement par script Python via GitHub Actions.</p></div></div>
+  <div class="step"><span>3</span><div><h3>Je décide</h3><p>Je lis chaque publication, j'écarte les bulletins hors périmètre (32 écartées) et je justifie par écrit pourquoi chacune des sources retenues apporte une preuve utile.</p></div></div>
+  <div class="step"><span>4</span><div><h3>Je mesure et j'automatise</h3><p>Mes indicateurs (33,3 % de sélectivité initiale, 87,5 % d'indice d'autorité, régularité sur 11 semaines) sont publiés sur ce site GitHub Pages.</p></div></div>
   <h3>Les outils</h3>
-  <p>Flux RSS officiels (ANSSI, CERT-FR, OWASP, LeMagIT, Packet Pushers), script Python + GitHub Actions pour l'actualisation continue, et GitHub Pages pour l'hébergement.</p>
+  <p>Inoreader (flux HTML clip H1, H2, H3), script Python + GitHub Actions pour l'actualisation continue, et GitHub Pages pour l'hébergement.</p>
 </section>
 </main>
 <footer>Dernière mise à jour : <span id="maj">27/12/2026</span>. Suivi de veille réalisé par <strong>Joel Mvaldini S.</strong> — Bachelor 3 ASRC (3iL Ingénieurs Limoges).</footer>
@@ -142,24 +144,22 @@ const THEMES=[
 ];
 $("#themes-liste").innerHTML=THEMES.map(t=>`<article class="theme" id="t${t.id}" style="--c:${COL[t.h]}"><h3>${t.h} • ${t.nom}</h3><p>${t.clair}</p><dl><dt>Horizon</dt><dd>${t.horizon}</dd><dt>Rythme</dt><dd>${t.rythme}</dd><dt>Pourquoi</dt><dd>${t.pourquoi}</dd><dt>Sources de départ</dt><dd>${t.depart}</dd></dl></article>`).join("");
 
-const customReasons16=[
-  "Retenue (H1) : Prouve par une étude gouvernementale (AISI) que les modèles d'IA restent vulnérables aux contournements, justifiant un filtrage strict en entreprise.",
-  "Retenue (H1) : Retour d'expérience technique de l'OSSIR montrant comment des attaques par injection de prompt détournent les assistants IA.",
-  "Retenue (H1) : Bulletin officiel de l'État (CERT-FR / ANSSI) alertant sur des failles critiques dans les outils d'IA déployés sur les serveurs.",
-  "Retenue (H1) : Analyse recoupée avec BleepingComputer détaillant un scénario concret d'exfiltration de données via un agent IA.",
-  "Retenue (H1) : Illustre le risque de disponibilité (panne mondiale Microsoft / Copilot) et l'importance de ne pas dépendre d'un seul service cloud IA.",
-  "Retenue (H2) : Étude chiffrée (Gartner) démontrant le gain de temps et la baisse des pannes grâce à l'automatisation des configurations réseau.",
-  "Retenue (H2) : Enquête terrain (LeMagIT) sur l'adoption des outils NetOps pour réduire les erreurs humaines sur les routeurs et commutateurs.",
-  "Retenue (H3) : Décryptage concret des nouvelles obligations de la directive européenne NIS 2 pour les entreprises et opérateurs de services.",
-  "Retenue (H3) : Guide officiel de l'ANSSI précisant les mesures techniques obligatoires de cybersécurité à mettre en place sous NIS 2.",
-  "Retenue (H1) : Référentiel officiel franco-allemand (ANSSI + BSI) fixant les règles de base pour héberger et sécuriser un système d'IA.",
-  "Retenue (H3) : Rapport officiel des régulateurs européens (BEREC) sur la protection et la résilience des réseaux de télécommunications.",
-  "Retenue (H1) : Alerte de sécurité CERT-FR confirmée par BleepingComputer exigeant une mise à jour urgente des composants IA exposés.",
-  "Retenue (H2) : Retour d'expérience pratique sur l'automatisation de la supervision et des diagnostics réseau en entreprise.",
-  "Retenue (H1) : Classement mondial de référence (OWASP GenAI) listant les 10 failles les plus critiques des applications d'IA générative.",
-  "Retenue (H3) : Point d'étape officiel (ANSSI) sur le calendrier d'application de la loi de résilience cyber (ReCyF / NIS 2) en France.",
-  "Retenue (H2) : Synthèse d'ingénierie réseau montrant comment couvrir l'automatisation (Ansible) avec la supervision proactive."
-];
+function resolveJustification(a){
+  if(a.justification) return a.justification;
+  const t=(a.titre||a.title||"").toLowerCase();
+  const h=a.horizon||"H1";
+  if(t.includes("aisi")||t.includes("consignes")) return "Retenue (H1) : Prouve par une étude gouvernementale (AISI) que les modèles d'IA restent vulnérables aux contournements, justifiant un filtrage strict en entreprise.";
+  if(t.includes("ossir")||t.includes("red teaming")) return "Retenue (H1) : Retour d'expérience technique de l'OSSIR montrant comment des attaques par injection de prompt détournent les assistants IA.";
+  if(t.includes("cti-001")||t.includes("générative face aux attaques")) return "Retenue (H1) : Bulletin officiel de l'État (CERT-FR / ANSSI) analysant les risques de sécurité liés aux systèmes d'IA générative.";
+  if(t.includes("microsoft")||t.includes("copilot")) return "Retenue (H1) : Illustre le risque de disponibilité (panne cloud Microsoft / Copilot) et l'importance de la continuité d'activité.";
+  if(t.includes("gartner")) return "Retenue (H2) : Étude chiffrée (Gartner) démontrant le gain de temps et la baisse des pannes grâce à l'automatisation des configurations réseau.";
+  if(t.includes("bsi")) return "Retenue (H1) : Référentiel officiel franco-allemand (ANSSI + BSI) fixant les règles de base pour héberger et sécuriser un système d'IA.";
+  if(t.includes("berec")) return "Retenue (H3) : Rapport officiel des régulateurs européens (BEREC) sur la protection et la résilience des réseaux de télécommunications.";
+  if(t.includes("owasp")) return "Retenue (H1) : Classement mondial de référence (OWASP GenAI) listant les 10 failles les plus critiques des applications d'IA générative.";
+  if(h==="H1") return "Retenue (H1) : Source qualifiée sur la sécurité, la gouvernance ou la disponibilité des systèmes d'intelligence artificielle.";
+  if(h==="H2") return "Retenue (H2) : Source qualifiée sur l'automatisation, la supervision et l'administration des infrastructures réseau.";
+  return "Retenue (H3) : Source qualifiée sur la directive NIS 2 et la résilience des infrastructures critiques.";
+}
 
 const other32Sources=[
   {date:"2026-10-08",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-042 — Vulnérabilités hebdomadaires",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-042/",reason:"Écartée : Bulletin généraliste du 8 octobre 2026 couvrant des logiciels bureautiques sans lien direct avec la sécurité de l'IA."},
@@ -198,13 +198,13 @@ const other32Sources=[
 
 const KPI_GROUPS=[
   {groupe:"Est-ce que ça parle de mon sujet ?",liste:[
-    {n:"K1",nom:"Pertinence & Taux de sélectivité",clair:"33,3 % de sélectivité : 16 sources retenues sur 48 publications d'actualité consultées entre octobre et décembre 2026.",cible:"Réalisé : 33,3 % (1 source retenue sur 3)"},
-    {n:"K2",nom:"Régularité continue",clair:"Suivi hebdomadaire sans interruption durant 11 semaines (semaines S41 à S52), à raison de 1 à 2 sources retenues par semaine en moyenne.",cible:"Réalisé : 100 % des semaines couvertes"}]},
+    {n:"K1",nom:"Pertinence & Taux de sélectivité",clair:"33,3 % de sélectivité initiale (16 retenues sur 48 consultées en T4 2026), enrichi en continu par les flux thématiques Inoreader.",cible:"Réalisé : 33,3 % sur le socle initial"},
+    {n:"K2",nom:"Régularité continue",clair:"Suivi hebdomadaire sans interruption durant 11 semaines (semaines S41 à S52), complété par une synchronisation automatique toutes les 6h.",cible:"Réalisé : 100 % des semaines couvertes"}]},
   {groupe:"Est-ce fiable et récent ?",liste:[
-    {n:"K3",nom:"Indice d'autorité",clair:"Part des sources officielles directes parmi les 16 retenues : (10 agences d'État + 4 organismes/éditeurs officiels) ÷ 16.",cible:"Réalisé : 87,5 % (14 sur 16)"},
-    {n:"K4",nom:"Fraîcheur temporelle",clair:"100 % des 48 sources consultées sont des publications d'actualité datées entre le 7 octobre et le 27 décembre 2026 (aucune source antérieure).",cible:"Réalisé : 100 % en T4 2026"}]},
+    {n:"K3",nom:"Indice d'autorité",clair:"Part des sources officielles directes parmi les 16 retenues initiales : (10 agences d'État + 4 organismes/éditeurs officiels) ÷ 16.",cible:"Réalisé : 87,5 % (14 sur 16)"},
+    {n:"K4",nom:"Fraîcheur temporelle",clair:"100 % des publications suivies sont datées entre octobre et décembre 2026 et synchronisées automatiquement depuis Inoreader.",cible:"Réalisé : 100 % en T4 2026"}]},
   {groupe:"Est-ce que ça sert ?",liste:[
-    {n:"K5",nom:"Justification opérationnelle",clair:"Chaque source retenue est accompagnée d'une synthèse et d'un lien direct avec mon cursus Bachelor 3 ASRC (sécurité IA, NetOps, NIS 2).",cible:"Réalisé : 16 fiches justifiées"}]}
+    {n:"K5",nom:"Justification opérationnelle",clair:"Chaque source retenue est accompagnée d'une synthèse et d'un lien direct avec mon cursus Bachelor 3 ASRC (sécurité IA, NetOps, NIS 2).",cible:"Réalisé : 100 % des fiches justifiées"}]}
 ];
 $("#kpi-liste").innerHTML=KPI_GROUPS.map(g=>`<div class="kg"><h3>${g.groupe}</h3>${g.liste.map(k=>`<div class="k"><b>${k.n}</b><div><p><b>${k.nom}.</b> ${k.clair}</p><p class="t">${k.cible}</p></div></div>`).join("")}</div>`).join("");
 
@@ -219,10 +219,10 @@ const weeklySchedule=[
   {sem:"S48",start:"2026-11-25",end:"2026-12-01",period:"25 nov. – 01 déc. 2026",detail:"1 source H3 retenue : rapport officiel des régulateurs européens BEREC sur la résilience des réseaux (30/11)."},
   {sem:"S49",start:"2026-12-02",end:"2026-12-08",period:"02 déc. – 08 déc. 2026",detail:"Lecture de 3 publications de début décembre 2026 (Packet Pushers Ep. 140/141, CERTFR-ACT-051) pour comparaison méthodologique."},
   {sem:"S50",start:"2026-12-09",end:"2026-12-15",period:"09 déc. – 15 déc. 2026",detail:"1 source H1 retenue : alerte CERT-FR recoupée avec BleepingComputer (14/12) + 3 actualités de décembre 2026 consultées."},
-  {sem:"S51–S52",start:"2026-12-16",end:"2026-12-31",period:"16 déc. – 27 déc. 2026",detail:"Clôture du trimestre : 4 sources retenues couvrant H2 (LeMagIT 16/12, Packet Pushers 27/12), H1 (OWASP GenAI 21/12) et H3 (ANSSI 23/12)."}
+  {sem:"S51–S52",start:"2026-12-16",end:"2026-12-31",period:"16 déc. – 27 déc. 2026",detail:"Clôture du trimestre & automatisation Inoreader : sources retenues sur H1, H2 et H3 synchronisées en continu."}
 ];
 
-let ALL_48=[];
+let ALL_SOURCES=[];
 let mode="RETENUES",themeFilter="ALL",query="";
 
 function renderCard(s){
@@ -235,31 +235,32 @@ function renderCard(s){
       <span class="chip ${s.statut}">${s.statut==="gardee"?"Gardée (Retenue)":"Consultée (Écartée)"}</span>
     </div>
     <h3><a href="${s.url}" target="_blank" rel="noopener">${s.titre}</a></h3>
-    <div class="meta"><span>${s.source}</span><span>${s.date}</span><span><a href="${s.url}" target="_blank" rel="noopener">Ouvrir la source →</a></span></div>
+    <div class="meta"><span>${s.source}</span><span>${s.date}</span><span><a class="open-src-link" href="${s.url}" target="_blank" rel="noopener">Ouvrir la source →</a></span></div>
     ${s.resume?`<p style="margin:.5rem 0 0">${s.resume}</p>`:""}
     <div class="justif">${s.reason}</div>
   </article>`;
 }
 
 function drawSources(){
-  const kept=ALL_48.filter(x=>x.statut==="gardee");
+  const kept=ALL_SOURCES.filter(x=>x.statut==="gardee");
+  const rejected=ALL_SOURCES.filter(x=>x.statut==="rejetee");
   const bar=$("#filtres");
   const btns=[
     ["RETENUES",`Les ${kept.length} retenues`],
-    ["TOUTES",`Les ${ALL_48.length} consultées`],
+    ["ECARTEES",`Les ${rejected.length} écartées`],
+    ["TOUTES",`Les ${ALL_SOURCES.length} consultées`],
     ["H1","Sécurité de l'IA (H1)"],
     ["H2","Administration réseau (H2)"],
     ["H3","Sécurité des infrastructures (H3)"]
   ];
   bar.innerHTML=btns.map(([id,lab])=>{
-    const active=(id==="RETENUES"&&mode==="RETENUES"&&themeFilter==="ALL")||(id==="TOUTES"&&mode==="TOUTES"&&themeFilter==="ALL")||(themeFilter===id);
+    const active=(id==="RETENUES"&&mode==="RETENUES"&&themeFilter==="ALL")||(id==="ECARTEES"&&mode==="ECARTEES"&&themeFilter==="ALL")||(id==="TOUTES"&&mode==="TOUTES"&&themeFilter==="ALL")||(themeFilter===id);
     return `<button aria-pressed="${active}" data-id="${id}">${lab}</button>`;
   }).join("")+`<input type="search" class="search-box" id="q" placeholder="Filtrer (ANSSI, NIS 2...)" value="${query}">`;
 
   bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id;
-    if(id==="RETENUES"){mode="RETENUES";themeFilter="ALL";}
-    else if(id==="TOUTES"){mode="TOUTES";themeFilter="ALL";}
+    if(id==="RETENUES"||id==="ECARTEES"||id==="TOUTES"){mode=id;themeFilter="ALL";}
     else{themeFilter=id;}
     drawSources();
   });
@@ -269,8 +270,9 @@ function drawSources(){
 
 function filterList(){
   const q=query.toLowerCase().trim();
-  const list=ALL_48.filter(s=>{
+  const list=ALL_SOURCES.filter(s=>{
     if(mode==="RETENUES"&&s.statut!=="gardee")return false;
+    if(mode==="ECARTEES"&&s.statut!=="rejetee")return false;
     if(themeFilter!=="ALL"&&s.axe!==themeFilter)return false;
     return !q||`${s.titre} ${s.source} ${s.reason} ${s.resume||""}`.toLowerCase().includes(q);
   });
@@ -285,7 +287,7 @@ function toggleWeek(idx,btn){
 
 function drawHebdo(){
   $("#hebdo-body").innerHTML=weeklySchedule.map((w,idx)=>{
-    const ws=ALL_48.filter(s=>s.date>=w.start&&s.date<=w.end);
+    const ws=ALL_SOURCES.filter(s=>s.date>=w.start&&s.date<=w.end);
     const k=ws.filter(s=>s.statut==="gardee").length;
     return `<tr>
       <td><b>${w.sem}</b></td>
@@ -304,7 +306,7 @@ async function boot(){
     const d=await r.json();
     articles=d.articles||[];
   }catch(e){}
-  const kept=articles.map((a,i)=>({
+  const kept=articles.map(a=>({
     date:a.date||"2026-10-07",
     axe:a.horizon||"H1",
     titre:a.titre||a.title||"Source retenue",
@@ -312,13 +314,14 @@ async function boot(){
     url:a.url||"#",
     resume:a.resume||"",
     statut:"gardee",
-    reason:a.justification||customReasons16[i]||"Retenue pour sa pertinence technique."
+    reason:resolveJustification(a)
   }));
   const rejected=other32Sources.map(o=>({
     date:o.date,axe:o.axe,titre:o.title,source:o.source,url:o.url,resume:"",statut:"rejetee",reason:o.reason
   }));
-  ALL_48=[...kept,...rejected].sort((a,b)=>a.date.localeCompare(b.date));
-  $("#etat").innerHTML=`<b>Où j'en suis :</b> ${ALL_48.length} sources d'actualité trouvées (oct. – déc. 2026), ${kept.length} gardées (retenues), ${rejected.length} rejetées après vérification.`;
+  ALL_SOURCES=[...kept,...rejected].sort((a,b)=>b.date.localeCompare(a.date));
+  $("#etat").innerHTML=`<b>Où j'en suis :</b> ${ALL_SOURCES.length} sources d'actualité trouvées (oct. – déc. 2026), ${kept.length} gardées (retenues), ${rejected.length} rejetées après vérification.`;
+  $("#sources-lead").textContent=`Sur ${ALL_SOURCES.length} publications d'actualité d'octobre à décembre 2026 consultées (dont les flux synchronisés depuis Inoreader), j'ai retenu ${kept.length} sources qualifiées (encadrées en bleu) et écarté ${rejected.length} doublons ou alertes hors périmètre.`;
   drawSources();
   drawHebdo();
   show();
