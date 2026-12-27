@@ -224,7 +224,7 @@
     }
     .article-link:hover { text-decoration: underline; }
 
-    /* Liste des 48 sources */
+    /* Liste des sources & encadrement rectangulaire */
     .sources-48-list {
       display: flex;
       flex-direction: column;
@@ -318,7 +318,7 @@
 
     table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
     th, td {
-      padding: 0.8rem 1rem;
+      padding: 0.85rem 1rem;
       text-align: left;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: top;
@@ -332,6 +332,59 @@
       letter-spacing: 0.04em;
     }
     tr:last-child td { border-bottom: none; }
+
+    /* Bouton menu déroulant hebdomadaire */
+    .week-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--olive-border);
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .week-dropdown-btn:hover {
+      background: var(--olive-soft);
+      color: var(--olive-main);
+    }
+
+    .week-dropdown-btn .arrow {
+      display: inline-block;
+      color: var(--olive-main);
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+    }
+
+    .week-dropdown-btn.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .week-details-row {
+      display: none;
+      background: var(--bg-main);
+    }
+
+    .week-details-row.open {
+      display: table-row;
+    }
+
+    .week-details-box {
+      padding: 0.95rem 1.1rem;
+      border-left: 3px solid var(--olive-main);
+    }
+
+    .week-details-header {
+      font-size: 0.82rem;
+      color: var(--olive-main);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
 
     .auth-grid {
       display: grid;
@@ -476,10 +529,10 @@
       </div>
     </section>
 
-    <!-- ONGLET 4 : SUIVI HEBDOMADAIRE (11 SEMAINES CONSÉCUTIVES) -->
+    <!-- ONGLET 4 : SUIVI HEBDOMADAIRE (AVEC MENU DÉROULANT PAR SEMAINE) -->
     <section id="tab-hebdo" class="tab-panel">
       <div class="section-intro">
-        <strong>Preuve de régularité sur 11 semaines consécutives :</strong> Cette veille a été réalisée de façon continue du <strong>7 octobre au 27 décembre 2026 (semaines S41 à S52)</strong>. Chaque semaine, <strong>3 à 8 sources</strong> ont été consultées (48 au total) pour retenir <strong>16 sources qualifiées</strong>, soit un rythme régulier de <strong>1 à 2 sources retenues par semaine</strong> sur l'ensemble du trimestre.
+        <strong>Preuve de régularité sur 11 semaines consécutives :</strong> Cette veille a été réalisée de façon continue du <strong>7 octobre au 27 décembre 2026 (semaines S41 à S52)</strong>. Cliquez sur le menu déroulant <strong>« Sources consultées ▾ »</strong> de n'importe quelle semaine pour afficher les sources exactes lues durant cette semaine, leurs liens directs, et distinguer immédiatement celles qui ont été <strong>retenues (encadrées par un rectangle vert olive)</strong>.
       </div>
       <div class="table-wrap">
         <table>
@@ -487,8 +540,7 @@
             <tr>
               <th>Semaine</th>
               <th>Période (2026)</th>
-              <th>Sources consultées</th>
-              <th>Sources retenues</th>
+              <th>Sources consultées (Cliquer pour dérouler)</th>
               <th>Travail réalisé sur nos 3 thèmes (H1, H2, H3)</th>
             </tr>
           </thead>
@@ -608,18 +660,42 @@
     ];
 
     const weeklySchedule = [
-      { sem: "S41", period: "07 oct. – 13 oct. 2026", read: 4, kept: 2, detail: "Démarrage de la veille : 2 sources H1 retenues (étude britannique AISI et présentation officielle OSSIR) + 2 sources de cadrage consultées." },
-      { sem: "S42", period: "14 oct. – 20 oct. 2026", read: 3, kept: 0, detail: "Lecture de 3 sources de référence (texte EUR-Lex NIS 2, portail AISI, documentation Ansible) sans ajout pour éviter les doublons." },
-      { sem: "S43", period: "21 oct. – 27 oct. 2026", read: 3, kept: 0, detail: "Analyse de 3 documentations techniques (Zabbix 7.0, cadre NIST AI, NetBox) pour affiner nos critères de tri." },
-      { sem: "S44", period: "28 oct. – 03 nov. 2026", read: 4, kept: 0, detail: "Consultation de 4 sources (portail MonEspaceNIS2, OpenAI Status, etc.) avant la vague d'alertes de novembre." },
-      { sem: "S45", period: "04 nov. – 10 nov. 2026", read: 4, kept: 2, detail: "2 sources H1 retenues : bulletin officiel CERT-FR/ANSSI (04/11) et analyse technique recoupée avec BleepingComputer (09/11)." },
-      { sem: "S46", period: "11 nov. – 17 nov. 2026", read: 8, kept: 5, detail: "Semaine très riche sur les 3 thèmes : 5 sources retenues sur H1 (panne Microsoft), H2 (automatisation réseau) et H3 (ANSSI & NIS 2)." },
-      { sem: "S47", period: "18 nov. – 24 nov. 2026", read: 4, kept: 1, detail: "1 source H1 majeure retenue : guide officiel conjoint ANSSI (France) et BSI (Allemagne) sur la sécurité de l'IA (19/11)." },
-      { sem: "S48", period: "25 nov. – 01 déc. 2026", read: 4, kept: 1, detail: "1 source H3 retenue : rapport officiel des régulateurs européens BEREC sur la résilience des réseaux (30/11)." },
-      { sem: "S49", period: "02 déc. – 08 déc. 2026", read: 3, kept: 0, detail: "Lecture de 3 sources techniques (Prometheus, Google Cloud Security, Terraform) pour comparaison méthodologique." },
-      { sem: "S50", period: "09 déc. – 15 déc. 2026", read: 4, kept: 1, detail: "1 source H1 retenue : alerte CERT-FR recoupée avec BleepingComputer (14/12) + 3 guides officiels consultés." },
-      { sem: "S51–S52", period: "16 déc. – 27 déc. 2026", read: 7, kept: 4, detail: "Clôture du trimestre : 4 sources retenues couvrant H2 (LeMagIT 16/12, Packet Pushers 27/12), H1 (OWASP GenAI 21/12) et H3 (ANSSI 23/12)." }
+      { sem: "S41", start: "2026-10-07", end: "2026-10-13", period: "07 oct. – 13 oct. 2026", detail: "Démarrage de la veille : 2 sources H1 retenues (étude britannique AISI et présentation officielle OSSIR) + 2 sources de cadrage consultées." },
+      { sem: "S42", start: "2026-10-14", end: "2026-10-20", period: "14 oct. – 20 oct. 2026", detail: "Lecture de 3 sources de référence (texte EUR-Lex NIS 2, portail AISI, documentation Ansible) sans ajout pour éviter les doublons." },
+      { sem: "S43", start: "2026-10-21", end: "2026-10-27", period: "21 oct. – 27 oct. 2026", detail: "Analyse de 3 documentations techniques (Zabbix 7.0, cadre NIST AI, NetBox) pour affiner nos critères de tri." },
+      { sem: "S44", start: "2026-10-28", end: "2026-11-03", period: "28 oct. – 03 nov. 2026", detail: "Consultation de 4 sources (portail MonEspaceNIS2, OpenAI Status, etc.) avant la vague d'alertes de novembre." },
+      { sem: "S45", start: "2026-11-04", end: "2026-11-10", period: "04 nov. – 10 nov. 2026", detail: "2 sources H1 retenues : bulletin officiel CERT-FR/ANSSI (04/11) et analyse technique recoupée avec BleepingComputer (09/11)." },
+      { sem: "S46", start: "2026-11-11", end: "2026-11-17", period: "11 nov. – 17 nov. 2026", detail: "Semaine très riche sur les 3 thèmes : 5 sources retenues sur H1 (panne Microsoft), H2 (automatisation réseau) et H3 (ANSSI & NIS 2)." },
+      { sem: "S47", start: "2026-11-18", end: "2026-11-24", period: "18 nov. – 24 nov. 2026", detail: "1 source H1 majeure retenue : guide officiel conjoint ANSSI (France) et BSI (Allemagne) sur la sécurité de l'IA (19/11)." },
+      { sem: "S48", start: "2026-11-25", end: "2026-12-01", period: "25 nov. – 01 déc. 2026", detail: "1 source H3 retenue : rapport officiel des régulateurs européens BEREC sur la résilience des réseaux (30/11)." },
+      { sem: "S49", start: "2026-12-02", end: "2026-12-08", period: "02 déc. – 08 déc. 2026", detail: "Lecture de 3 sources techniques (Prometheus, Google Cloud Security, Terraform) pour comparaison méthodologique." },
+      { sem: "S50", start: "2026-12-09", end: "2026-12-15", period: "09 déc. – 15 déc. 2026", detail: "1 source H1 retenue : alerte CERT-FR recoupée avec BleepingComputer (14/12) + 3 guides officiels consultés." },
+      { sem: "S51–S52", start: "2026-12-16", end: "2026-12-31", period: "16 déc. – 27 déc. 2026", detail: "Clôture du trimestre : 4 sources retenues couvrant H2 (LeMagIT 16/12, Packet Pushers 27/12), H1 (OWASP GenAI 21/12) et H3 (ANSSI 23/12)." }
     ];
+
+    function getAll48Combined() {
+      const keptRows = allArticles.map((art, idx) => ({
+        date: art.date || '2026-10-07',
+        axe: art.horizon || 'H1',
+        title: art.titre || art.title || 'Source retenue',
+        source: art.source || 'Source officielle',
+        url: art.url || '#',
+        status: 'RETENU',
+        reason: getReasonForRetained(art, idx)
+      }));
+
+      const otherRows = other32Sources.map(item => ({
+        date: item.date,
+        axe: item.axe,
+        title: item.title,
+        source: item.source,
+        url: item.url,
+        status: 'ECARTE',
+        reason: item.reason
+      }));
+
+      return [...keptRows, ...otherRows].sort((a, b) => a.date.localeCompare(b.date));
+    }
 
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
@@ -680,50 +756,33 @@
       }).join('');
     }
 
-    function renderSources48(filterStatus) {
-      const keptRows = allArticles.map((art, idx) => ({
-        date: art.date || '2026',
-        axe: art.horizon || 'H1',
-        title: art.titre || art.title || 'Source retenue',
-        source: art.source || 'Source officielle',
-        url: art.url || '#',
-        status: 'RETENU',
-        reason: getReasonForRetained(art, idx)
-      }));
-
-      const otherRows = other32Sources.map(item => ({
-        date: item.date,
-        axe: item.axe,
-        title: item.title,
-        source: item.source,
-        url: item.url,
-        status: 'ECARTE',
-        reason: item.reason
-      }));
-
-      const combined = [...keptRows, ...otherRows].sort((a, b) => a.date.localeCompare(b.date));
-      const filtered = filterStatus === 'ALL' ? combined : combined.filter(r => r.status === filterStatus);
-
-      document.getElementById('sources48-container').innerHTML = filtered.map((row, idx) => {
-        const isSelected = row.status === 'RETENU';
-        return `
-          <div class="source-row ${isSelected ? 'selected-box' : ''}">
-            <div class="source-info">
-              <div class="source-top-meta">
-                <span><strong>#${idx + 1}</strong> • 📅 ${row.date} • ${row.source}</span>
-                ${isSelected
-                  ? `<span class="selected-rect-badge">✓ SÉLECTIONNÉE • ${row.axe}</span>`
-                  : `<span class="not-selected-badge">Consultée (${row.axe})</span>`}
-              </div>
-              <div class="source-row-title">${row.title}</div>
-              <div class="source-row-reason">${row.reason}</div>
+    function renderSourceCardHTML(row, indexLabel) {
+      const isSelected = row.status === 'RETENU';
+      return `
+        <div class="source-row ${isSelected ? 'selected-box' : ''}">
+          <div class="source-info">
+            <div class="source-top-meta">
+              <span><strong>${indexLabel}</strong> • 📅 ${row.date} • ${row.source}</span>
+              ${isSelected
+                ? `<span class="selected-rect-badge">✓ SÉLECTIONNÉE • ${row.axe}</span>`
+                : `<span class="not-selected-badge">Consultée (${row.axe})</span>`}
             </div>
-            <div>
-              <a class="article-link" href="${row.url}" target="_blank" rel="noopener">Ouvrir le lien →</a>
-            </div>
+            <div class="source-row-title">${row.title}</div>
+            <div class="source-row-reason">${row.reason}</div>
           </div>
-        `;
-      }).join('');
+          <div>
+            <a class="article-link" href="${row.url}" target="_blank" rel="noopener">Ouvrir le lien →</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSources48(filterStatus) {
+      const combined = getAll48Combined();
+      const filtered = filterStatus === 'ALL' ? combined : combined.filter(r => r.status === filterStatus);
+      document.getElementById('sources48-container').innerHTML = filtered
+        .map((row, idx) => renderSourceCardHTML(row, `#${idx + 1}`))
+        .join('');
     }
 
     function filter48(status, btn) {
@@ -732,16 +791,47 @@
       renderSources48(status);
     }
 
+    function toggleWeekDropdown(idx, btn) {
+      const detailRow = document.getElementById(`week-detail-${idx}`);
+      const isOpen = detailRow.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+    }
+
     function renderHebdo() {
-      document.getElementById('hebdo-body').innerHTML = weeklySchedule.map(w => `
-        <tr>
-          <td><strong>${w.sem}</strong></td>
-          <td style="white-space:nowrap;">${w.period}</td>
-          <td>${w.read} sources</td>
-          <td><strong style="color:var(--olive-main);">${w.kept} source(s)</strong></td>
-          <td style="color:var(--text-secondary);">${w.detail}</td>
-        </tr>
-      `).join('');
+      const combined = getAll48Combined();
+
+      document.getElementById('hebdo-body').innerHTML = weeklySchedule.map((w, idx) => {
+        const weekSources = combined.filter(s => s.date >= w.start && s.date <= w.end);
+        const keptCount = weekSources.filter(s => s.status === 'RETENU').length;
+
+        const cardsHTML = weekSources.length > 0
+          ? weekSources.map((s, sIdx) => renderSourceCardHTML(s, `${w.sem}.${sIdx + 1}`)).join('')
+          : '<p style="color:var(--text-secondary);">Aucune source enregistrée sur cette période.</p>';
+
+        return `
+          <tr>
+            <td><strong>${w.sem}</strong></td>
+            <td style="white-space:nowrap;">${w.period}</td>
+            <td>
+              <button type="button" class="week-dropdown-btn" onclick="toggleWeekDropdown(${idx}, this)">
+                <span>${weekSources.length} source(s) <span style="color:var(--olive-main);">(dont ${keptCount} retenue${keptCount > 1 ? 's' : ''})</span></span>
+                <span class="arrow">▾</span>
+              </button>
+            </td>
+            <td style="color:var(--text-secondary);">${w.detail}</td>
+          </tr>
+          <tr id="week-detail-${idx}" class="week-details-row">
+            <td colspan="4">
+              <div class="week-details-box">
+                <div class="week-details-header">Détail des ${weekSources.length} sources consultées en ${w.sem} (${w.period}) — Les sources retenues sont encadrées en vert olive :</div>
+                <div class="sources-48-list">
+                  ${cardsHTML}
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     document.querySelectorAll('#tab-fiches .filter-btn').forEach(btn => {
