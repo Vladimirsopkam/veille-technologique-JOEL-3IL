@@ -176,8 +176,6 @@ def main():
         print(f"{len(newly_added)} nouvelle(s) source(s) ajoutée(s).")
         send_brevo_digest(newly_added)
     else:
-        print("Aucune nouvelle source à ajouter.")
-
-
-if __name__ == "__main__":
-    main()
+        print("Aucune nouvelle source — envoi d'un test Brevo avec le dernier article.")
+        if data["articles"]:
+            send_brevo_digest([data["articles"][0]])
