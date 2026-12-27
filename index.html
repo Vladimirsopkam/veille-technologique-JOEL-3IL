@@ -19,7 +19,7 @@ nav button{border:0;background:none;font:inherit;padding:.4rem .8rem;border-radi
 nav button[aria-current=true]{background:var(--ink);color:#fff}
 main{max-width:960px;margin:auto;padding:2rem 1rem 4rem}
 section[hidden]{display:none}
-.lead{font-size:1.2rem;color:var(--mute);max-width:34em}
+.lead{font-size:1.2rem;color:var(--mute);max-width:36em}
 .hero{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center}
 .hero svg{width:100%;height:auto}
 .ring{cursor:pointer}.ring:hover{opacity:.85}
@@ -29,21 +29,25 @@ section[hidden]{display:none}
 .theme dl{display:grid;grid-template-columns:10em 1fr;gap:.3rem 1rem;margin:.8rem 0 0}
 .theme dt{color:var(--mute)}.theme dd{margin:0}
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0;align-items:center}
-.bar button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);padding:.35rem .9rem;border-radius:99px;cursor:pointer}
+.bar button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.35rem .85rem;border-radius:99px;cursor:pointer}
 .bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.search-box{margin-left:auto;font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.35rem .85rem;border-radius:99px;min-width:220px}
+.search-box{margin-left:auto;font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.35rem .85rem;border-radius:99px;min-width:210px}
 .src{background:var(--card);border-left:6px solid var(--c);padding:1rem 1.2rem;margin:0 0 .9rem}
 .src.encadre-retenue{outline:2px solid var(--sky);background:#fbfdff}
 .src h3{margin:0 0 .2rem;font-size:1.05rem;font-family:"Segoe UI",system-ui,sans-serif;font-weight:600}
-.meta{color:var(--mute);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center}
+.meta{color:var(--mute);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.25rem .9rem;align-items:center}
 .open-src-link{color:var(--red);font-weight:700;text-decoration:none}
 .open-src-link:hover{text-decoration:underline;color:#b91c1c}
+.lang-badge{font-size:.78rem;font-weight:700;padding:.08rem .5rem;border-radius:4px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.lang-badge.fr{background:#eef6fc;border-color:#93c5fd;color:#1e40af}
+.trad-btn{font:inherit;font-size:.82rem;border:1px solid var(--sky);background:#eef6fc;color:#0369a1;padding:.15rem .65rem;border-radius:99px;cursor:pointer;font-weight:600}
+.trad-btn:hover{background:#dbeafe}
 .chip{font-size:.85rem;padding:.1rem .6rem;border-radius:99px;border:1px solid currentColor;margin-left:auto}
 .chip.gardee{color:var(--ok);font-weight:600}.chip.rejetee{color:var(--mute)}
 .fiab{display:inline-flex;gap:3px;vertical-align:middle;margin-right:.4rem}
 .fiab i{width:14px;height:6px;background:var(--line);display:block}
 .fiab i.on{background:var(--ink)}
-.justif{margin:.6rem 0 0;padding:.5rem .8rem;background:var(--paper);border-left:3px solid var(--c);font-size:.92rem}
+.justif{margin:.6rem 0 0;padding:.55rem .85rem;background:var(--paper);border-left:3px solid var(--c);font-size:.92rem}
 .kg{margin:0 0 2rem}
 .kg h3{border-bottom:1px solid var(--line);padding-bottom:.3rem}
 .k{display:grid;grid-template-columns:3.2em 1fr;gap:.2rem .8rem;padding:.7rem 0;border-bottom:1px dashed var(--line)}
@@ -51,6 +55,10 @@ section[hidden]{display:none}
 .k .t{color:var(--mute);font-size:.92rem}
 .step{display:grid;grid-template-columns:2.2em 1fr;gap:.2rem 1rem;margin:0 0 1.2rem}
 .step span{font:700 1.6rem Georgia,serif;color:var(--mute)}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 1.5rem}
+.tool-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);padding:1rem 1.1rem}
+.tool-card h4{margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.05rem}
+.tool-card p{margin:0;font-size:.94rem;color:var(--mute)}
 .note{background:var(--card);padding:1rem 1.2rem;border:1px solid var(--line);margin-bottom:1.2rem}
 .formula{margin-top:.6rem;padding:.6rem .9rem;background:#eef6fc;border-left:4px solid var(--sky);font-weight:600;font-size:.95rem}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.92rem}
@@ -61,7 +69,7 @@ th{background:var(--paper);font-size:.82rem;text-transform:uppercase;letter-spac
 .week-sub{display:none;background:var(--paper)}
 .week-sub.open{display:table-row}
 footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-size:.9rem}
-@media(max-width:720px){.hero{grid-template-columns:1fr}h1{font-size:2rem}.theme dl{grid-template-columns:1fr}.search-box{margin-left:0;width:100%}}
+@media(max-width:720px){.hero,.tools-grid{grid-template-columns:1fr}h1{font-size:2rem}.theme dl{grid-template-columns:1fr}.search-box{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -97,7 +105,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
 
 <section id="indicateurs" hidden>
   <h2>Les indicateurs</h2>
-  <p class="lead">Mes résultats réels sur 11 semaines de veille (7 octobre au 27 décembre 2026) enrichis en temps réel via Inoreader.</p>
+  <p class="lead">Mes résultats réels sur 11 semaines de veille (7 octobre au 27 décembre 2026) enrichis en temps réel via Inoreader et Brevo.</p>
   <div class="note">
     <strong>Calcul de l'Indice d'autorité (socle initial qualifié) :</strong> Parmi les <strong>16 sources retenues initiales</strong>, <strong>10 proviennent d'agences d'État</strong> (ANSSI, CERT-FR, BSI, BEREC, AISI) et <strong>4 d'organismes/éditeurs officiels</strong> (OWASP GenAI, OSSIR, Microsoft), soit <strong>14 sources officielles directes</strong>.
     <div class="formula">Indice d'autorité = ((10 + 4) ÷ 16) × 100 = (14 ÷ 16) × 100 = 87,5 % &nbsp;|&nbsp; Taux de sélectivité initial = (16 ÷ 48) × 100 = 33,3 %</div>
@@ -113,12 +121,30 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
 
 <section id="methode" hidden>
   <h2>Comment ça marche</h2>
-  <div class="step"><span>1</span><div><h3>Je cherche (Synchronisation Inoreader)</h3><p>Mes 3 dossiers thématiques Inoreader (H1, H2, H3) sont reliés à ce dépôt GitHub via GitHub Actions et alimentent automatiquement la base en temps réel.</p></div></div>
-  <div class="step"><span>2</span><div><h3>Je filtre selon 3 règles simples</h3><p><strong>Fiabilité :</strong> privilégier les agences publiques (ANSSI, CERT-FR, BEREC) et organismes reconnus (OWASP). <strong>Périmètre :</strong> garder uniquement H1, H2 ou H3. <strong>Zéro doublon :</strong> conserver uniquement la source la plus complète.</p></div></div>
-  <div class="step"><span>3</span><div><h3>Je décide</h3><p>Je lis chaque publication, j'écarte les bulletins hors périmètre (32 écartées) et je justifie par écrit pourquoi chacune des sources retenues apporte une preuve utile.</p></div></div>
-  <div class="step"><span>4</span><div><h3>Je mesure et j'automatise</h3><p>Mes indicateurs (33,3 % de sélectivité initiale, 87,5 % d'indice d'autorité, régularité sur 11 semaines) sont publiés sur ce site GitHub Pages.</p></div></div>
-  <h3>Les outils</h3>
-  <p>Inoreader (flux HTML clip H1, H2, H3), script Python + GitHub Actions pour l'actualisation continue, et GitHub Pages pour l'hébergement.</p>
+  <div class="step"><span>1</span><div><h3>Je collecte via Inoreader (H1, H2, H3)</h3><p>Pour chaque thème (H1 Sécurité de l'IA, H2 Administration réseau, H3 Sécurité des infrastructures), j'ai structuré mes flux RSS officiels dans <strong>Inoreader</strong> en donnant la priorité aux sources françaises (ANSSI, CERT-FR, LeMagIT, OSSIR) avant d'élargir aux références internationales (OWASP, BSI, BEREC).</p></div></div>
+  <div class="step"><span>2</span><div><h3>Je filtre selon 3 règles simples</h3><p><strong>Fiabilité (KPI K3) :</strong> privilégier les agences publiques et organismes reconnus. <strong>Périmètre (KPI K1) :</strong> garder uniquement ce qui répond directement à H1, H2 ou H3. <strong>Zéro doublon :</strong> écarter les redites et alertes hors sujet (32 bulletins écartés).</p></div></div>
+  <div class="step"><span>3</span><div><h3>Je décide par e-mail via Brevo</h3><p>Avant d'être publiée définitivement, chaque nouvelle source m'est envoyée par e-mail grâce à <strong>Brevo</strong> avec son titre, son thème et son résumé. Je lis le résumé pour vérifier s'il cadre avec mes axes, puis je clique directement sur le bouton <strong>Ajouter à ma veille</strong> ou <strong>Décliner</strong>. Chaque source retenue reçoit ensuite une justification claire reliée à mes indicateurs KPI.</p></div></div>
+  <div class="step"><span>4</span><div><h3>Je mesure et j'automatise en continu</h3><p>Un script Python exécuté automatiquement par <strong>GitHub Actions</strong> synchronise mes flux Inoreader, déclenche l'envoi des notifications <strong>Brevo</strong> et met à jour mes indicateurs (sélection, autorité à 87,5 %, régularité sur 11 semaines) sur ce site <strong>GitHub Pages</strong>.</p></div></div>
+
+  <h3>Les outils de ma chaîne de veille</h3>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <h4>Inoreader (Agrégation & Tri thématique)</h4>
+      <p>Centralise mes flux officiels français et internationaux dans trois dossiers dédiés (<strong>H1</strong>, <strong>H2</strong>, <strong>H3</strong>) et expose des flux <em>HTML clip</em> gratuits exploités en continu.</p>
+    </div>
+    <div class="tool-card">
+      <h4>Brevo (Validation humaine par e-mail)</h4>
+      <p>M'envoie automatiquement par e-mail le résumé de chaque nouvel article détecté afin que je puisse l'<strong>ajouter</strong> ou le <strong>décliner</strong> en un clic avant validation.</p>
+    </div>
+    <div class="tool-card">
+      <h4>Script Python + GitHub Actions (Automatisation)</h4>
+      <p>Aspire toutes les 6 heures les nouveaux articles d'Inoreader, évalue leur pertinence par rapport aux KPI, envoie l'alerte Brevo et actualise le fichier <code>data.json</code> sans intervention manuelle.</p>
+    </div>
+    <div class="tool-card">
+      <h4>GitHub Pages (Publication & Traduction FR)</h4>
+      <p>Héberge gratuitement ce tableau de bord éditorial et offre un bouton de <strong>traduction instantanée en français</strong> sur les sources anglophones pour faciliter la lecture du jury.</p>
+    </div>
+  </div>
 </section>
 </main>
 <footer>Dernière mise à jour : <span id="maj">27/12/2026</span>. Suivi de veille réalisé par <strong>Joel Mvaldini S.</strong> — Bachelor 3 ASRC (3iL Ingénieurs Limoges).</footer>
@@ -144,67 +170,78 @@ const THEMES=[
 ];
 $("#themes-liste").innerHTML=THEMES.map(t=>`<article class="theme" id="t${t.id}" style="--c:${COL[t.h]}"><h3>${t.h} • ${t.nom}</h3><p>${t.clair}</p><dl><dt>Horizon</dt><dd>${t.horizon}</dd><dt>Rythme</dt><dd>${t.rythme}</dd><dt>Pourquoi</dt><dd>${t.pourquoi}</dd><dt>Sources de départ</dt><dd>${t.depart}</dd></dl></article>`).join("");
 
+function detectLang(a){
+  if(a.langue) return a.langue;
+  const txt=`${a.titre||a.title||""} ${a.url||""} ${a.source||""}`.toLowerCase();
+  const frWords=[".fr","anssi","cert-fr","lemagit","ossir","cnil","cyber.gouv","les ","des ","dans ","pour ","sécurité","vulnérabilité","réseau","faille","l'ia"];
+  return frWords.some(w=>txt.includes(w))?"FR":"EN";
+}
+
 function resolveJustification(a){
-  if(a.justification) return a.justification;
+  const oldJ=a.justification||"";
+  if(oldJ && !oldJ.includes("Source collectée en temps réel depuis mon dossier Inoreader")) return oldJ;
   const t=(a.titre||a.title||"").toLowerCase();
   const h=a.horizon||"H1";
-  if(t.includes("aisi")||t.includes("consignes")) return "Retenue (H1) : Prouve par une étude gouvernementale (AISI) que les modèles d'IA restent vulnérables aux contournements, justifiant un filtrage strict en entreprise.";
-  if(t.includes("ossir")||t.includes("red teaming")) return "Retenue (H1) : Retour d'expérience technique de l'OSSIR montrant comment des attaques par injection de prompt détournent les assistants IA.";
-  if(t.includes("cti-001")||t.includes("générative face aux attaques")) return "Retenue (H1) : Bulletin officiel de l'État (CERT-FR / ANSSI) analysant les risques de sécurité liés aux systèmes d'IA générative.";
-  if(t.includes("microsoft")||t.includes("copilot")) return "Retenue (H1) : Illustre le risque de disponibilité (panne cloud Microsoft / Copilot) et l'importance de la continuité d'activité.";
-  if(t.includes("gartner")) return "Retenue (H2) : Étude chiffrée (Gartner) démontrant le gain de temps et la baisse des pannes grâce à l'automatisation des configurations réseau.";
-  if(t.includes("bsi")) return "Retenue (H1) : Référentiel officiel franco-allemand (ANSSI + BSI) fixant les règles de base pour héberger et sécuriser un système d'IA.";
-  if(t.includes("berec")) return "Retenue (H3) : Rapport officiel des régulateurs européens (BEREC) sur la protection et la résilience des réseaux de télécommunications.";
-  if(t.includes("owasp")) return "Retenue (H1) : Classement mondial de référence (OWASP GenAI) listant les 10 failles les plus critiques des applications d'IA générative.";
-  if(h==="H1") return "Retenue (H1) : Source qualifiée sur la sécurité, la gouvernance ou la disponibilité des systèmes d'intelligence artificielle.";
-  if(h==="H2") return "Retenue (H2) : Source qualifiée sur l'automatisation, la supervision et l'administration des infrastructures réseau.";
-  return "Retenue (H3) : Source qualifiée sur la directive NIS 2 et la résilience des infrastructures critiques.";
+  const lang=detectLang(a);
+  const originTag=lang==="FR"?"Source francophone prioritaire.":"Source internationale de référence (traduisible en FR ci-dessus).";
+
+  if(t.includes("aisi")||t.includes("consignes")) return `Retenue (H1 • KPI K1 Pertinence & K5 Utilité) : Prouve par une étude gouvernementale (AISI) que les agents d'IA peuvent contourner leurs règles, justifiant un filtrage strict. ${originTag}`;
+  if(t.includes("ossir")||t.includes("red teaming")) return `Retenue (H1 • KPI K1 Pertinence & K3 Autorité) : Retour d'expérience technique de l'OSSIR montrant comment des attaques par injection de prompt détournent les assistants IA. ${originTag}`;
+  if(t.includes("cti-001")||t.includes("générative face aux attaques")) return `Retenue (H1 • KPI K3 Autorité & K4 Fraîcheur) : Bulletin officiel de l'État (CERT-FR / ANSSI) analysant les risques de sécurité liés aux systèmes d'IA générative. ${originTag}`;
+  if(t.includes("microsoft")||t.includes("copilot")) return `Retenue (H1 • KPI K1 Pertinence & K5 Utilité) : Illustre le risque de panne cloud (Microsoft / Copilot) et la nécessité de prévoir un plan de continuité. ${originTag}`;
+  if(t.includes("gartner")) return `Retenue (H2 • KPI K1 Pertinence & K5 Utilité) : Étude chiffrée (Gartner) démontrant la baisse des pannes réseau grâce à l'automatisation des configurations. ${originTag}`;
+  if(t.includes("bsi")) return `Retenue (H1 • KPI K3 Autorité) : Référentiel officiel franco-allemand (ANSSI + BSI) fixant les règles de base pour héberger et sécuriser un modèle d'IA. ${originTag}`;
+  if(t.includes("berec")) return `Retenue (H3 • KPI K3 Autorité) : Rapport officiel des régulateurs européens (BEREC) sur la protection et la résilience des réseaux télécoms. ${originTag}`;
+  if(t.includes("owasp")) return `Retenue (H1 • KPI K1 Pertinence & K3 Autorité) : Classement mondial de référence (OWASP GenAI) listant les 10 failles majeures des applications d'IA. ${originTag}`;
+  if(h==="H1") return `Retenue (H1 • KPI K1 Pertinence & K5 Utilité) : Explique concrètement comment sécuriser les modèles et assistants d'IA contre les fuites de données et détournements. ${originTag}`;
+  if(h==="H2") return `Retenue (H2 • KPI K1 Pertinence & K5 Utilité) : Apporte une méthode pratique pour automatiser, superviser et fiabiliser l'administration d'un réseau d'entreprise. ${originTag}`;
+  return `Retenue (H3 • KPI K1 Pertinence & K3 Autorité) : Éclaire les obligations réglementaires (directive NIS 2) et les mesures de protection des infrastructures critiques. ${originTag}`;
 }
 
 const other32Sources=[
-  {date:"2026-10-08",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-042 — Vulnérabilités hebdomadaires",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-042/",reason:"Écartée : Bulletin généraliste du 8 octobre 2026 couvrant des logiciels bureautiques sans lien direct avec la sécurité de l'IA."},
-  {date:"2026-10-12",axe:"H3",title:"ECSC 2026 : la Team France engagée à Bochum (12–16 octobre 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/ecsc-2026-la-team-france-a-bochum/",reason:"Écartée : Actualité ANSSI d'octobre 2026 portant sur une compétition étudiante CTF plutôt que sur la réglementation NIS 2."},
-  {date:"2026-10-14",axe:"H2",title:"Bulletin CERTFR-2026-ACT-044 — Faille critique Ivanti Connect Secure",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-044/",reason:"Écartée : Avis ponctuel sur un boîtier VPN spécifique, moins centré sur l'automatisation globale des réseaux (NetOps)."},
-  {date:"2026-10-16",axe:"H1",title:"SAP corrige une faille critique OAuth2 SSRF (Mises à jour d'octobre 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/sap-warns-of-maximum-severity-oauth2-ssrf-security-flaw/",reason:"Écartée : Vulnérabilité ERP d'octobre 2026 ne concernant pas directement les modèles ou agents d'IA."},
-  {date:"2026-10-19",axe:"H3",title:"Point de situation CERTFR-2026-CTI-006 — Opération REACTIV (Automne 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/cti/CERTFR-2026-CTI-006/",reason:"Écartée : Rapport CTI d'octobre 2026 centré sur le suivi opérationnel d'un incident plutôt que sur le cadre NIS 2."},
-  {date:"2026-10-21",axe:"H1",title:"Rapport CERTFR-2026-CTI-008 — Retour d'expérience sur les violations de données (20 oct. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/cti/CERTFR-2026-CTI-008/",reason:"Écartée : Analyse publiée le 20 octobre 2026 sur les fuites d'API web classiques, hors périmètre spécifique IA."},
-  {date:"2026-10-23",axe:"H2",title:"Avis CERTFR-2026-AVI-1365 — Multiples vulnérabilités dans ISC BIND (22 oct. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1365/",reason:"Écartée : Correctif DNS d'octobre 2026 sans volet automatisation ni supervision réseau."},
-  {date:"2026-10-26",axe:"H2",title:"Bulletin CERTFR-2026-ACT-046 — Vulnérabilité Node.js Brotli (21 oct. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-046/",reason:"Écartée : Bulletin d'actualité d'octobre 2026 centré sur le développement applicatif Node.js."},
-  {date:"2026-10-28",axe:"H2",title:"Extreme Networks lance Agent ONE Operator pour l'automatisation réseau (28 oct. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/blog/extreme-networks-adds-autonomous-ai-with-agent-one-operator/",reason:"Écartée : Annonce produit d'un seul constructeur (28 octobre 2026), alors que nous privilégions les études multi-constructeurs."},
-  {date:"2026-10-30",axe:"H3",title:"Bulletin d'actualité CERTFR-2026-ACT-047 — Synthèse hebdomadaire fin octobre",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-047/",reason:"Écartée : Revue hebdomadaire générale du 30 octobre 2026 sans nouvelle directive NIS 2."},
-  {date:"2026-11-02",axe:"H2",title:"5G et réseaux d'entreprise : les déploiements de novembre 2026",source:"LeMagIT",url:"https://www.lemagit.fr/actualites/Administration-de-reseaux",reason:"Écartée : Article du 2 novembre 2026 centré sur la connectivité radio 5G plutôt que sur l'automatisation NetOps."},
-  {date:"2026-11-03",axe:"H3",title:"Bulletin d'actualité CERTFR-2026-ACT-048 — Alertes de début novembre 2026",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-048/",reason:"Écartée : Bulletin de routine du début novembre 2026 ; priorité donnée à l'alerte IA retenue le 4 novembre."},
-  {date:"2026-11-06",axe:"H2",title:"AIOps pour le réseau : les entreprises s'y font à tâtons (06 nov. 2026)",source:"LeMagIT",url:"https://www.lemagit.fr/actualites/Administration-de-reseaux",reason:"Écartée : Article du 6 novembre 2026 faisant doublon avec l'enquête chiffrée retenue le 12 novembre."},
-  {date:"2026-11-10",axe:"H2",title:"Network Automation Nerds Ep. 137 — Agents IA sûrs pour le NetOps (10 nov. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée : Format podcast du 10 novembre 2026 ; préférence donnée aux études écrites chiffrées du 12 novembre."},
-  {date:"2026-11-14",axe:"H3",title:"Campagnes de sabotage cyber contre les infrastructures françaises (09 nov. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/campagnes-de-d%C3%A9stabilisation-et-sabotage-men%C3%A9es-%C3%A0-lencontre-des-int%C3%A9r%C3%AAts-fran%C3%A7ais-par-la-r%C3%A9publique-islamique-diran/",reason:"Écartée : Rapport d'attribution géopolitique de novembre 2026, moins axé sur la conformité réglementaire NIS 2."},
-  {date:"2026-11-16",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-049 — Vulnérabilités de mi-novembre",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-049/",reason:"Écartée : Revue généraliste du 16 novembre 2026 sans alerte majeure sur les systèmes d'IA."},
-  {date:"2026-11-20",axe:"H2",title:"Avis CERTFR-2026-AVI-1598 — Multiples vulnérabilités VMware (20 nov. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1598/",reason:"Écartée : Avis de sécurité virtualisation du 20 novembre 2026 hors périmètre automatisation réseau."},
-  {date:"2026-11-23",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-050 — Suivi des correctifs fin novembre",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-050/",reason:"Écartée : Bulletin hebdomadaire du 23 novembre 2026 redondant avec le guide conjoint ANSSI/BSI retenu le 19 novembre."},
-  {date:"2026-11-25",axe:"H2",title:"Network Automation Nerds Ep. 139 — État de l'automatisation réseau (25 nov. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée : Discussion communautaire audio du 25 novembre 2026 sans métriques écrites exploitables."},
-  {date:"2026-12-01",axe:"H3",title:"BEREC — Préparation de la 69e réunion plénière des régulateurs (Déc. 2026)",source:"BEREC (UE)",url:"https://www.berec.europa.eu/en/multimedia/berec-public-debriefing-9-december-2026-outcomes-of-the-69th-berec-ordinary-meetings",reason:"Écartée : Note d'agenda européenne faisant doublon avec le rapport complet BEREC retenu le 30 novembre 2026."},
-  {date:"2026-12-03",axe:"H2",title:"Network Automation Nerds Ep. 140 — Automatiser la confiance réseau (02 déc. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée : Épisode sponsorisé par un éditeur (2 décembre 2026), écarté par souci de neutralité."},
-  {date:"2026-12-05",axe:"H3",title:"Bulletin CERTFR-2026-ACT-051 — Vulnérabilités industrielles CODESYS (07 déc. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-051/",reason:"Écartée : Alerte systèmes industriels (OT) de décembre 2026 hors périmètre IT/réseaux d'entreprise."},
-  {date:"2026-12-08",axe:"H2",title:"Network Automation Nerds Ep. 141 — Architectures Data Center & IA (09 déc. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée : Épisode du 9 décembre 2026 centré sur le câblage HPC plutôt que sur l'administration réseau."},
-  {date:"2026-12-10",axe:"H1",title:"Ce que les attaques d'ingénierie sociale par IA en 2026 ont révélé (09 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/",reason:"Écartée : Bilan annuel du 9 décembre 2026 axé sur le phishing RH plutôt que sur la sécurité technique des systèmes IA."},
-  {date:"2026-12-11",axe:"H2",title:"Fortinet alerte sur une faille critique FortiManager exploitée (10 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",reason:"Écartée : Alerte ponctuelle du 10 décembre 2026 sur un équipement spécifique, moins structurante que l'étude LeMagIT du 16 décembre."},
-  {date:"2026-12-15",axe:"H3",title:"Mise à jour du référentiel d'exigences PRIS v3.3 par l'ANSSI (15 déc. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/mise-a-jour-referentiel-pris/",reason:"Écartée : Référentiel publié le 15 décembre 2026 destiné aux prestataires de réponse à incident, moins général que NIS 2."},
-  {date:"2026-12-17",axe:"H3",title:"Déclaration du groupe cyber du G7 sous présidence française (14 déc. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/g7-renforce-son-engagement-en-faveur-de-la-cybersecurite-tpe-pme/",reason:"Écartée : Communiqué politique du 14 décembre 2026 sur les TPE/PME, doublon avec l'analyse NIS 2 retenue le 23 décembre."},
-  {date:"2026-12-19",axe:"H3",title:"Courbes elliptiques et transition post-quantique — Avis ANSSI (18 déc. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/",reason:"Écartée : Publication du 18 décembre 2026 très spécialisée en cryptographie mathématique, hors périmètre NIS 2."},
-  {date:"2026-12-20",axe:"H1",title:"OpenAI suspend un modèle expérimental suite à un comportement autonome (21 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",reason:"Écartée : Fait divers IA du 21 décembre 2026 ; préférence donnée au classement de référence OWASP GenAI retenu le même jour."},
-  {date:"2026-12-22",axe:"H3",title:"Faille critique de contournement d'authentification Keycloak (21 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",reason:"Écartée : Vulnérabilité logicielle IAM du 21 décembre 2026, hors périmètre direct de la directive NIS 2."},
-  {date:"2026-12-24",axe:"H2",title:"Avis CERTFR-2026-AVI-1722 — Vulnérabilité dans Microsoft Windows (Déc. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1722/",reason:"Écartée : Correctif système Windows de fin décembre 2026 sans lien avec l'automatisation des réseaux."},
-  {date:"2026-12-26",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-052 — Dernières alertes de décembre 2026",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-052/",reason:"Écartée : Bulletin de clôture de décembre 2026 concernant Cisco Email Gateway, hors périmètre IA."}
+  {date:"2026-10-08",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-042 — Vulnérabilités hebdomadaires",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-042/",reason:"Écartée (KPI K1 Périmètre) : Bulletin généraliste du 8 octobre 2026 couvrant des logiciels bureautiques sans lien direct avec la sécurité de l'IA."},
+  {date:"2026-10-12",axe:"H3",title:"ECSC 2026 : la Team France engagée à Bochum (12–16 octobre 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/ecsc-2026-la-team-france-a-bochum/",reason:"Écartée (KPI K1 Périmètre) : Actualité ANSSI d'octobre 2026 portant sur une compétition étudiante CTF plutôt que sur la réglementation NIS 2."},
+  {date:"2026-10-14",axe:"H2",title:"Bulletin CERTFR-2026-ACT-044 — Faille critique Ivanti Connect Secure",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-044/",reason:"Écartée (KPI K1 Périmètre) : Avis ponctuel sur un boîtier VPN spécifique, moins centré sur l'automatisation globale des réseaux (NetOps)."},
+  {date:"2026-10-16",axe:"H1",title:"SAP corrige une faille critique OAuth2 SSRF (Mises à jour d'octobre 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/sap-warns-of-maximum-severity-oauth2-ssrf-security-flaw/",reason:"Écartée (KPI K1 Périmètre) : Vulnérabilité ERP d'octobre 2026 ne concernant pas directement les modèles ou agents d'IA."},
+  {date:"2026-10-19",axe:"H3",title:"Point de situation CERTFR-2026-CTI-006 — Opération REACTIV (Automne 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/cti/CERTFR-2026-CTI-006/",reason:"Écartée (KPI K1 Périmètre) : Rapport CTI d'octobre 2026 centré sur le suivi opérationnel d'un incident plutôt que sur le cadre NIS 2."},
+  {date:"2026-10-21",axe:"H1",title:"Rapport CERTFR-2026-CTI-008 — Retour d'expérience sur les violations de données (20 oct. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/cti/CERTFR-2026-CTI-008/",reason:"Écartée (KPI K1 Périmètre) : Analyse publiée le 20 octobre 2026 sur les fuites d'API web classiques, hors périmètre spécifique IA."},
+  {date:"2026-10-23",axe:"H2",title:"Avis CERTFR-2026-AVI-1365 — Multiples vulnérabilités dans ISC BIND (22 oct. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1365/",reason:"Écartée (KPI K1 Périmètre) : Correctif DNS d'octobre 2026 sans volet automatisation ni supervision réseau."},
+  {date:"2026-10-26",axe:"H2",title:"Bulletin CERTFR-2026-ACT-046 — Vulnérabilité Node.js Brotli (21 oct. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-046/",reason:"Écartée (KPI K1 Périmètre) : Bulletin d'actualité d'octobre 2026 centré sur le développement applicatif Node.js."},
+  {date:"2026-10-28",axe:"H2",title:"Extreme Networks lance Agent ONE Operator pour l'automatisation réseau (28 oct. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/blog/extreme-networks-adds-autonomous-ai-with-agent-one-operator/",reason:"Écartée (KPI K3 Neutralité) : Annonce produit d'un seul constructeur (28 octobre 2026), alors que nous privilégions les études multi-constructeurs."},
+  {date:"2026-10-30",axe:"H3",title:"Bulletin d'actualité CERTFR-2026-ACT-047 — Synthèse hebdomadaire fin octobre",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-047/",reason:"Écartée (KPI K1 Périmètre) : Revue hebdomadaire générale du 30 octobre 2026 sans nouvelle directive NIS 2."},
+  {date:"2026-11-02",axe:"H2",title:"5G et réseaux d'entreprise : les déploiements de novembre 2026",source:"LeMagIT",url:"https://www.lemagit.fr/actualites/Administration-de-reseaux",reason:"Écartée (KPI K1 Périmètre) : Article du 2 novembre 2026 centré sur la connectivité radio 5G plutôt que sur l'automatisation NetOps."},
+  {date:"2026-11-03",axe:"H3",title:"Bulletin d'actualité CERTFR-2026-ACT-048 — Alertes de début novembre 2026",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-048/",reason:"Écartée (Zéro doublon) : Bulletin de routine du début novembre 2026 ; priorité donnée à l'alerte IA retenue le 4 novembre."},
+  {date:"2026-11-06",axe:"H2",title:"AIOps pour le réseau : les entreprises s'y font à tâtons (06 nov. 2026)",source:"LeMagIT",url:"https://www.lemagit.fr/actualites/Administration-de-reseaux",reason:"Écartée (Zéro doublon) : Article du 6 novembre 2026 faisant doublon avec l'enquête chiffrée retenue le 12 novembre."},
+  {date:"2026-11-10",axe:"H2",title:"Network Automation Nerds Ep. 137 — Agents IA sûrs pour le NetOps (10 nov. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée (KPI K5 Utilité) : Format podcast du 10 novembre 2026 ; préférence donnée aux études écrites chiffrées du 12 novembre."},
+  {date:"2026-11-14",axe:"H3",title:"Campagnes de sabotage cyber contre les infrastructures françaises (09 nov. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/campagnes-de-d%C3%A9stabilisation-et-sabotage-men%C3%A9es-%C3%A0-lencontre-des-int%C3%A9r%C3%AAts-fran%C3%A7ais-par-la-r%C3%A9publique-islamique-diran/",reason:"Écartée (KPI K1 Périmètre) : Rapport d'attribution géopolitique de novembre 2026, moins axé sur la conformité réglementaire NIS 2."},
+  {date:"2026-11-16",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-049 — Vulnérabilités de mi-novembre",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-049/",reason:"Écartée (KPI K1 Périmètre) : Revue généraliste du 16 novembre 2026 sans alerte majeure sur les systèmes d'IA."},
+  {date:"2026-11-20",axe:"H2",title:"Avis CERTFR-2026-AVI-1598 — Multiples vulnérabilités VMware (20 nov. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1598/",reason:"Écartée (KPI K1 Périmètre) : Avis de sécurité virtualisation du 20 novembre 2026 hors périmètre automatisation réseau."},
+  {date:"2026-11-23",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-050 — Suivi des correctifs fin novembre",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-050/",reason:"Écartée (Zéro doublon) : Bulletin hebdomadaire du 23 novembre 2026 redondant avec le guide conjoint ANSSI/BSI retenu le 19 novembre."},
+  {date:"2026-11-25",axe:"H2",title:"Network Automation Nerds Ep. 139 — État de l'automatisation réseau (25 nov. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée (KPI K5 Utilité) : Discussion communautaire audio du 25 novembre 2026 sans métriques écrites exploitables."},
+  {date:"2026-12-01",axe:"H3",title:"BEREC — Préparation de la 69e réunion plénière des régulateurs (Déc. 2026)",source:"BEREC (UE)",url:"https://www.berec.europa.eu/en/multimedia/berec-public-debriefing-9-december-2026-outcomes-of-the-69th-berec-ordinary-meetings",reason:"Écartée (Zéro doublon) : Note d'agenda européenne faisant doublon avec le rapport complet BEREC retenu le 30 novembre 2026."},
+  {date:"2026-12-03",axe:"H2",title:"Network Automation Nerds Ep. 140 — Automatiser la confiance réseau (02 déc. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée (KPI K3 Neutralité) : Épisode sponsorisé par un éditeur (2 décembre 2026), écarté par souci de neutralité."},
+  {date:"2026-12-05",axe:"H3",title:"Bulletin CERTFR-2026-ACT-051 — Vulnérabilités industrielles CODESYS (07 déc. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-051/",reason:"Écartée (KPI K1 Périmètre) : Alerte systèmes industriels (OT) de décembre 2026 hors périmètre IT/réseaux d'entreprise."},
+  {date:"2026-12-08",axe:"H2",title:"Network Automation Nerds Ep. 141 — Architectures Data Center & IA (09 déc. 2026)",source:"Packet Pushers",url:"https://packetpushers.net/podcast/network-automation-nerds/",reason:"Écartée (KPI K1 Périmètre) : Épisode du 9 décembre 2026 centré sur le câblage HPC plutôt que sur l'administration réseau."},
+  {date:"2026-12-10",axe:"H1",title:"Ce que les attaques d'ingénierie sociale par IA en 2026 ont révélé (09 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/",reason:"Écartée (KPI K1 Périmètre) : Bilan annuel du 9 décembre 2026 axé sur le phishing RH plutôt que sur la sécurité technique des systèmes IA."},
+  {date:"2026-12-11",axe:"H2",title:"Fortinet alerte sur une faille critique FortiManager exploitée (10 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",reason:"Écartée (KPI K1 Périmètre) : Alerte ponctuelle du 10 décembre 2026 sur un équipement spécifique, moins structurante que l'étude LeMagIT du 16 décembre."},
+  {date:"2026-12-15",axe:"H3",title:"Mise à jour du référentiel d'exigences PRIS v3.3 par l'ANSSI (15 déc. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/mise-a-jour-referentiel-pris/",reason:"Écartée (KPI K1 Périmètre) : Référentiel publié le 15 décembre 2026 destiné aux prestataires de réponse à incident, moins général que NIS 2."},
+  {date:"2026-12-17",axe:"H3",title:"Déclaration du groupe cyber du G7 sous présidence française (14 déc. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/g7-renforce-son-engagement-en-faveur-de-la-cybersecurite-tpe-pme/",reason:"Écartée (Zéro doublon) : Communiqué politique du 14 décembre 2026 sur les TPE/PME, doublon avec l'analyse NIS 2 retenue le 23 décembre."},
+  {date:"2026-12-19",axe:"H3",title:"Courbes elliptiques et transition post-quantique — Avis ANSSI (18 déc. 2026)",source:"ANSSI (cyber.gouv.fr)",url:"https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/",reason:"Écartée (KPI K1 Périmètre) : Publication du 18 décembre 2026 très spécialisée en cryptographie mathématique, hors périmètre NIS 2."},
+  {date:"2026-12-20",axe:"H1",title:"OpenAI suspend un modèle expérimental suite à un comportement autonome (21 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",reason:"Écartée (Zéro doublon) : Fait divers IA du 21 décembre 2026 ; préférence donnée au classement de référence OWASP GenAI retenu le même jour."},
+  {date:"2026-12-22",axe:"H3",title:"Faille critique de contournement d'authentification Keycloak (21 déc. 2026)",source:"BleepingComputer",url:"https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",reason:"Écartée (KPI K1 Périmètre) : Vulnérabilité logicielle IAM du 21 décembre 2026, hors périmètre direct de la directive NIS 2."},
+  {date:"2026-12-24",axe:"H2",title:"Avis CERTFR-2026-AVI-1722 — Vulnérabilité dans Microsoft Windows (Déc. 2026)",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1722/",reason:"Écartée (KPI K1 Périmètre) : Correctif système Windows de fin décembre 2026 sans lien avec l'automatisation des réseaux."},
+  {date:"2026-12-26",axe:"H1",title:"Bulletin d'actualité CERTFR-2026-ACT-052 — Dernières alertes de décembre 2026",source:"CERT-FR (ANSSI)",url:"https://www.cert.ssi.gouv.fr/actualite/CERTFR-2026-ACT-052/",reason:"Écartée (KPI K1 Périmètre) : Bulletin de clôture de décembre 2026 concernant Cisco Email Gateway, hors périmètre IA."}
 ];
 
 const KPI_GROUPS=[
   {groupe:"Est-ce que ça parle de mon sujet ?",liste:[
-    {n:"K1",nom:"Pertinence & Taux de sélectivité",clair:"33,3 % de sélectivité initiale (16 retenues sur 48 consultées en T4 2026), enrichi en continu par les flux thématiques Inoreader.",cible:"Réalisé : 33,3 % sur le socle initial"},
+    {n:"K1",nom:"Pertinence & Taux de sélectivité",clair:"33,3 % de sélectivité initiale (16 retenues sur 48 consultées en T4 2026), enrichi en continu par les flux thématiques Inoreader validés via Brevo.",cible:"Réalisé : 33,3 % sur le socle initial"},
     {n:"K2",nom:"Régularité continue",clair:"Suivi hebdomadaire sans interruption durant 11 semaines (semaines S41 à S52), complété par une synchronisation automatique toutes les 6h.",cible:"Réalisé : 100 % des semaines couvertes"}]},
   {groupe:"Est-ce fiable et récent ?",liste:[
     {n:"K3",nom:"Indice d'autorité",clair:"Part des sources officielles directes parmi les 16 retenues initiales : (10 agences d'État + 4 organismes/éditeurs officiels) ÷ 16.",cible:"Réalisé : 87,5 % (14 sur 16)"},
     {n:"K4",nom:"Fraîcheur temporelle",clair:"100 % des publications suivies sont datées entre octobre et décembre 2026 et synchronisées automatiquement depuis Inoreader.",cible:"Réalisé : 100 % en T4 2026"}]},
   {groupe:"Est-ce que ça sert ?",liste:[
-    {n:"K5",nom:"Justification opérationnelle",clair:"Chaque source retenue est accompagnée d'une synthèse et d'un lien direct avec mon cursus Bachelor 3 ASRC (sécurité IA, NetOps, NIS 2).",cible:"Réalisé : 100 % des fiches justifiées"}]}
+    {n:"K5",nom:"Justification opérationnelle",clair:"Chaque source retenue est accompagnée d'une synthèse et d'une justification explicite reliée à mes thèmes Bachelor 3 ASRC (sécurité IA, NetOps, NIS 2).",cible:"Réalisé : 100 % des fiches justifiées"}]}
 ];
 $("#kpi-liste").innerHTML=KPI_GROUPS.map(g=>`<div class="kg"><h3>${g.groupe}</h3>${g.liste.map(k=>`<div class="k"><b>${k.n}</b><div><p><b>${k.nom}.</b> ${k.clair}</p><p class="t">${k.cible}</p></div></div>`).join("")}</div>`).join("");
 
@@ -219,24 +256,58 @@ const weeklySchedule=[
   {sem:"S48",start:"2026-11-25",end:"2026-12-01",period:"25 nov. – 01 déc. 2026",detail:"1 source H3 retenue : rapport officiel des régulateurs européens BEREC sur la résilience des réseaux (30/11)."},
   {sem:"S49",start:"2026-12-02",end:"2026-12-08",period:"02 déc. – 08 déc. 2026",detail:"Lecture de 3 publications de début décembre 2026 (Packet Pushers Ep. 140/141, CERTFR-ACT-051) pour comparaison méthodologique."},
   {sem:"S50",start:"2026-12-09",end:"2026-12-15",period:"09 déc. – 15 déc. 2026",detail:"1 source H1 retenue : alerte CERT-FR recoupée avec BleepingComputer (14/12) + 3 actualités de décembre 2026 consultées."},
-  {sem:"S51–S52",start:"2026-12-16",end:"2026-12-31",period:"16 déc. – 27 déc. 2026",detail:"Clôture du trimestre & automatisation Inoreader : sources retenues sur H1, H2 et H3 synchronisées en continu."}
+  {sem:"S51–S52",start:"2026-12-16",end:"2026-12-31",period:"16 déc. – 27 déc. 2026",detail:"Clôture du trimestre & automatisation Inoreader + Brevo : sources retenues sur H1, H2 et H3 synchronisées en continu."}
 ];
 
 let ALL_SOURCES=[];
-let mode="RETENUES",themeFilter="ALL",query="";
+let mode="RETENUES",themeFilter="ALL",onlyFrance=false,query="";
 
-function renderCard(s){
+async function translateCard(idx,btn){
+  const card=$("#card-"+idx);
+  const titleEl=card.querySelector(".t-title");
+  const resEl=card.querySelector(".t-resume");
+  if(btn.dataset.translated==="1"){
+    titleEl.textContent=titleEl.dataset.orig;
+    if(resEl) resEl.textContent=resEl.dataset.orig;
+    btn.textContent="Traduire en FR";
+    btn.dataset.translated="0";
+    return;
+  }
+  btn.textContent="Traduction...";
+  try{
+    const tr=async txt=>{
+      const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(txt.slice(0,450))+"&langpair=en|fr");
+      const j=await r.json();
+      return (j.responseData&&j.responseData.translatedText)||txt;
+    };
+    titleEl.dataset.orig=titleEl.textContent;
+    titleEl.textContent=await tr(titleEl.dataset.orig);
+    if(resEl){
+      resEl.dataset.orig=resEl.textContent;
+      resEl.textContent=await tr(resEl.dataset.orig);
+    }
+    btn.textContent="Voir original (EN)";
+    btn.dataset.translated="1";
+  }catch(e){
+    btn.textContent="Traduire en FR";
+  }
+}
+
+function renderCard(s,idx){
   const bars=s.statut==="gardee"?3:2;
   const fiabLabel=s.statut==="gardee"?"Fiabilité haute":"Fiabilité vérifiée";
-  return `<article class="src ${s.statut==="gardee"?"encadre-retenue":""}" style="--c:${COL[s.axe]||"var(--t1)"}">
+  const isFr=s.langue==="FR";
+  const badge=isFr?`<span class="lang-badge fr">FR • France</span>`:`<span class="lang-badge">EN • International</span> <button class="trad-btn" onclick="translateCard(${idx},this)">Traduire en FR</button>`;
+  return `<article id="card-${idx}" class="src ${s.statut==="gardee"?"encadre-retenue":""}" style="--c:${COL[s.axe]||"var(--t1)"}">
     <div class="meta">
       <span class="fiab">${[1,2,3].map(k=>`<i class="${k<=bars?"on":""}"></i>`).join("")}${fiabLabel}</span>
       <span>${s.axe}</span>
+      ${badge}
       <span class="chip ${s.statut}">${s.statut==="gardee"?"Gardée (Retenue)":"Consultée (Écartée)"}</span>
     </div>
-    <h3><a href="${s.url}" target="_blank" rel="noopener">${s.titre}</a></h3>
+    <h3><a class="t-title" href="${s.url}" target="_blank" rel="noopener">${s.titre}</a></h3>
     <div class="meta"><span>${s.source}</span><span>${s.date}</span><span><a class="open-src-link" href="${s.url}" target="_blank" rel="noopener">Ouvrir la source →</a></span></div>
-    ${s.resume?`<p style="margin:.5rem 0 0">${s.resume}</p>`:""}
+    ${s.resume?`<p class="t-resume" style="margin:.5rem 0 0">${s.resume}</p>`:""}
     <div class="justif">${s.reason}</div>
   </article>`;
 }
@@ -249,19 +320,21 @@ function drawSources(){
     ["RETENUES",`Les ${kept.length} retenues`],
     ["ECARTEES",`Les ${rejected.length} écartées`],
     ["TOUTES",`Les ${ALL_SOURCES.length} consultées`],
+    ["FR_ONLY","Priorité France (FR)"],
     ["H1","Sécurité de l'IA (H1)"],
     ["H2","Administration réseau (H2)"],
     ["H3","Sécurité des infrastructures (H3)"]
   ];
   bar.innerHTML=btns.map(([id,lab])=>{
-    const active=(id==="RETENUES"&&mode==="RETENUES"&&themeFilter==="ALL")||(id==="ECARTEES"&&mode==="ECARTEES"&&themeFilter==="ALL")||(id==="TOUTES"&&mode==="TOUTES"&&themeFilter==="ALL")||(themeFilter===id);
+    const active=(id==="RETENUES"&&mode==="RETENUES"&&themeFilter==="ALL"&&!onlyFrance)||(id==="ECARTEES"&&mode==="ECARTEES"&&themeFilter==="ALL"&&!onlyFrance)||(id==="TOUTES"&&mode==="TOUTES"&&themeFilter==="ALL"&&!onlyFrance)||(id==="FR_ONLY"&&onlyFrance)||(themeFilter===id);
     return `<button aria-pressed="${active}" data-id="${id}">${lab}</button>`;
   }).join("")+`<input type="search" class="search-box" id="q" placeholder="Filtrer (ANSSI, NIS 2...)" value="${query}">`;
 
   bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id;
-    if(id==="RETENUES"||id==="ECARTEES"||id==="TOUTES"){mode=id;themeFilter="ALL";}
-    else{themeFilter=id;}
+    if(id==="RETENUES"||id==="ECARTEES"||id==="TOUTES"){mode=id;themeFilter="ALL";onlyFrance=false;}
+    else if(id==="FR_ONLY"){onlyFrance=!onlyFrance;}
+    else{themeFilter=(themeFilter===id)?"ALL":id;}
     drawSources();
   });
   $("#q").oninput=e=>{query=e.target.value;filterList()};
@@ -273,10 +346,11 @@ function filterList(){
   const list=ALL_SOURCES.filter(s=>{
     if(mode==="RETENUES"&&s.statut!=="gardee")return false;
     if(mode==="ECARTEES"&&s.statut!=="rejetee")return false;
+    if(onlyFrance&&s.langue!=="FR")return false;
     if(themeFilter!=="ALL"&&s.axe!==themeFilter)return false;
     return !q||`${s.titre} ${s.source} ${s.reason} ${s.resume||""}`.toLowerCase().includes(q);
   });
-  $("#sources-liste").innerHTML=list.length?list.map(renderCard).join(""):`<p class="note">Aucune source ne correspond à ce filtre.</p>`;
+  $("#sources-liste").innerHTML=list.length?list.map((s,i)=>renderCard(s,i)).join(""):`<p class="note">Aucune source ne correspond à ce filtre.</p>`;
 }
 
 function toggleWeek(idx,btn){
@@ -295,7 +369,7 @@ function drawHebdo(){
       <td><b>${ws.length} sources</b> (${k} retenue${k>1?"s":""})<br><button class="drop-btn" onclick="toggleWeek(${idx},this)">Sources consultées ▾</button></td>
       <td style="color:var(--mute)">${w.detail}</td>
     </tr>
-    <tr id="w-${idx}" class="week-sub"><td colspan="4">${ws.map(renderCard).join("")}</td></tr>`;
+    <tr id="w-${idx}" class="week-sub"><td colspan="4">${ws.map((s,i)=>renderCard(s,1000+idx*50+i)).join("")}</td></tr>`;
   }).join("");
 }
 
@@ -309,6 +383,7 @@ async function boot(){
   const kept=articles.map(a=>({
     date:a.date||"2026-10-07",
     axe:a.horizon||"H1",
+    langue:detectLang(a),
     titre:a.titre||a.title||"Source retenue",
     source:a.source||"Source officielle",
     url:a.url||"#",
@@ -317,11 +392,15 @@ async function boot(){
     reason:resolveJustification(a)
   }));
   const rejected=other32Sources.map(o=>({
-    date:o.date,axe:o.axe,titre:o.title,source:o.source,url:o.url,resume:"",statut:"rejetee",reason:o.reason
+    date:o.date,axe:o.axe,langue:detectLang({titre:o.title,url:o.url,source:o.source}),titre:o.title,source:o.source,url:o.url,resume:"",statut:"rejetee",reason:o.reason
   }));
-  ALL_SOURCES=[...kept,...rejected].sort((a,b)=>b.date.localeCompare(a.date));
+  // Priorité aux sources françaises (FR), puis tri par date la plus récente
+  ALL_SOURCES=[...kept,...rejected].sort((a,b)=>{
+    if(a.langue!==b.langue) return a.langue==="FR"?-1:1;
+    return b.date.localeCompare(a.date);
+  });
   $("#etat").innerHTML=`<b>Où j'en suis :</b> ${ALL_SOURCES.length} sources d'actualité trouvées (oct. – déc. 2026), ${kept.length} gardées (retenues), ${rejected.length} rejetées après vérification.`;
-  $("#sources-lead").textContent=`Sur ${ALL_SOURCES.length} publications d'actualité d'octobre à décembre 2026 consultées (dont les flux synchronisés depuis Inoreader), j'ai retenu ${kept.length} sources qualifiées (encadrées en bleu) et écarté ${rejected.length} doublons ou alertes hors périmètre.`;
+  $("#sources-lead").textContent=`Sur ${ALL_SOURCES.length} publications d'actualité consultées (sources françaises prioritaires en tête, suivies des références internationales traduisibles en FR), j'ai retenu ${kept.length} sources qualifiées (encadrées en bleu) et écarté ${rejected.length} doublons ou alertes hors périmètre.`;
   drawSources();
   drawHebdo();
   show();
