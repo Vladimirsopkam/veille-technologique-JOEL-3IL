@@ -59,6 +59,105 @@
   ],
   "articles": [
     {
+      "horizon": "H3",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H3",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H3 • KPI K1 Pertinence & K3 Autorité) : Éclaire les exigences de protection des infrastructures critiques et la conformité européenne (NIS 2). Source francophone prioritaire."
+    },
+    {
+      "horizon": "H3",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H3",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)",
+      "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H3 • KPI K1 Pertinence & K3 Autorité) : Éclaire les exigences de protection des infrastructures critiques et la conformité européenne (NIS 2). Source francophone prioritaire."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H2",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H2 • KPI K3 Autorité & K4 Fraîcheur) : Alerte technique utile au quotidien d'un administrateur réseau pour maintenir les équipements à jour. Source internationale de référence (traduisible en FR sur le site)."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H2",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/forums/f/2/news/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H2 • KPI K3 Autorité & K4 Fraîcheur) : Alerte technique utile au quotidien d'un administrateur réseau pour maintenir les équipements à jour. Source internationale de référence (traduisible en FR sur le site)."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H2",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H2 • KPI K3 Autorité & K4 Fraîcheur) : Alerte technique utile au quotidien d'un administrateur réseau pour maintenir les équipements à jour. Source internationale de référence (traduisible en FR sur le site)."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H1",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K3 Autorité) : Aide à sécuriser le déploiement des outils d'IA et à anticiper leurs failles techniques. Source internationale de référence (traduisible en FR sur le site)."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H1",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "Endings and Beginnings",
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K3 Autorité) : Aide à sécuriser le déploiement des outils d'IA et à anticiper leurs failles techniques. Source internationale de référence (traduisible en FR sur le site)."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H1",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "Simon Willison's Weblog",
+      "url": "http://simonwillison.net/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K3 Autorité) : Aide à sécuriser le déploiement des outils d'IA et à anticiper leurs failles techniques. Source internationale de référence (traduisible en FR sur le site)."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-27",
+      "source": "Inoreader • Flux H1",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "Publishing Git repos with a static site generator",
+      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K3 Autorité) : Aide à sécuriser le déploiement des outils d'IA et à anticiper leurs failles techniques. Source internationale de référence (traduisible en FR sur le site)."
+    },
+    {
       "id": "ART-01",
       "date": "2026-10-07",
       "semaine": "S41",
