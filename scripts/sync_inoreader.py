@@ -13,7 +13,7 @@ INOREADER_HTML_CLIPS = {
 
 DATA_FILE = "data.json"
 BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
-USER_EMAIL = os.environ.get("USER_EMAIL", "sopkamjoel@gmail.com").strip()
+USER_EMAIL = os.environ.get("USER_EMAIL", "vladimirjoel002@gmail.com").strip()
 
 
 def load_existing():
