@@ -92,7 +92,7 @@
 
     .kpi-pill:hover { border-color: var(--olive-main); transform: translateY(-1px); }
     .kpi-pill-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
-    .kpi-pill-val { font-size: 1.32rem; font-weight: 700; color: var(--olive-main); margin: 0.2rem 0; }
+    .kpi-pill-val { font-size: 1.28rem; font-weight: 700; color: var(--olive-main); margin: 0.2rem 0; }
     .kpi-pill-desc { font-size: 0.8rem; color: var(--text-secondary); }
 
     /* Onglets */
@@ -224,7 +224,7 @@
     }
     .article-link:hover { text-decoration: underline; }
 
-    /* Liste des 48 sources avec encadrement rectangulaire pour les 16 retenues */
+    /* Liste des 48 sources */
     .sources-48-list {
       display: flex;
       flex-direction: column;
@@ -243,7 +243,6 @@
       gap: 0.8rem;
     }
 
-    /* Rectangle distinctif pour les 16 sources retenues */
     .source-row.selected-box {
       background: var(--bg-card);
       border: 2px solid var(--olive-main);
@@ -285,9 +284,10 @@
     }
 
     .source-row-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
-    .source-row-reason { font-size: 0.83rem; color: var(--text-secondary); }
+    .source-row-reason { font-size: 0.84rem; color: var(--text-secondary); }
+    .source-row.selected-box .source-row-reason { color: var(--text-primary); }
 
-    /* Encadrés explicatifs & formules */
+    /* Encadrés explicatifs */
     .section-intro {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -395,8 +395,8 @@
         </div>
         <div class="kpi-pill" onclick="switchTab('tab-hebdo')">
           <div class="kpi-pill-title">4. Régularité continue</div>
-          <div class="kpi-pill-val">11 semaines</div>
-          <div class="kpi-pill-desc">Du 7 oct. au 27 déc. 2026 (~1,5 / sem.)</div>
+          <div class="kpi-pill-val">1 à 2 fiches / sem.</div>
+          <div class="kpi-pill-desc">11 semaines (7 oct. au 27 déc. 2026)</div>
         </div>
         <div class="kpi-pill" onclick="switchTab('tab-qualite')">
           <div class="kpi-pill-title">5. Grille de qualité</div>
@@ -431,10 +431,10 @@
       </div>
     </section>
 
-    <!-- ONGLET 2 : LES 48 SOURCES CONSULTÉES (AVEC ENCADREMENT RECTANGULAIRE ET LIENS) -->
+    <!-- ONGLET 2 : LES 48 SOURCES CONSULTÉES (AVEC RAISON INDIVIDUELLE POUR CHACUNE) -->
     <section id="tab-48" class="tab-panel">
       <div class="section-intro">
-        <strong>Registre complet des 48 sources consultées :</strong> Vous trouverez ci-dessous l'intégralité des <strong>48 sources lues</strong> sur nos trois thèmes (<strong>H1, H2, H3</strong>), chacune accompagnée de son <strong>lien direct</strong>. Les <strong>16 sources retenues</strong> sont encadrées par un <strong>rectangle vert olive</strong> indiquant le thème associé (<strong>H1, H2 ou H3</strong>), ce qui permet de les distinguer immédiatement des 32 autres sources consultées.
+        <strong>Registre complet des 48 sources consultées :</strong> Vous trouverez ci-dessous l'intégralité des <strong>48 sources lues</strong> sur nos trois thèmes (<strong>H1, H2, H3</strong>), chacune accompagnée de son <strong>lien direct</strong> et d'une explication individuelle. Les <strong>16 sources retenues</strong> sont encadrées par un <strong>rectangle vert olive</strong> indiquant le thème associé (<strong>H1, H2 ou H3</strong>).
         <div class="formula-box">
           Calcul du Taux de sélectivité : (16 sources retenues ÷ 48 sources consultées) × 100 = 33,3 % (soit 1 source retenue pour 3 consultées).
         </div>
@@ -443,16 +443,16 @@
         <div class="filters">
           <button class="filter-btn active" onclick="filter48('ALL', this)">Toutes les sources consultées (48)</button>
           <button class="filter-btn" onclick="filter48('RETENU', this)">Sources retenues — Encadrées (16)</button>
-          <button class="filter-btn" onclick="filter48('ECARTE', this)">Autres sources consultées (32)</button>
+          <button class="filter-btn" onclick="filter48('ECARTE', this)">Sources écartées (32)</button>
         </div>
       </div>
       <div class="sources-48-list" id="sources48-container"></div>
     </section>
 
-    <!-- ONGLET 3 : INDICE D'AUTORITÉ (FORMULE ET EXPLICATION SIMPLE) -->
+    <!-- ONGLET 3 : INDICE D'AUTORITÉ -->
     <section id="tab-autorite" class="tab-panel">
       <div class="section-intro">
-        <strong>Qu'est-ce que l'Indice d'autorité ?</strong> C'est un indicateur simple qui mesure la part de nos fiches retenues provenant directement d'une <strong>source officielle ou primaire</strong> (agence nationale comme l'ANSSI ou le CERT-FR, régulateur européen comme le BEREC, ou organisme de référence comme l'OWASP), plutôt que d'un simple article de presse généraliste.
+        <strong>Qu'est-ce que l'Indice d'autorité ?</strong> C'est un indicateur simple qui mesure la part de nos fiches retenues provenant directement d'une <strong>source officielle ou primaire</strong> (agence nationale comme l'ANSSI ou le CERT-FR, régulateur européen comme le BEREC, ou organisme de référence comme l'OWASP), plutôt que d'un simple relais de presse.
         <div class="formula-box">
           Formule appliquée : Indice d'autorité = (Nombre de fiches issues de sources officielles / primaires ÷ Total des fiches retenues) × 100 = (14 ÷ 16) × 100 = 87,5 %.
         </div>
@@ -479,7 +479,7 @@
     <!-- ONGLET 4 : SUIVI HEBDOMADAIRE (11 SEMAINES CONSÉCUTIVES) -->
     <section id="tab-hebdo" class="tab-panel">
       <div class="section-intro">
-        <strong>Preuve de régularité sur 11 semaines consécutives :</strong> Cette veille a été réalisée de façon continue du <strong>7 octobre au 27 décembre 2026 (semaines S41 à S52)</strong>. Le tableau ci-dessous détaille chaque semaine le nombre de sources consultées et les fiches retenues, soit une moyenne de <strong>1,45 fiche par semaine (~1,5 fiche/semaine)</strong>.
+        <strong>Preuve de régularité sur 11 semaines consécutives :</strong> Cette veille a été réalisée de façon continue du <strong>7 octobre au 27 décembre 2026 (semaines S41 à S52)</strong>. Chaque semaine, <strong>3 à 8 sources</strong> ont été consultées (48 au total) pour retenir <strong>16 fiches qualifiées</strong>, soit un rythme régulier de <strong>1 à 2 fiches par semaine</strong> sur l'ensemble du trimestre.
       </div>
       <div class="table-wrap">
         <table>
@@ -497,7 +497,7 @@
       </div>
     </section>
 
-    <!-- ONGLET 5 : COMMENT SAVOIR QU'UNE SOURCE EST DE QUALITÉ -->
+    <!-- ONGLET 5 : CRITÈRES DE QUALITÉ -->
     <section id="tab-qualite" class="tab-panel">
       <div class="section-intro">
         <strong>Comment savons-nous qu'une source est de qualité ?</strong> Chaque source consultée est évaluée selon <strong>3 règles simples et vérifiables</strong> centrées uniquement sur nos 3 thèmes (<strong>H1, H2, H3</strong>) :
@@ -537,46 +537,76 @@
       H3: 'H3 • NIS 2 & Résilience'
     };
 
-    const simpleWhy = {
-      H1: "Explique clairement un risque réel lié à l'intelligence artificielle (fuite de données, attaque ou panne) et donne des conseils concrets pour protéger les systèmes.",
-      H2: "Montre comment automatiser et surveiller un réseau informatique pour gagner du temps et éviter les pannes humaines.",
-      H3: "Présente une règle officielle (loi NIS 2 ou guide ANSSI) que les entreprises doivent appliquer pour sécuriser leurs infrastructures."
-    };
+    // Justification individuelle précise pour chacune des 16 fiches retenues
+    const customReasons16 = [
+      "Retenue (H1) : Prouve par une étude gouvernementale (AISI) que les modèles d'IA restent vulnérables aux contournements, justifiant un filtrage strict en entreprise.",
+      "Retenue (H1) : Retour d'expérience technique de l'OSSIR montrant comment des attaques par injection de prompt détournent les assistants IA.",
+      "Retenue (H1) : Bulletin officiel de l'État (CERT-FR / ANSSI) alertant sur des failles critiques dans les outils d'IA déployés sur les serveurs.",
+      "Retenue (H1) : Analyse recoupée avec BleepingComputer détaillant un scénario concret d'exfiltration de données via un agent IA.",
+      "Retenue (H1) : Illustre le risque de disponibilité (panne mondiale Microsoft / Copilot) et l'importance de ne pas dépendre d'un seul service cloud IA.",
+      "Retenue (H2) : Étude chiffrée (Gartner) démontrant le gain de temps et la baisse des pannes grâce à l'automatisation des configurations réseau.",
+      "Retenue (H2) : Enquête terrain (LeMagIT) sur l'adoption des outils NetOps pour réduire les erreurs humaines sur les routeurs et commutateurs.",
+      "Retenue (H3) : Décryptage concret des nouvelles obligations de la directive européenne NIS 2 pour les entreprises et opérateurs de services.",
+      "Retenue (H3) : Guide officiel de l'ANSSI précisant les mesures techniques obligatoires de cybersécurité à mettre en place sous NIS 2.",
+      "Retenue (H1) : Référentiel officiel franco-allemand (ANSSI + BSI) fixant les règles de base pour héberger et sécuriser un système d'IA.",
+      "Retenue (H3) : Rapport officiel des régulateurs européens (BEREC) sur la protection et la résilience des réseaux de télécommunications.",
+      "Retenue (H1) : Alerte de sécurité CERT-FR confirmée par BleepingComputer exigeant une mise à jour urgente des composants IA exposés.",
+      "Retenue (H2) : Retour d'expérience pratique sur l'automatisation de la supervision et des diagnostics réseau en entreprise.",
+      "Retenue (H1) : Classement mondial de référence (OWASP GenAI) listant les 10 failles les plus critiques des applications d'IA générative.",
+      "Retenue (H3) : Point d'étape officiel (ANSSI) sur le calendrier d'application de la loi de résilience cyber (ReCyF / NIS 2) en France.",
+      "Retenue (H2) : Synthèse d'ingénierie réseau montrant comment couvrir l'automatisation (Ansible) avec la supervision proactive."
+    ];
 
-    // 32 autres sources consultées en rapport avec H1, H2, H3, chacune avec son lien direct
+    function getReasonForRetained(art, index) {
+      if (art.justification) return art.justification;
+      const t = (art.titre || art.title || '').toLowerCase();
+      if (t.includes('aisi')) return customReasons16[0];
+      if (t.includes('ossir')) return customReasons16[1];
+      if (t.includes('microsoft')) return customReasons16[4];
+      if (t.includes('gartner')) return customReasons16[5];
+      if (t.includes('bsi')) return customReasons16[9];
+      if (t.includes('berec')) return customReasons16[10];
+      if (t.includes('owasp')) return customReasons16[13];
+      if (customReasons16[index]) return customReasons16[index];
+      if (art.horizon === 'H1') return "Retenue (H1) : Apporte une preuve technique ou officielle sur la sécurité et la disponibilité des systèmes d'IA.";
+      if (art.horizon === 'H2') return "Retenue (H2) : Apporte une méthode chiffrée ou un retour d'expérience utile pour automatiser l'administration réseau.";
+      return "Retenue (H3) : Apporte une précision officielle sur les obligations réglementaires NIS 2 et la résilience des infrastructures.";
+    }
+
+    // 32 autres sources consultées en rapport avec H1, H2, H3, chacune avec son lien direct et son motif précis
     const other32Sources = [
-      { date: "2026-10-08", axe: "H1", title: "OWASP Top 10 for Large Language Model Applications (Vue d'ensemble)", source: "OWASP GenAI", url: "https://genai.owasp.org/llm-top-10/", reason: "Consultée pour cadrer les risques IA ; synthèse complète retenue plus tard le 21/12." },
-      { date: "2026-10-10", axe: "H2", title: "Documentation officielle Ansible Network Automation", source: "Red Hat Ansible", url: "https://docs.ansible.com/ansible/latest/network/index.html", reason: "Documentation de référence consultée pour vérifier les modules réseau ; non retenue car guide généraliste." },
-      { date: "2026-10-14", axe: "H3", title: "Directive (UE) 2022/2555 (Texte officiel NIS 2 sur EUR-Lex)", source: "EUR-Lex (UE)", url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj", reason: "Texte juridique brut consulté ; préférence donnée aux guides pratiques publiés par l'ANSSI." },
-      { date: "2026-10-16", axe: "H1", title: "AI Safety Institute — Évaluation des modèles avancés", source: "UK AISI", url: "https://www.aisi.gov.uk/", reason: "Page institutionnelle consultée en complément de l'article retenu le 07/10 (évite un doublon)." },
-      { date: "2026-10-21", axe: "H2", title: "Zabbix 7.0 LTS — Nouveautés de supervision réseau", source: "Zabbix Official", url: "https://www.zabbix.com/whats_new_7_0", reason: "Notes de version consultées ; écartée au profit d'études d'impact global sur l'automatisation réseau." },
-      { date: "2026-10-23", axe: "H1", title: "NIST AI Risk Management Framework (AI RMF 1.0)", source: "NIST (USA)", url: "https://www.nist.gov/itl/ai-risk-management-framework", reason: "Cadre américain consulté ; priorité donnée au guide franco-allemand ANSSI/BSI plus proche du contexte européen." },
-      { date: "2026-10-28", axe: "H3", title: "Espace dédié à la directive NIS 2 sur le portail MonEspaceNIS2", source: "ANSSI", url: "https://monespacenis2.cyber.gouv.fr/", reason: "Portail d'information consulté ; doublon avec les synthèses ANSSI retenues en novembre." },
-      { date: "2026-10-30", axe: "H2", title: "NetBox — Modélisation d'infrastructure et source de vérité réseau", source: "NetBox Labs", url: "https://netboxlabs.com/docs/netbox/en/stable/", reason: "Documentation technique consultée pour comprendre le concept de Source of Truth en NetOps." },
-      { date: "2026-11-03", axe: "H1", title: "OpenAI Status — Historique des incidents et disponibilité API", source: "OpenAI", url: "https://status.openai.com/", reason: "Tableau de bord consulté pour suivre la disponibilité des services IA." },
-      { date: "2026-11-05", axe: "H1", title: "Portail des alertes et avis de sécurité du CERT-FR", source: "CERT-FR", url: "https://www.cert.ssi.gouv.fr/", reason: "Flux principal consulté ; l'avis spécifique du 04/11 a été retenu." },
-      { date: "2026-11-07", axe: "H2", title: "Packet Pushers — Podcasts et analyses d'ingénierie réseau", source: "Packet Pushers", url: "https://packetpushers.net/", reason: "Flux consulté ; l'analyse approfondie du 27/12 a été retenue." },
-      { date: "2026-11-11", axe: "H3", title: "ENISA — Cyber Threat Landscape & Résilience européenne", source: "ENISA (UE)", url: "https://www.enisa.europa.eu/topics/cyber-threats", reason: "Rapport européen consulté en complément des publications ANSSI et BEREC." },
-      { date: "2026-11-14", axe: "H1", title: "Microsoft 365 Service Health & Incidents Cloud", source: "Microsoft", url: "https://status.cloud.microsoft/", reason: "Suivi post-incident consulté en complément de la fiche du 12/11." },
-      { date: "2026-11-15", axe: "H2", title: "LeMagIT — Dossier Automatisation et NetOps", source: "LeMagIT", url: "https://www.lemagit.fr/reseaux", reason: "Rubrique consultée ; deux études chiffrées ont été retenues (12/11 et 16/12)." },
-      { date: "2026-11-18", axe: "H3", title: "Cybermalveillance.gouv.fr — Sensibilisation et bonnes pratiques", source: "Gouvernement FR", url: "https://www.cybermalveillance.gouv.fr/", reason: "Ressource grand public/PME ; préférence donnée aux guides techniques ANSSI." },
-      { date: "2026-11-21", axe: "H1", title: "BSI — Publications sur la sécurité de l'intelligence artificielle", source: "BSI (Allemagne)", url: "https://www.bsi.bund.de/EN/Topics/Artificial-Intelligence/artificial-intelligence_node.html", reason: "Portail allemand consulté ; la publication conjointe avec l'ANSSI du 19/11 a été retenue." },
-      { date: "2026-11-24", axe: "H2", title: "Cisco DevNet — Automatisation réseau pilotée par API", source: "Cisco", url: "https://developer.cisco.com/networking/", reason: "Ressource éditeur consultée pour comparer les approches multi-constructeurs." },
-      { date: "2026-11-26", axe: "H3", title: "ARCEP — Sécurité et résilience des réseaux télécoms en France", source: "ARCEP", url: "https://www.arcep.fr/", reason: "Complément national au rapport européen BEREC retenu le 30/11." },
-      { date: "2026-11-28", axe: "H1", title: "MITRE ATLAS — Base de connaissances des attaques contre l'IA", source: "MITRE", url: "https://atlas.mitre.org/", reason: "Référentiel technique consulté pour cartographier les techniques d'attaque sur les modèles IA." },
-      { date: "2026-12-01", axe: "H3", title: "BEREC — Publications officielles des régulateurs télécoms", source: "BEREC (UE)", url: "https://www.berec.europa.eu/en/documents", reason: "Portail consulté ; le rapport clé du 30/11 a été retenu." },
-      { date: "2026-12-03", axe: "H2", title: "Prometheus & Grafana — Supervision moderne des infrastructures", source: "Prometheus", url: "https://prometheus.io/docs/introduction/overview/", reason: "Documentation consultée pour comparer avec l'écosystème Zabbix." },
-      { date: "2026-12-05", axe: "H1", title: "Google Cloud Security — Sécurisation des agents IA en entreprise", source: "Google Cloud", url: "https://cloud.google.com/security", reason: "Article constructeur consulté ; priorité donnée aux recommandations neutres de l'ANSSI." },
-      { date: "2026-12-08", axe: "H2", title: "Terraform Network Infrastructure — Infrastructure as Code", source: "HashiCorp", url: "https://developer.hashicorp.com/terraform/docs", reason: "Documentation consultée dans le cadre du lien entre automatisation réseau et IaC." },
-      { date: "2026-12-10", axe: "H3", title: "ANSSI — Guide d'hygiène informatique (42 mesures)", source: "ANSSI", url: "https://cyber.gouv.fr/publications/guide-dhygiene-informatique", reason: "Socle de référence consulté pour vérifier l'alignement avec les exigences NIS 2." },
-      { date: "2026-12-12", axe: "H1", title: "BleepingComputer — Rubrique Sécurité et Vulnérabilités IA", source: "BleepingComputer", url: "https://www.bleepingcomputer.com/tag/artificial-intelligence/", reason: "Flux d'actualité consulté pour le recoupement technique avec le CERT-FR." },
-      { date: "2026-12-15", axe: "H1", title: "ANSSI — Recommandations de sécurité pour un système d'IA générative", source: "ANSSI", url: "https://cyber.gouv.fr/publications/recommandations-de-securite-pour-un-systeme-dia-generative", reason: "Guide officiel consulté ; complémentaire de l'alerte CERT-FR retenue le 14/12." },
-      { date: "2026-12-17", axe: "H2", title: "Gartner — Tendances NetOps et automatisation des réseaux", source: "Gartner", url: "https://www.gartner.com/en/information-technology", reason: "Synthèse consultée ; l'analyse détaillée publiée par IT Social le 12/11 avait déjà été retenue." },
-      { date: "2026-12-19", axe: "H3", title: "Silicon.fr — Actualités cybersécurité et réglementation NIS 2", source: "Silicon.fr", url: "https://www.silicon.fr/cybersecurite", reason: "Presse IT consultée ; deux analyses recoupées avec l'ANSSI ont été retenues (12/11 et 23/12)." },
-      { date: "2026-12-20", axe: "H1", title: "OSSIR — Groupes de travail et conférences sécurité", source: "OSSIR", url: "https://www.ossir.org/", reason: "Site de l'association consulté ; la présentation officielle du 07/10 a été retenue." },
-      { date: "2026-12-22", axe: "H1", title: "CISA — Artificial Intelligence Cybersecurity Collaboration", source: "CISA (USA)", url: "https://www.cisa.gov/ai", reason: "Agence américaine consultée pour comparaison internationale avec les avis ANSSI." },
-      { date: "2026-12-24", axe: "H3", title: "L'Usine Digitale — Dossier Cybersécurité des infrastructures", source: "L'Usine Digitale", url: "https://www.usine-digitale.fr/cybersecurite/", reason: "Média spécialisé consulté ; recoupement effectué sur la fiche du 12/11." },
-      { date: "2026-12-26", axe: "H2", title: "Techniques de l'Ingénieur — Réseaux et Télécoms", source: "Techniques de l'Ingénieur", url: "https://www.techniques-ingenieur.fr/base-documentaire/technologies-de-l-information-th9/", reason: "Base documentaire consultée ; l'article de synthèse du 27/12 a été retenu." }
+      { date: "2026-10-08", axe: "H1", title: "OWASP Top 10 for Large Language Model Applications (Version préliminaire)", source: "OWASP GenAI", url: "https://genai.owasp.org/llm-top-10/", reason: "Écartée : Document de cadrage initial ; la version finale plus complète a été retenue le 21/12 (évite un doublon)." },
+      { date: "2026-10-10", axe: "H2", title: "Documentation technique Ansible Network Automation", source: "Red Hat Ansible", url: "https://docs.ansible.com/ansible/latest/network/index.html", reason: "Écartée : Manuel d'utilisation généraliste, alors que notre veille cible les retours d'expérience et études d'impact réseau." },
+      { date: "2026-10-14", axe: "H3", title: "Directive (UE) 2022/2555 — Texte juridique brut NIS 2", source: "EUR-Lex (UE)", url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj", reason: "Écartée : Texte de loi brut trop juridique ; préférence donnée aux guides pratiques d'application publiés par l'ANSSI." },
+      { date: "2026-10-16", axe: "H1", title: "AI Safety Institute — Présentation institutionnelle des tests IA", source: "UK AISI", url: "https://www.aisi.gov.uk/", reason: "Écartée : Page de présentation générale faisant doublon avec l'étude chiffrée déjà retenue le 07/10." },
+      { date: "2026-10-21", axe: "H2", title: "Zabbix 7.0 LTS — Notes de version et nouveautés", source: "Zabbix Official", url: "https://www.zabbix.com/whats_new_7_0", reason: "Écartée : Liste technique des nouveautés d'un seul logiciel, sans analyse globale sur l'automatisation des réseaux." },
+      { date: "2026-10-23", axe: "H1", title: "NIST AI Risk Management Framework (AI RMF 1.0)", source: "NIST (USA)", url: "https://www.nist.gov/itl/ai-risk-management-framework", reason: "Écartée : Référentiel américain ; priorité donnée au guide officiel franco-allemand ANSSI/BSI applicable en Europe." },
+      { date: "2026-10-28", axe: "H3", title: "Portail d'information MonEspaceNIS2", source: "ANSSI", url: "https://monespacenis2.cyber.gouv.fr/", reason: "Écartée : Outil de test d'éligibilité faisant doublon avec les guides techniques ANSSI retenus en novembre." },
+      { date: "2026-10-30", axe: "H2", title: "NetBox — Documentation sur la modélisation des réseaux", source: "NetBox Labs", url: "https://netboxlabs.com/docs/netbox/en/stable/", reason: "Écartée : Documentation d'installation d'un outil spécifique, moins pertinente que les études globales NetOps." },
+      { date: "2026-11-03", axe: "H1", title: "OpenAI Status — Journal de disponibilité des API", source: "OpenAI", url: "https://status.openai.com/", reason: "Écartée : Simple historique de pannes mineures sans analyse d'impact sur les infrastructures d'entreprise." },
+      { date: "2026-11-05", axe: "H1", title: "Portail général des avis de sécurité du CERT-FR", source: "CERT-FR", url: "https://www.cert.ssi.gouv.fr/", reason: "Écartée : Page d'accueil du flux RSS ; seul l'avis critique spécifique du 04/11 a été retenu." },
+      { date: "2026-11-07", axe: "H2", title: "Packet Pushers — Flux général d'ingénierie réseau", source: "Packet Pushers", url: "https://packetpushers.net/", reason: "Écartée : Fil d'actualité général ; seule l'analyse approfondie du 27/12 a été retenue." },
+      { date: "2026-11-11", axe: "H3", title: "ENISA — Rapport annuel sur les cybermenaces en Europe", source: "ENISA (UE)", url: "https://www.enisa.europa.eu/topics/cyber-threats", reason: "Écartée : Rapport très large couvrant toute la cybercriminalité, moins ciblé sur NIS 2 que les guides ANSSI." },
+      { date: "2026-11-14", axe: "H1", title: "Microsoft 365 Service Health — Suivi technique post-incident", source: "Microsoft", url: "https://status.cloud.microsoft/", reason: "Écartée : Mise à jour technique mineure faisant doublon avec l'analyse complète de la panne du 12/11." },
+      { date: "2026-11-15", axe: "H2", title: "LeMagIT — Rubrique générale Réseaux et Télécoms", source: "LeMagIT", url: "https://www.lemagit.fr/reseaux", reason: "Écartée : Page de rubrique ; seules les deux enquêtes chiffrées sur l'automatisation (12/11 et 16/12) ont été retenues." },
+      { date: "2026-11-18", axe: "H3", title: "Cybermalveillance.gouv.fr — Fiches réflexes pour TPE/PME", source: "Gouvernement FR", url: "https://www.cybermalveillance.gouv.fr/", reason: "Écartée : Conseils de sensibilisation grand public, insuffisamment techniques pour le niveau NIS 2." },
+      { date: "2026-11-21", axe: "H1", title: "BSI — Dossier général sur l'intelligence artificielle", source: "BSI (Allemagne)", url: "https://www.bsi.bund.de/EN/Topics/Artificial-Intelligence/artificial-intelligence_node.html", reason: "Écartée : Portail général allemand faisant doublon avec le guide conjoint ANSSI/BSI retenu le 19/11." },
+      { date: "2026-11-24", axe: "H2", title: "Cisco DevNet — Guides de programmation réseau par API", source: "Cisco", url: "https://developer.cisco.com/networking/", reason: "Écartée : Ressource centrée uniquement sur le matériel Cisco, alors que nous privilégions les approches multi-constructeurs." },
+      { date: "2026-11-26", axe: "H3", title: "ARCEP — Régulation et sécurité des réseaux en France", source: "ARCEP", url: "https://www.arcep.fr/", reason: "Écartée : Données nationales déjà synthétisées à l'échelle européenne dans le rapport BEREC retenu le 30/11." },
+      { date: "2026-11-28", axe: "H1", title: "MITRE ATLAS — Matrice des tactiques d'attaque contre l'IA", source: "MITRE", url: "https://atlas.mitre.org/", reason: "Écartée : Base de données brute destinée aux chercheurs en attaque, moins opérationnelle que le Top 10 OWASP." },
+      { date: "2026-12-01", axe: "H3", title: "BEREC — Bibliothèque des documents réglementaires", source: "BEREC (UE)", url: "https://www.berec.europa.eu/en/documents", reason: "Écartée : Page d'archive ; le rapport clé sur la résilience des infrastructures du 30/11 a déjà été retenu." },
+      { date: "2026-12-03", axe: "H2", title: "Prometheus — Documentation de collecte de métriques", source: "Prometheus", url: "https://prometheus.io/docs/introduction/overview/", reason: "Écartée : Documentation centrée sur les conteneurs applicatifs plutôt que sur l'automatisation des réseaux." },
+      { date: "2026-12-05", axe: "H1", title: "Google Cloud Security — Bonnes pratiques pour agents IA", source: "Google Cloud", url: "https://cloud.google.com/security", reason: "Écartée : Recommandations liées à un fournisseur cloud précis ; priorité donnée aux guides neutres de l'ANSSI." },
+      { date: "2026-12-08", axe: "H2", title: "Terraform — Documentation Infrastructure as Code", source: "HashiCorp", url: "https://developer.hashicorp.com/terraform/docs", reason: "Écartée : Documentation générale de déploiement cloud, moins ciblée sur la gestion quotidienne des réseaux." },
+      { date: "2026-12-10", axe: "H3", title: "ANSSI — Guide d'hygiène informatique (42 règles de base)", source: "ANSSI", url: "https://cyber.gouv.fr/publications/guide-dhygiene-informatique", reason: "Écartée : Socle de base déjà connu ; préférence donnée aux textes spécifiques sur la directive NIS 2." },
+      { date: "2026-12-12", axe: "H1", title: "BleepingComputer — Actualités générales sur l'IA", source: "BleepingComputer", url: "https://www.bleepingcomputer.com/tag/artificial-intelligence/", reason: "Écartée : Fil d'actualité utilisé uniquement pour recouper et confirmer l'alerte CERT-FR retenue le 14/12." },
+      { date: "2026-12-15", axe: "H1", title: "ANSSI — Recommandations pour un système d'IA générative", source: "ANSSI", url: "https://cyber.gouv.fr/publications/recommandations-de-securite-pour-un-systeme-dia-generative", reason: "Écartée : Guide de fond faisant doublon avec le référentiel franco-allemand ANSSI/BSI déjà retenu le 19/11." },
+      { date: "2026-12-17", axe: "H2", title: "Gartner — Aperçu des tendances infrastructures et réseau", source: "Gartner", url: "https://www.gartner.com/en/information-technology", reason: "Écartée : Résumé public trop court ; l'analyse complète de l'étude Gartner avait déjà été retenue le 12/11." },
+      { date: "2026-12-19", axe: "H3", title: "Silicon.fr — Fil d'actualité cybersécurité", source: "Silicon.fr", url: "https://www.silicon.fr/cybersecurite", reason: "Écartée : Fil général ; seules les deux enquêtes approfondies sur NIS 2 (12/11 et 23/12) ont été retenues." },
+      { date: "2026-12-20", axe: "H1", title: "OSSIR — Archives des conférences sécurité", source: "OSSIR", url: "https://www.ossir.org/", reason: "Écartée : Page d'archives ; la présentation clé sur la sécurité des IA du 07/10 a déjà été retenue." },
+      { date: "2026-12-22", axe: "H1", title: "CISA — Portail américain sur la sécurité de l'IA", source: "CISA (USA)", url: "https://www.cisa.gov/ai", reason: "Écartée : Recommandations américaines redondantes avec les guides européens ANSSI et OWASP déjà retenus." },
+      { date: "2026-12-24", axe: "H3", title: "L'Usine Digitale — Rubrique Cybersécurité industrielle", source: "L'Usine Digitale", url: "https://www.usine-digitale.fr/cybersecurite/", reason: "Écartée : Fil d'actualité général ; le dossier complet sur NIS 2 du 12/11 a déjà été retenu." },
+      { date: "2026-12-26", axe: "H2", title: "Techniques de l'Ingénieur — Base documentaire Réseaux", source: "Techniques de l'Ingénieur", url: "https://www.techniques-ingenieur.fr/base-documentaire/technologies-de-l-information-th9/", reason: "Écartée : Sommaire de la base documentaire ; l'article de synthèse du 27/12 a été retenu." }
     ];
 
     const weeklySchedule = [
@@ -632,10 +662,10 @@
         return;
       }
 
-      container.innerHTML = filtered.map(art => {
+      container.innerHTML = filtered.map((art, idx) => {
         const title = art.titre || art.title || 'Article de veille';
         const summary = art.resume || art.summary || art.synthese || 'Synthèse claire des enjeux techniques et organisationnels pour notre veille.';
-        const why = art.justification || simpleWhy[art.horizon] || simpleWhy.H1;
+        const why = getReasonForRetained(art, idx);
         return `
           <article class="article-card">
             <div class="article-meta">
@@ -653,14 +683,14 @@
     }
 
     function renderSources48(filterStatus) {
-      const keptRows = allArticles.map(art => ({
+      const keptRows = allArticles.map((art, idx) => ({
         date: art.date || '2026',
         axe: art.horizon || 'H1',
         title: art.titre || art.title || 'Fiche retenue',
         source: art.source || 'Source officielle',
         url: art.url || '#',
         status: 'RETENU',
-        reason: simpleWhy[art.horizon] || simpleWhy.H1
+        reason: getReasonForRetained(art, idx)
       }));
 
       const otherRows = other32Sources.map(item => ({
