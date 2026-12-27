@@ -1,0 +1,56 @@
+name: Publication Article Validé
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  publish:
+    if: startsWith(github.event.issue.title, 'VOTE_OUI|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ajouter l'article dans data.json et fermer l'issue
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, datetime
+
+          raw_title = os.environ["ISSUE_TITLE"]
+          raw_body = os.environ["ISSUE_BODY"]
+          parts = raw_title.split("|", 2)
+          horizon = parts[1].strip() if len(parts) > 1 else "H1"
+          titre = parts[2].strip() if len(parts) > 2 else raw_title
+
+          url = ""
+          for line in raw_body.splitlines():
+              if line.startswith("URL:"):
+                  url = line.replace("URL:", "").strip()
+                  break
+
+          with open("data.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          if url and not any(a.get("url") == url for a in data.get("articles", [])):
+              new_entry = {
+                  "date": datetime.date.today().isoformat(),
+                  "horizon": horizon,
+                  "titre": titre,
+                  "source": "Veille Automatisée (Validée)",
+                  "resume": "Article détecté automatiquement par le robot RSS et validé après analyse de pertinence.",
+                  "url": url
+              }
+              data["articles"].insert(0, new_entry)
+              with open("data.json", "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+          EOF
+
+          git config user.name "Robot Veille 3iL"
+          git config user.email "actions@github.com"
+          git add data.json
+          git diff --staged --quiet || git commit -m "Ajout fiche veille validée (#$ISSUE_NUMBER)"
+          git push
+          gh issue close "$ISSUE_NUMBER" --comment "✅ Fiche ajoutée automatiquement sur le site de veille !"
