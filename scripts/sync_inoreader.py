@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from datetime import datetime
 from html import unescape
@@ -13,7 +14,7 @@ INOREADER_HTML_CLIPS = {
 
 DATA_FILE = "data.json"
 BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
-USER_EMAIL = os.environ.get("USER_EMAIL", "vladimirjoel002@gmail.com").strip()
+USER_EMAIL = "vladimirjoel002@gmail.com"
 
 
 def load_existing():
@@ -71,7 +72,7 @@ def send_brevo_digest(new_articles):
         """
 
     payload = {
-        "sender": {"name": "Veille Tech 3iL – Joel", "email": USER_EMAIL},
+        "sender": {"name": "veille technologique", "email": USER_EMAIL},
         "to": [{"email": USER_EMAIL, "name": "Joel Mvaldini Sopkam"}],
         "subject": f"[Veille 3iL] {len(new_articles)} nouvelle(s) source(s) à valider (H1/H2/H3)",
         "htmlContent": f"""
@@ -95,9 +96,20 @@ def send_brevo_digest(new_articles):
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            print(f"E-mail Brevo envoyé avec succès (statut {resp.status}).")
+            print(f"E-mail Brevo envoyé avec succès à {USER_EMAIL} (statut {resp.status}).")
+    except urllib.error.HTTPError as exc:
+        print(f"Erreur HTTP Brevo {exc.code} : {exc.read().decode('utf-8', errors='ignore')}")
     except Exception as exc:
         print(f"Erreur envoi Brevo : {exc}")
+
+
+def is_valid_article(href, title):
+    if "inoreader.com" in href or len(title) < 22:
+        return False
+    clean_path = re.sub(r"^https?://[^/]+/?", "", href).strip("/")
+    if not clean_path or clean_path.startswith("forums/"):
+        return False
+    return True
 
 
 def fetch_html_clip(horizon, url):
@@ -116,11 +128,11 @@ def fetch_html_clip(horizon, url):
             if m_link:
                 raw_entries.append((unescape(m_link.group(1)).strip(), clean_tags(m_link.group(2)), clean_tags(m_desc.group(1))[:260] if m_desc else ""))
     else:
-        for raw_href, raw_title in re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', html, re.S)[:8]:
+        for raw_href, raw_title in re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', html, re.S)[:12]:
             raw_entries.append((unescape(raw_href).strip(), clean_tags(raw_title), ""))
 
     for href, title, desc in raw_entries:
-        if "inoreader.com" in href or len(title) <= 10:
+        if not is_valid_article(href, title):
             continue
         lang, origin = detect_lang_and_origin(title, href, horizon)
         items.append({
