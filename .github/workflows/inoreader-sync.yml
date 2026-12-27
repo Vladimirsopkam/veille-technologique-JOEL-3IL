@@ -2,8 +2,8 @@ name: Synchronisation Veille Inoreader
 
 on:
   schedule:
-    - cron: "0 */6 * * *" # Toutes les 6 heures automatiquement
-  workflow_dispatch:       # Déclenchement manuel en 1 clic
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,7 +20,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Synchroniser les flux H1, H2 et H3 depuis Inoreader
+      - name: Synchroniser Inoreader et envoyer le mail Brevo
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          USER_EMAIL: ${{ secrets.USER_EMAIL }}
         run: python scripts/sync_inoreader.py
 
       - name: Publier les nouvelles sources dans data.json
@@ -28,4 +31,4 @@ jobs:
           git config user.name "VeilleBot-Inoreader"
           git config user.email "actions@github.com"
           git add data.json
-          git diff --staged --quiet || (git commit -m "Sync automatique Inoreader (H1, H2, H3)" && git push)
+          git diff --staged --quiet || (git commit -m "Sync automatique Inoreader + Brevo" && git push)
