@@ -1,9 +1,11 @@
 import json
 import os
 import re
-import urllib.error
+import smtplib
 import urllib.request
 from datetime import datetime
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from html import unescape
 
 INOREADER_HTML_CLIPS = {
@@ -13,8 +15,8 @@ INOREADER_HTML_CLIPS = {
 }
 
 DATA_FILE = "data.json"
-BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
 USER_EMAIL = "vladimirjoel002@gmail.com"
+GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
 
 
 def load_existing():
@@ -37,82 +39,83 @@ def detect_lang_and_origin(title, url, source):
     return ("FR", "France") if is_fr else ("EN", "International")
 
 
-def build_kpi_justification(horizon, title, lang):
+def build_pedagogical_justification(horizon, title, desc, lang):
     t = title.lower()
-    lang_note = "Source francophone prioritaire." if lang == "FR" else "Source internationale de référence (traduisible en FR sur le site)."
+    sujet = desc[:160].rstrip(".") if desc and "Synthèse extraite" not in desc else title
+    lang_info = "De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)." if lang == "FR" else "Bien qu'en langue originale anglaise (KPI K10), elle apporte une référence technique indispensable."
+
     if horizon == "H1":
         if any(w in t for w in ["prompt", "injection", "agent", "rag", "owasp", "llm"]):
-            return f"Retenue (H1 • KPI K1 Pertinence & K5 Utilité) : Explique comment bloquer les manipulations et fuites de données sur les assistants d'IA en entreprise. {lang_note}"
-        return f"Retenue (H1 • KPI K1 Pertinence & K3 Autorité) : Aide à sécuriser le déploiement des outils d'IA et à anticiper leurs failles techniques. {lang_note}"
+            return (
+                f"J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K9 (Utilisation concrète), "
+                f"parce qu'elle décrit « {sujet} » et montre comment protéger concrètement les assistants d'IA d'entreprise contre les manipulations et fuites de données (thème H1). {lang_info}"
+            )
+        return (
+            f"J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K3 (Qualité de la source), "
+            f"parce qu'elle décrit « {sujet} » et aide à sécuriser le déploiement des outils d'IA face aux nouvelles vulnérabilités techniques (thème H1). {lang_info}"
+        )
+
     if horizon == "H2":
         if any(w in t for w in ["ansible", "netops", "automat", "zabbix", "supervis"]):
-            return f"Retenue (H2 • KPI K1 Pertinence & K5 Utilité) : Montre comment automatiser et superviser le réseau pour éviter les erreurs manuelles de configuration. {lang_note}"
-        return f"Retenue (H2 • KPI K3 Autorité & K4 Fraîcheur) : Alerte technique utile au quotidien d'un administrateur réseau pour maintenir les équipements à jour. {lang_note}"
-    return f"Retenue (H3 • KPI K1 Pertinence & K3 Autorité) : Éclaire les exigences de protection des infrastructures critiques et la conformité européenne (NIS 2). {lang_note}"
+            return (
+                f"J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K9 (Utilisation concrète), "
+                f"parce qu'elle décrit « {sujet} » et explique comment automatiser la supervision réseau pour réduire les pannes et erreurs humaines au quotidien (thème H2). {lang_info}"
+            )
+        return (
+            f"J'ai retenu cette source par rapport au KPI K3 (Qualité de la source) et au KPI K5 (Fraîcheur), "
+            f"parce qu'elle décrit « {sujet} » et constitue une information technique directement exploitable pour l'administration et la maintenance des réseaux (thème H2). {lang_info}"
+        )
+
+    return (
+        f"J'ai retenu cette source par rapport au KPI K1 (Pertinence), au KPI K3 (Qualité de la source) et au KPI K13 (Source primaire), "
+        f"parce qu'elle décrit « {sujet} » et éclaire les mesures techniques et réglementaires (directive NIS 2, référentiel ANSSI) indispensables à la protection des infrastructures critiques (thème H3). {lang_info}"
+    )
 
 
-def send_brevo_digest(new_articles):
-    if not BREVO_API_KEY:
-        print("ERREUR : BREVO_API_KEY est vide dans GitHub Secrets.")
+def send_gmail_digest(new_articles):
+    if not GMAIL_APP_PASSWORD:
+        print("ERREUR : Secret GMAIL_APP_PASSWORD manquant dans GitHub Settings.")
         return
     if not new_articles:
-        print("Aucun article à envoyer.")
+        print("Aucun nouvel article à envoyer par mail.")
         return
 
     rows_html = ""
     for art in new_articles:
-        horizon = art.get("horizon", "H1")
-        langue = art.get("langue", "FR")
-        origine = art.get("origine", "France")
-        date = art.get("date", "2026-12-27")
-        titre = art.get("titre", "Article de veille")
-        resume = art.get("resume") or art.get("resume_simple") or "Résumé disponible sur le site."
-        justif = art.get("justification") or art.get("pourquoi_choisi") or "Source validée pour le suivi Bachelor 3 ASRC."
-        url = art.get("url", "https://vladimirsopkam.github.io/veille-technologique-JOEL-3IL/")
-
         rows_html += f"""
         <div style="border-left:4px solid #172033;padding:12px 16px;margin-bottom:16px;background:#f6f8fa;">
-          <div style="font-size:12px;color:#586174;font-weight:bold;">{horizon} • {langue} ({origine}) • {date}</div>
-          <h3 style="margin:6px 0;font-size:16px;color:#172033;">{titre}</h3>
-          <p style="margin:6px 0;font-size:14px;color:#333;">{resume}</p>
-          <p style="margin:6px 0;font-size:13px;color:#1d7a3e;"><strong>Analyse KPI :</strong> {justif}</p>
+          <div style="font-size:12px;color:#586174;font-weight:bold;">{art.get('horizon')} • {art.get('langue')} ({art.get('origine')}) • {art.get('date')}</div>
+          <h3 style="margin:6px 0;font-size:16px;color:#172033;">{art.get('titre')}</h3>
+          <p style="margin:6px 0;font-size:14px;color:#333;">{art.get('resume')}</p>
+          <p style="margin:6px 0;font-size:13px;color:#1d7a3e;"><strong>Pourquoi j'ai retenu cette source :</strong> {art.get('justification')}</p>
           <div style="margin-top:10px;">
-            <a href="{url}" style="background:#1d7a3e;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin-right:8px;">✓ Lire & Valider dans la veille</a>
-            <a href="https://vladimirsopkam.github.io/veille-technologique-JOEL-3IL/#sources" style="background:#dc2626;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;">Gérer / Décliner sur le site</a>
+            <a href="{art.get('url')}" style="background:#1d7a3e;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin-right:8px;">✓ Lire l'article original</a>
+            <a href="https://vladimirsopkam.github.io/veille-technologique-JOEL-3IL/#sources" style="background:#172033;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;">Gérer sur mon site de veille</a>
           </div>
         </div>
         """
 
-    payload = {
-        "sender": {"name": "veille technologique", "email": USER_EMAIL},
-        "to": [{"email": USER_EMAIL, "name": "Joel Mvaldini Sopkam"}],
-        "subject": f"[Veille 3iL] {len(new_articles)} source(s) à valider (H1/H2/H3)",
-        "htmlContent": f"""
-        <html><body style="font-family:Segoe UI,sans-serif;color:#172033;max-width:650px;margin:auto;">
-          <h2>Nouveaux articles collectés via Inoreader</h2>
-          <p>Bonjour Joel, voici le résumé des sources détectées. Lis le résumé ci-dessous et clique pour valider ou gérer sur ton site :</p>
-          {rows_html}
-        </body></html>
-        """,
-    }
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = f"[Veille 3iL] {len(new_articles)} nouvelle(s) source(s) collectée(s) (H1/H2/H3)"
+    msg["From"] = f"Veille Tech 3iL <{USER_EMAIL}>"
+    msg["To"] = USER_EMAIL
 
-    req = urllib.request.Request(
-        "https://api.brevo.com/v3/smtp/email",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "accept": "application/json",
-            "api-key": BREVO_API_KEY,
-            "content-type": "application/json",
-        },
-        method="POST",
-    )
+    html_body = f"""
+    <html><body style="font-family:Segoe UI,sans-serif;color:#172033;max-width:650px;margin:auto;">
+      <h2>Nouvelles sources détectées dans Inoreader</h2>
+      <p>Bonjour Joel, voici les nouveaux articles collectés automatiquement sur tes flux thématiques :</p>
+      {rows_html}
+    </body></html>
+    """
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            print(f"SUCCES BREVO : E-mail envoyé à {USER_EMAIL} (statut {resp.status}).")
-    except urllib.error.HTTPError as exc:
-        print(f"ERREUR HTTP BREVO {exc.code} : {exc.read().decode('utf-8', errors='ignore')}")
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
+            server.login(USER_EMAIL, GMAIL_APP_PASSWORD)
+            server.sendmail(USER_EMAIL, [USER_EMAIL], msg.as_string())
+        print(f"SUCCES GMAIL : E-mail envoyé à {USER_EMAIL}.")
     except Exception as exc:
-        print(f"ERREUR BREVO : {exc}")
+        print(f"ERREUR GMAIL SMTP : {exc}")
 
 
 def is_valid_article(href, title):
@@ -156,7 +159,7 @@ def fetch_html_clip(horizon, url):
             "titre": title,
             "url": href,
             "resume": desc or "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
-            "justification": build_kpi_justification(horizon, title, lang),
+            "justification": build_pedagogical_justification(horizon, title, desc, lang),
         })
     return items
 
@@ -186,11 +189,11 @@ def main():
         with open(DATA_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
         print(f"{len(newly_added)} nouvelle(s) source(s) ajoutée(s).")
-        send_brevo_digest(newly_added)
+        send_gmail_digest(newly_added)
     else:
-        print("Aucune nouvelle source — envoi d'un test Brevo avec le dernier article.")
+        print("Aucune nouvelle source — envoi d'un test Gmail avec la dernière source.")
         if data["articles"]:
-            send_brevo_digest([data["articles"][0]])
+            send_gmail_digest([data["articles"][0]])
 
 
 if __name__ == "__main__":
