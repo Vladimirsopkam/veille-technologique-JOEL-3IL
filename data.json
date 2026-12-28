@@ -60,6 +60,127 @@
   "articles": [
     {
       "horizon": "H3",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H3",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Multiples vulnérabilités dans easypanel (28 décembre 2026)",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K1 (Pertinence), au KPI K3 (Qualité de la source) et au KPI K13 (Source primaire), parce qu'elle décrit « Multiples vulnérabilités dans easypanel (28 décembre 2026) » et éclaire les mesures techniques et réglementaires (directive NIS 2, référentiel ANSSI) indispensables à la protection des infrastructures critiques (thème H3). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H3",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H3",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Vulnérabilité dans HestiaCP (28 décembre 2026)",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K1 (Pertinence), au KPI K3 (Qualité de la source) et au KPI K13 (Source primaire), parce qu'elle décrit « Vulnérabilité dans HestiaCP (28 décembre 2026) » et éclaire les mesures techniques et réglementaires (directive NIS 2, référentiel ANSSI) indispensables à la protection des infrastructures critiques (thème H3). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H3",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H3",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Vulnérabilité dans Forgejo (28 décembre 2026)",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K1 (Pertinence), au KPI K3 (Qualité de la source) et au KPI K13 (Source primaire), parce qu'elle décrit « Vulnérabilité dans Forgejo (28 décembre 2026) » et éclaire les mesures techniques et réglementaires (directive NIS 2, référentiel ANSSI) indispensables à la protection des infrastructures critiques (thème H3). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H2",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "IA responsable : l'agence Lucie certifiera les projets vertueux dès 2027",
+      "url": "https://www.lemagit.fr/actualites/366656196/IA-responsable-lagence-Lucie-certifiera-les-projets-dIA-vertueux-des-2027",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K3 (Qualité de la source) et au KPI K5 (Fraîcheur), parce qu'elle décrit « IA responsable : l'agence Lucie certifiera les projets vertueux dès 2027 » et constitue une information technique directement exploitable pour l'administration et la maintenance des réseaux (thème H2). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H2",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "DataEnclave : VAST Data met l’informatique confidentielle au service des fournisseurs de LLM",
+      "url": "https://www.lemagit.fr/actualites/366656118/DataEnclave-VAST-met-linformatique-confidentielle-au-service-des-fournisseurs-de-LLM",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K3 (Qualité de la source) et au KPI K5 (Fraîcheur), parce qu'elle décrit « DataEnclave : VAST Data met l’informatique confidentielle au service des fournisseurs de LLM » et constitue une information technique directement exploitable pour l'administration et la maintenance des réseaux (thème H2). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H2",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "SecNumCloud : France 2030 met 75 million€ pour développer les services d’IA « de confiance »",
+      "url": "https://www.lemagit.fr/actualites/366656165/SecNumCloud-France-2030-met-75-millions-pour-developper-les-services-dIA",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K3 (Qualité de la source) et au KPI K5 (Fraîcheur), parce qu'elle décrit « SecNumCloud : France 2030 met 75 million€ pour développer les services d’IA « de confiance » » et constitue une information technique directement exploitable pour l'administration et la maintenance des réseaux (thème H2). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H2",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "LeMagIT – Tout le contenu",
+      "url": "https://lemagit.fr/rss/ContentSyndication.xml",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K3 (Qualité de la source) et au KPI K5 (Fraîcheur), parce qu'elle décrit « LeMagIT – Tout le contenu » et constitue une information technique directement exploitable pour l'administration et la maintenance des réseaux (thème H2). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H2",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H2",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "2026, l'année des véritables débuts de l'inférence locale",
+      "url": "https://www.lemagit.fr/tribune/2026-lannee-des-veritables-debuts-de-linference-locale",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K3 (Qualité de la source) et au KPI K5 (Fraîcheur), parce qu'elle décrit « 2026, l'année des véritables débuts de l'inférence locale » et constitue une information technique directement exploitable pour l'administration et la maintenance des réseaux (thème H2). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H1",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "☕️ Un remaster pour le fond d’écran de Windows XP, sans IA ni réunion interminable",
+      "url": "https://next.ink/brief-article/un-remaster-pour-le-fond-decran-de-windows-xp-sans-ia-ni-reunion-interminable/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K3 (Qualité de la source), parce qu'elle décrit « ☕️ Un remaster pour le fond d’écran de Windows XP, sans IA ni réunion interminable » et aide à sécuriser le déploiement des outils d'IA face aux nouvelles vulnérabilités techniques (thème H1). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H1",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Anthropic collectait des données de configuration de certains ordinateurs via Claude",
+      "url": "https://next.ink/275768/anthropic-collectait-des-donnees-de-configuration-de-certains-ordinateurs-via-claude/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K3 (Qualité de la source), parce qu'elle décrit « Anthropic collectait des données de configuration de certains ordinateurs via Claude » et aide à sécuriser le déploiement des outils d'IA face aux nouvelles vulnérabilités techniques (thème H1). De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-28",
+      "source": "Inoreader • Flux H1",
+      "langue": "EN",
+      "origine": "International",
+      "titre": "☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral",
+      "url": "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/",
+      "resume": "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
+      "justification": "J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K3 (Qualité de la source), parce qu'elle décrit « ☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral » et aide à sécuriser le déploiement des outils d'IA face aux nouvelles vulnérabilités techniques (thème H1). Bien qu'en langue originale anglaise (KPI K10), elle apporte une référence technique indispensable."
+    },
+    {
+      "horizon": "H3",
       "date": "2026-12-27",
       "source": "Inoreader • Flux H3",
       "langue": "FR",
