@@ -55,10 +55,30 @@ section[hidden]{display:none}
 .k .t{color:var(--mute);font-size:.92rem}
 .step{display:grid;grid-template-columns:2.2em 1fr;gap:.2rem 1rem;margin:0 0 1.2rem}
 .step span{font:700 1.6rem Georgia,serif;color:var(--mute)}
-.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 1.5rem}
-.tool-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);padding:1rem 1.1rem}
-.tool-card h4{margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.05rem}
-.tool-card p{margin:0;font-size:.94rem;color:var(--mute)}
+
+/* Schéma interactif professionnel de la chaîne de veille */
+.schema-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin:2rem 0 1rem}
+.schema-header h3{margin:0}
+.schema-controls{display:flex;gap:.5rem;flex-wrap:wrap}
+.schema-btn{font:inherit;font-size:.88rem;font-weight:600;padding:.4rem .9rem;border-radius:6px;cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink);transition:background .15s,color .15s}
+.schema-btn.primary{background:var(--ink);color:#fff}
+.schema-btn.primary:hover{background:#26334d}
+.schema-btn:hover:not(.primary){background:var(--paper)}
+.schema-btn:disabled{opacity:.45;cursor:default}
+.pipeline-flow{display:flex;flex-direction:column;align-items:center;margin:1rem 0 1.8rem}
+.pipe-node{width:100%;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.3rem;box-shadow:0 2px 6px rgba(23,32,51,.04);opacity:0;transform:translateY(10px);max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;margin:0;border-width:0;transition:opacity .35s ease,transform .35s ease,max-height .4s ease,padding .35s ease}
+.pipe-node.visible{opacity:1;transform:translateY(0);max-height:360px;padding:1.1rem 1.3rem;border-width:1px;border-left-width:5px}
+.pipe-node.active-step{border-left-color:var(--sky);box-shadow:0 4px 14px rgba(2,132,199,.12)}
+.pipe-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.pipe-badge{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sky);background:#eef6fc;padding:.15rem .6rem;border-radius:4px}
+.pipe-tool{font-size:.82rem;color:var(--mute);font-weight:600}
+.pipe-node h4{margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.1rem;color:var(--ink)}
+.pipe-node p{margin:0;font-size:.95rem;color:var(--mute)}
+.pipe-arrow{display:flex;flex-direction:column;align-items:center;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s ease,max-height .35s ease}
+.pipe-arrow.visible{opacity:1;max-height:90px;padding:.35rem 0}
+.pipe-arrow-label{font-size:.82rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:.18rem .75rem;border-radius:99px;margin-bottom:2px}
+.pipe-arrow svg{display:block}
+
 .note{background:var(--card);padding:1rem 1.2rem;border:1px solid var(--line);margin-bottom:1.2rem}
 .formula{margin-top:.6rem;padding:.6rem .9rem;background:#eef6fc;border-left:4px solid var(--sky);font-weight:600;font-size:.95rem}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.92rem}
@@ -69,7 +89,7 @@ th{background:var(--paper);font-size:.82rem;text-transform:uppercase;letter-spac
 .week-sub{display:none;background:var(--paper)}
 .week-sub.open{display:table-row}
 footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-size:.9rem}
-@media(max-width:720px){.hero,.tools-grid{grid-template-columns:1fr}h1{font-size:2rem}.theme dl{grid-template-columns:1fr}.search-box{margin-left:0;width:100%}}
+@media(max-width:720px){.hero{grid-template-columns:1fr}h1{font-size:2rem}.theme dl{grid-template-columns:1fr}.search-box{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -126,23 +146,81 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   <div class="step"><span>3</span><div><h3>Je valide chaque article reçu par e-mail (Gmail SMTP)</h3><p>Avant d'être retenue définitivement, chaque nouvelle source détectée m'est envoyée par e-mail sur mon adresse Gmail avec son titre, son thème et son résumé. Je consulte l'article original pour vérifier son intérêt concret, puis je rédige sa justification reliée aux KPI.</p></div></div>
   <div class="step"><span>4</span><div><h3>Je mesure et j'automatise en continu</h3><p>Un script Python exécuté automatiquement deux fois par jour par <strong>GitHub Actions</strong> synchronise mes flux Inoreader, déclenche l'envoi de mon récapitulatif par e-mail et met à jour mes indicateurs sur ce site <strong>GitHub Pages</strong>.</p></div></div>
 
-  <h3>Les outils de ma chaîne de veille</h3>
-  <div class="tools-grid">
-    <div class="tool-card">
-      <h4>Inoreader (Agrégation & Tri thématique)</h4>
-      <p>Centralise mes flux officiels francophones et internationaux dans trois dossiers dédiés (<strong>H1</strong>, <strong>H2</strong>, <strong>H3</strong>) et expose des flux <em>HTML clip</em> gratuits exploités en continu.</p>
+  <div class="schema-header">
+    <h3>Architecture du flux de veille (de la collecte à la publication)</h3>
+    <div class="schema-controls">
+      <button type="button" class="schema-btn primary" id="btn-next-step">Étape suivante ↓</button>
+      <button type="button" class="schema-btn" id="btn-all-steps">Tout afficher</button>
+      <button type="button" class="schema-btn" id="btn-reset-steps">Réinitialiser</button>
     </div>
-    <div class="tool-card">
-      <h4>Alertes E-mail Gmail (Validation humaine)</h4>
-      <p>M'envoie automatiquement le résumé et le lien direct de chaque nouvel article détecté afin que je puisse le lire et le valider avant intégration.</p>
+  </div>
+
+  <div class="pipeline-flow" id="pipeline-flow">
+    <!-- ÉTAPE 1 -->
+    <div class="pipe-node visible active-step" data-step="1">
+      <div class="pipe-top">
+        <span class="pipe-badge">Étape 1 • Point d'entrée</span>
+        <span class="pipe-tool">Agrégateur RSS : Inoreader</span>
+      </div>
+      <h4>Collecte et classement thématique dans Inoreader</h4>
+      <p>Tout démarre dans <strong>Inoreader</strong> : l'outil interroge en continu les flux RSS officiels que j'ai sélectionnés (ANSSI, CERT-FR, CNIL, LeMagIT, OWASP, ENISA) et classe automatiquement chaque nouvel article dans l'un de mes trois dossiers thématiques : <strong>H1 (Sécurité de l'IA)</strong>, <strong>H2 (Administration réseau)</strong> ou <strong>H3 (Sécurité des infrastructures)</strong>.</p>
     </div>
-    <div class="tool-card">
-      <h4>Script Python + GitHub Actions (Automatisation)</h4>
-      <p>Synchronise automatiquement mes dossiers Inoreader, écarte le bruit technique, envoie la notification par e-mail et actualise <code>data.json</code> sans intervention manuelle.</p>
+
+    <!-- FLÈCHE 1 -> 2 -->
+    <div class="pipe-arrow" data-arrow="2">
+      <span class="pipe-arrow-label">Exposition des flux HTML Clip • Déclenchement automatique à 07h00 et 19h00</span>
+      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
+        <line x1="12" y1="0" x2="12" y2="22" stroke="#172033" stroke-width="2"/>
+        <polygon points="6,20 18,20 12,29" fill="#172033"/>
+      </svg>
     </div>
-    <div class="tool-card">
-      <h4>GitHub Pages (Publication & Traduction FR)</h4>
-      <p>Héberge gratuitement ce tableau de bord éditorial et offre un bouton de <strong>traduction instantanée en français</strong> sur les sources anglophones pour faciliter la lecture du jury.</p>
+
+    <!-- ÉTAPE 2 -->
+    <div class="pipe-node" data-step="2">
+      <div class="pipe-top">
+        <span class="pipe-badge">Étape 2 • Traitement & filtrage</span>
+        <span class="pipe-tool">GitHub Actions + Script Python</span>
+      </div>
+      <h4>Extraction, tri anti-bruit et structuration des données</h4>
+      <p>Deux fois par jour, <strong>GitHub Actions</strong> lance mon script Python (<code>sync_inoreader.py</code>). Celui-ci lit les flux Inoreader, écarte les liens parasites ou déjà traités, associe une justification pédagogique reliée à mes indicateurs (KPI) et enregistre les nouvelles sources dans le fichier central <code>data.json</code>.</p>
+    </div>
+
+    <!-- FLÈCHE 2 -> 3 -->
+    <div class="pipe-arrow" data-arrow="3">
+      <span class="pipe-arrow-label">Envoi instantané d'un récapitulatif via serveur SMTP Gmail</span>
+      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
+        <line x1="12" y1="0" x2="12" y2="22" stroke="#172033" stroke-width="2"/>
+        <polygon points="6,20 18,20 12,29" fill="#172033"/>
+      </svg>
+    </div>
+
+    <!-- ÉTAPE 3 -->
+    <div class="pipe-node" data-step="3">
+      <div class="pipe-top">
+        <span class="pipe-badge">Étape 3 • Contrôle humain</span>
+        <span class="pipe-tool">Alertes E-mail Gmail</span>
+      </div>
+      <h4>Notification par e-mail et vérification de pertinence</h4>
+      <p>Dès qu'une nouveauté est ajoutée, je reçois un e-mail récapitulatif sur ma messagerie <strong>Gmail</strong> contenant le thème, le résumé et le lien direct vers l'article. Cette étape garantit un contrôle humain : je lis l'article d'origine pour confirmer son intérêt concret avant de l'exploiter dans mes travaux.</p>
+    </div>
+
+    <!-- FLÈCHE 3 -> 4 -->
+    <div class="pipe-arrow" data-arrow="4">
+      <span class="pipe-arrow-label">Synchronisation automatique du dépôt vers le site public</span>
+      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
+        <line x1="12" y1="0" x2="12" y2="22" stroke="#172033" stroke-width="2"/>
+        <polygon points="6,20 18,20 12,29" fill="#172033"/>
+      </svg>
+    </div>
+
+    <!-- ÉTAPE 4 -->
+    <div class="pipe-node" data-step="4">
+      <div class="pipe-top">
+        <span class="pipe-badge">Étape 4 • Restitution & suivi KPI</span>
+        <span class="pipe-tool">GitHub Pages</span>
+      </div>
+      <h4>Publication sur le tableau de bord et mise à jour des indicateurs</h4>
+      <p>Une fois <code>data.json</code> mis à jour, <strong>GitHub Pages</strong> actualise automatiquement ce site web : les compteurs (sources consultées, retenues, écartées), le suivi hebdomadaire et les indicateurs de qualité (KPI) sont immédiatement à jour, avec traduction instantanée en français pour les articles internationaux.</p>
     </div>
   </div>
 </section>
@@ -400,6 +478,34 @@ function drawHebdo(){
     <tr id="w-${idx}" class="week-sub"><td colspan="4">${ws.map((s,i)=>renderCard(s,1000+idx*50+i)).join("")}</td></tr>`;
   }).join("");
 }
+
+// Animation interactive du schéma de la chaîne de veille
+let currentPipelineStep=1;
+const totalPipelineSteps=4;
+function updatePipelineView(step){
+  currentPipelineStep=Math.max(1,Math.min(totalPipelineSteps,step));
+  document.querySelectorAll(".pipe-node").forEach(node=>{
+    const s=Number(node.dataset.step);
+    node.classList.toggle("visible",s<=currentPipelineStep);
+    node.classList.toggle("active-step",s===currentPipelineStep);
+  });
+  document.querySelectorAll(".pipe-arrow").forEach(arr=>{
+    const a=Number(arr.dataset.arrow);
+    arr.classList.toggle("visible",a<=currentPipelineStep);
+  });
+  const btnNext=$("#btn-next-step");
+  if(btnNext){
+    btnNext.disabled=currentPipelineStep>=totalPipelineSteps;
+    btnNext.textContent=currentPipelineStep>=totalPipelineSteps?"Chaîne complète ✓":"Étape suivante ↓";
+  }
+}
+$("#btn-next-step").onclick=()=>{
+  updatePipelineView(currentPipelineStep+1);
+  const target=$(`.pipe-node[data-step="${currentPipelineStep}"]`);
+  if(target) target.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+$("#btn-all-steps").onclick=()=>updatePipelineView(totalPipelineSteps);
+$("#btn-reset-steps").onclick=()=>updatePipelineView(1);
 
 async function boot(){
   let articles=[];
