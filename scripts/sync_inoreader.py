@@ -2,6 +2,7 @@ import json
 import os
 import re
 import smtplib
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from email.mime.multipart import MIMEMultipart
@@ -16,6 +17,7 @@ INOREADER_HTML_CLIPS = {
 
 DATA_FILE = "data.json"
 USER_EMAIL = "vladimirjoel002@gmail.com"
+REPO_URL = "https://github.com/Vladimirsopkam/veille-technologique-JOEL-3IL"
 GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
 
 
@@ -34,88 +36,74 @@ def clean_tags(raw_html):
 
 def detect_lang_and_origin(title, url, source):
     txt = f"{title} {url} {source}".lower()
-    fr_markers = [".fr", "anssi", "cert-fr", "lemagit", "ossir", "cnil", "cyber.gouv", "les ", "des ", "dans ", "pour ", "sécurité", "vulnérabilité"]
+    fr_markers = [".fr", "anssi", "cert-fr", "lemagit", "ossir", "cnil", "cyber.gouv", "les ", "des ", "dans ", "pour ", "sécurité", "vulnérabilité", "réseau", "guide", "rapport", "avis"]
     is_fr = any(m in txt for m in fr_markers)
     return ("FR", "France") if is_fr else ("EN", "International")
 
 
-def build_pedagogical_justification(horizon, title, desc, lang):
+def build_accepted_justification(horizon, title, lang):
     t = title.lower()
-    sujet = desc[:160].rstrip(".") if desc and "Synthèse extraite" not in desc else title
-    lang_info = "De plus, cette source est directement en français, ce qui évite tout biais de traduction (KPI K10)." if lang == "FR" else "Bien qu'en langue originale anglaise (KPI K10), elle apporte une référence technique indispensable."
-
+    if any(w in t for w in ["vulnérabilité", "faille", "cve", "cert-fr", "avis"]):
+        if horizon == "H3":
+            return f"Retenue (H3 • KPI K3 Qualité & K13 Source primaire) : Alerte officielle de sécurité sur « {title} » permettant d'anticiper les correctifs critiques sur les infrastructures exposées."
+        if horizon == "H2":
+            return f"Retenue (H2 • KPI K1 Pertinence & K3 Qualité) : Avis technique concernant « {title} », directement utile pour maintenir à jour et sécuriser l'équipement réseau."
+        return f"Retenue (H1 • KPI K1 Pertinence & K13 Source primaire) : Bulletin de sécurité portant sur « {title} », permettant d'évaluer l'impact sur les briques logicielles liées aux services IA."
     if horizon == "H1":
-        if any(w in t for w in ["prompt", "injection", "agent", "rag", "owasp", "llm"]):
-            return (
-                f"J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K9 (Utilisation concrète), "
-                f"parce qu'elle décrit « {sujet} » et montre comment protéger concrètement les assistants d'IA d'entreprise contre les manipulations et fuites de données (thème H1). {lang_info}"
-            )
-        return (
-            f"J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K3 (Qualité de la source), "
-            f"parce qu'elle décrit « {sujet} » et aide à sécuriser le déploiement des outils d'IA face aux nouvelles vulnérabilités techniques (thème H1). {lang_info}"
-        )
-
+        return f"Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « {title} » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     if horizon == "H2":
-        if any(w in t for w in ["ansible", "netops", "automat", "zabbix", "supervis"]):
-            return (
-                f"J'ai retenu cette source par rapport au KPI K1 (Pertinence) et au KPI K9 (Utilisation concrète), "
-                f"parce qu'elle décrit « {sujet} » et explique comment automatiser la supervision réseau pour réduire les pannes et erreurs humaines au quotidien (thème H2). {lang_info}"
-            )
-        return (
-            f"J'ai retenu cette source par rapport au KPI K3 (Qualité de la source) et au KPI K5 (Fraîcheur), "
-            f"parce qu'elle décrit « {sujet} » et constitue une information technique directement exploitable pour l'administration et la maintenance des réseaux (thème H2). {lang_info}"
-        )
+        return f"Retenue (H2 • KPI K1 Pertinence & K9 Utilisation) : Article consacré à « {title} », directement exploitable pour améliorer l'administration, la supervision ou l'automatisation réseau."
+    return f"Retenue (H3 • KPI K1 Pertinence & K3 Qualité) : Publication sur « {title} » aidant à anticiper les exigences de résilience, de conformité NIS 2 et de protection des infrastructures."
 
-    return (
-        f"J'ai retenu cette source par rapport au KPI K1 (Pertinence), au KPI K3 (Qualité de la source) et au KPI K13 (Source primaire), "
-        f"parce qu'elle décrit « {sujet} » et éclaire les mesures techniques et réglementaires (directive NIS 2, référentiel ANSSI) indispensables à la protection des infrastructures critiques (thème H3). {lang_info}"
-    )
+
+def make_decision_links(art):
+    payload = json.dumps({"url": art["url"], "titre": art["titre"], "horizon": art["horizon"]}, ensure_ascii=False)
+    val_title = urllib.parse.quote(f"[VALIDER] {art['titre'][:70]}")
+    rej_title = urllib.parse.quote(f"[DECLINER] {art['titre'][:70]}")
+    body_enc = urllib.parse.quote(f"Action automatique de veille (ne pas modifier le bloc ci-dessous, cliquez simplement sur Submit new issue) :\n\n```json\n{payload}\n```")
+    validate_url = f"{REPO_URL}/issues/new?title={val_title}&body={body_enc}"
+    decline_url = f"{REPO_URL}/issues/new?title={rej_title}&body={body_enc}"
+    return validate_url, decline_url
 
 
 def send_gmail_digest(new_articles):
-    if not GMAIL_APP_PASSWORD:
-        print("ERREUR : Secret GMAIL_APP_PASSWORD manquant dans GitHub Settings.")
-        return
-    if not new_articles:
-        print("Aucun nouvel article à envoyer par mail.")
+    if not GMAIL_APP_PASSWORD or not new_articles:
         return
 
     rows_html = ""
     for art in new_articles:
+        val_url, dec_url = make_decision_links(art)
         rows_html += f"""
-        <div style="border-left:4px solid #172033;padding:12px 16px;margin-bottom:16px;background:#f6f8fa;">
+        <div style="border-left:4px solid #172033;padding:14px 16px;margin-bottom:18px;background:#f6f8fa;border-radius:4px;">
           <div style="font-size:12px;color:#586174;font-weight:bold;">{art.get('horizon')} • {art.get('langue')} ({art.get('origine')}) • {art.get('date')}</div>
           <h3 style="margin:6px 0;font-size:16px;color:#172033;">{art.get('titre')}</h3>
-          <p style="margin:6px 0;font-size:14px;color:#333;">{art.get('resume')}</p>
-          <p style="margin:6px 0;font-size:13px;color:#1d7a3e;"><strong>Pourquoi j'ai retenu cette source :</strong> {art.get('justification')}</p>
-          <div style="margin-top:10px;">
-            <a href="{art.get('url')}" style="background:#1d7a3e;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin-right:8px;">✓ Lire l'article original</a>
-            <a href="https://vladimirsopkam.github.io/veille-technologique-JOEL-3IL/#sources" style="background:#172033;color:#fff;padding:8px 14px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;">Gérer sur mon site de veille</a>
+          <p style="margin:6px 0 12px;font-size:14px;color:#333;">{art.get('resume')}</p>
+          <div>
+            <a href="{art.get('url')}" style="display:inline-block;background:#0284c7;color:#fff;padding:8px 13px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin:0 6px 6px 0;">1. Consulter l'article ↗</a>
+            <a href="{val_url}" style="display:inline-block;background:#1d7a3e;color:#fff;padding:8px 13px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin:0 6px 6px 0;">2. Valider (Ajouter aux retenues) ✓</a>
+            <a href="{dec_url}" style="display:inline-block;background:#dc2626;color:#fff;padding:8px 13px;text-decoration:none;border-radius:5px;font-size:13px;font-weight:bold;margin:0 0 6px 0;">3. Décliner (Écarter) ✕</a>
           </div>
         </div>
         """
 
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"[Veille 3iL] {len(new_articles)} nouvelle(s) source(s) collectée(s) (H1/H2/H3)"
+    msg["Subject"] = f"[Veille 3iL] {len(new_articles)} source(s) à valider ou décliner (H1/H2/H3)"
     msg["From"] = f"Veille Tech 3iL <{USER_EMAIL}>"
     msg["To"] = USER_EMAIL
 
     html_body = f"""
-    <html><body style="font-family:Segoe UI,sans-serif;color:#172033;max-width:650px;margin:auto;">
+    <html><body style="font-family:Segoe UI,sans-serif;color:#172033;max-width:660px;margin:auto;">
       <h2>Nouvelles sources détectées dans Inoreader</h2>
-      <p>Bonjour Joel, voici les nouveaux articles collectés automatiquement sur tes flux thématiques :</p>
+      <p>Bonjour Joel, clique sur <strong>Consulter</strong> pour lire l'article, puis sur <strong>Valider</strong> ou <strong>Décliner</strong> (et clique sur le bouton vert <em>Submit new issue</em> sur la page GitHub qui s'ouvre pour enregistrer ton choix sur le site) :</p>
       {rows_html}
     </body></html>
     """
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
-    try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
-            server.login(USER_EMAIL, GMAIL_APP_PASSWORD)
-            server.sendmail(USER_EMAIL, [USER_EMAIL], msg.as_string())
-        print(f"SUCCES GMAIL : E-mail envoyé à {USER_EMAIL}.")
-    except Exception as exc:
-        print(f"ERREUR GMAIL SMTP : {exc}")
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as server:
+        server.login(USER_EMAIL, GMAIL_APP_PASSWORD)
+        server.sendmail(USER_EMAIL, [USER_EMAIL], msg.as_string())
+    print(f"SUCCES GMAIL : E-mail envoyé avec {len(new_articles)} article(s).")
 
 
 def is_valid_article(href, title):
@@ -137,13 +125,13 @@ def fetch_html_clip(horizon, url):
     raw_entries = []
 
     if blocks:
-        for b in blocks[:8]:
+        for b in blocks[:20]:
             m_link = re.search(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', b, re.S)
             m_desc = re.search(r'<div class="article_content"[^>]*>(.*?)</div>', b, re.S)
             if m_link:
                 raw_entries.append((unescape(m_link.group(1)).strip(), clean_tags(m_link.group(2)), clean_tags(m_desc.group(1))[:260] if m_desc else ""))
     else:
-        for raw_href, raw_title in re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', html, re.S)[:12]:
+        for raw_href, raw_title in re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', html, re.S)[:25]:
             raw_entries.append((unescape(raw_href).strip(), clean_tags(raw_title), ""))
 
     for href, title, desc in raw_entries:
@@ -158,8 +146,9 @@ def fetch_html_clip(horizon, url):
             "origine": origin,
             "titre": title,
             "url": href,
-            "resume": desc or "Synthèse extraite automatiquement depuis mon flux thématique Inoreader.",
-            "justification": build_pedagogical_justification(horizon, title, desc, lang),
+            "statut": "en_attente",
+            "resume": desc or "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+            "justification": build_accepted_justification(horizon, title, lang),
         })
     return items
 
@@ -188,12 +177,10 @@ def main():
     if newly_added:
         with open(DATA_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
-        print(f"{len(newly_added)} nouvelle(s) source(s) ajoutée(s).")
+        print(f"{len(newly_added)} nouvelle(s) source(s) ajoutée(s) en attente.")
         send_gmail_digest(newly_added)
     else:
-        print("Aucune nouvelle source — envoi d'un test Gmail avec la dernière source.")
-        if data["articles"]:
-            send_gmail_digest([data["articles"][0]])
+        print("Aucune nouvelle source dans Inoreader.")
 
 
 if __name__ == "__main__":
