@@ -2,7 +2,9 @@ name: Synchronisation Veille Inoreader
 
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 * * * *'
+  repository_dispatch:
+    types: [sync_inoreader]
   workflow_dispatch:
   issues:
     types: [opened]
