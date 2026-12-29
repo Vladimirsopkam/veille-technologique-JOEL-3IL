@@ -59,6 +59,54 @@
   ],
   "articles": [
     {
+      "horizon": "H2",
+      "date": "2026-12-29",
+      "source": "Inoreader • Flux H2",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Les éditeurs tiennent leurs prix, les ESN plient",
+      "url": "https://www.lemagit.fr/actualites/366656045/Les-editeurs-tiennent-leurs-prix-les-ESN-plient",
+      "statut": "en_attente",
+      "resume": "Le dernier Observatoire de Numeum et Xerfi dessine un marché du numérique à deux vitesses. Les éditeurs de logiciels gardent un fort pouvoir de négociation tarifaire, quand les ESN voient leurs marges fondre.",
+      "justification": "Retenue (H2 • KPI K1 Pertinence & K9 Utilisation) : Article consacré à « Les éditeurs tiennent leurs prix, les ESN plient », directement exploitable pour améliorer l'administration, la supervision ou l'automatisation réseau."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-29",
+      "source": "Inoreader • Flux H1",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "☕️ Gmail fait une croix sur Gmailify et la récupération des courriels par POP",
+      "url": "https://next.ink/brief-article/gmail-fait-une-croix-sur-gmailify-et-la-recuperation-des-courriels-par-pop/",
+      "statut": "en_attente",
+      "resume": "La résolution de Gmail pour la nouvelle année : une cure de minceur. Deux fonctions vont en effet disparaitre en janvier, qui permettaient aux…",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « ☕️ Gmail fait une croix sur Gmailify et la récupération des courriels par POP » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-29",
+      "source": "Inoreader • Flux H1",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Cybersécurité : comment les RSSI s'organisent face à l'accélération des attaques par IA",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-comment-les-rssi-s-organisent-face-a-l-acceleration-des-attaques-par-ia",
+      "statut": "en_attente",
+      "resume": "L'accélération des cyberattaques assistées par l'IA impose aux entreprises de raccourcir leurs délais d'intervention et de maintenir leurs capacités de réponse pendant les congés. Dans deux entretiens accordés à LMI, Benoît Grunemwald, expert en cybersécurité chez ESET, et Pascal Baratoux, RSSI de Jamespot, analysent les implications de cette évolution pour...",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Cybersécurité : comment les RSSI s'organisent face à l'accélération des attaques par IA » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-29",
+      "source": "Inoreader • Flux H1",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Red Hat met Ansible Galaxy hors ligne après la compromission du registre",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/red-hat-met-ansible-galaxy-hors-ligne-apres-la-compromission-du-registre",
+      "statut": "en_attente",
+      "resume": "Selon les chercheurs de Lava, l'exploitation d'une faille zero-day dans le processus d'importation des collections Ansible a exposé des identifiants AWS et des jetons d'accès GitHub. Les entreprises sont invitées à contrôler l'intégrité des composants téléchargés depuis le 7 décembre, y compris ceux intégrés à leurs pipelines CI/CD.",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Red Hat met Ansible Galaxy hors ligne après la compromission du registre » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
+    },
+    {
       "horizon": "H1",
       "date": "2026-12-29",
       "source": "Inoreader • Flux H1",
