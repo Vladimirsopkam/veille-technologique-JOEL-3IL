@@ -5,88 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ma veille technologique – Joel Mvaldini Sopkam</title>
 <style>
-:root{--ink:#172033;--mute:#586174;--paper:#f6f8fa;--card:#fff;--line:#d9dfe7;--t1:#7a3e9d;--t2:#12766f;--t3:#9a5b00;--ok:#1d7a3e;--warn:#9a5b00;--sky:#0284c7;--red:#dc2626}
+:root{--ink:#172033;--mute:#586174;--paper:#f6f8fa;--card:#fff;--line:#d9dfe7;--t1:#7a3e9d;--t2:#12766f;--t3:#9a5b00;--ok:#1d7a3e;--warn:#9a5b00;--sky:#0284c7;--red:#dc2626;--radius:12px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.2;margin:0 0 .5em}
 h1{font-size:2.6rem}h2{font-size:1.7rem}h3{font-size:1.2rem}
 a{color:inherit}
 :focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav{max-width:960px;margin:auto;display:flex;flex-wrap:wrap;gap:.25rem;padding:.5rem 1rem;align-items:center}
+
+/* Navigation fluide type AppBar */
+header{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav{max-width:960px;margin:auto;display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem 1rem;align-items:center}
 nav b{font-family:Georgia,serif;margin-right:auto;font-size:1.05rem}
-nav button{border:0;background:none;font:inherit;padding:.4rem .8rem;border-radius:6px;cursor:pointer;color:var(--mute)}
-nav button[aria-current=true]{background:var(--ink);color:#fff}
+nav button{border:0;background:none;font:inherit;padding:.45rem .9rem;border-radius:99px;cursor:pointer;color:var(--mute);font-weight:500;transition:background .22s var(--ease),color .22s var(--ease),transform .12s ease}
+nav button:hover{background:var(--paper);color:var(--ink)}
+nav button:active{transform:scale(.97)}
+nav button[aria-current=true]{background:var(--ink);color:#fff;font-weight:600;box-shadow:0 2px 6px rgba(23,32,51,.18)}
+
 main{max-width:960px;margin:auto;padding:2rem 1rem 4rem}
 section[hidden]{display:none}
+section:not([hidden]){animation:pageEnter .35s var(--ease) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
 .lead{font-size:1.2rem;color:var(--mute);max-width:36em}
 .hero{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center}
-.hero svg{width:100%;height:auto}
-.ring{cursor:pointer}.ring:hover{opacity:.85}
-.state{margin-top:1.5rem;padding:.8rem 1rem;border-left:4px solid var(--ink);background:var(--card)}
-.theme{background:var(--card);border-left:6px solid var(--c);padding:1.2rem 1.4rem;margin:0 0 1.2rem;scroll-margin-top:80px}
+.hero svg{width:100%;height:auto;max-width:360px;margin:auto;display:block}
+.ring{cursor:pointer;transition:opacity .2s ease}.ring:hover{opacity:.85}
+.state{margin-top:1.5rem;padding:.9rem 1.1rem;border-left:4px solid var(--ink);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;box-shadow:0 1px 4px rgba(23,32,51,.05)}
+
+.theme{background:var(--card);border-left:6px solid var(--c);border-radius:0 var(--radius) var(--radius) 0;padding:1.2rem 1.4rem;margin:0 0 1.2rem;scroll-margin-top:80px;box-shadow:0 1px 4px rgba(23,32,51,.04)}
 .theme h3{color:var(--c)}
 .theme dl{display:grid;grid-template-columns:10em 1fr;gap:.3rem 1rem;margin:.8rem 0 0}
 .theme dt{color:var(--mute)}.theme dd{margin:0}
+
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0;align-items:center}
-.bar button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.35rem .85rem;border-radius:99px;cursor:pointer}
-.bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.search-box{margin-left:auto;font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.35rem .85rem;border-radius:99px;min-width:210px}
-.src{background:var(--card);border-left:6px solid var(--c);padding:1rem 1.2rem;margin:0 0 .9rem}
+.bar button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.38rem .9rem;border-radius:99px;cursor:pointer;transition:all .2s var(--ease)}
+.bar button:active{transform:scale(.97)}
+.bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 2px 6px rgba(23,32,51,.15)}
+.search-box{margin-left:auto;font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);padding:.4rem .95rem;border-radius:99px;min-width:210px;transition:border-color .2s}
+.search-box:focus{border-color:var(--sky);outline:none}
+
+.src{background:var(--card);border-left:6px solid var(--c);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.2rem;margin:0 0 .9rem;box-shadow:0 1px 4px rgba(23,32,51,.04);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.src:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(23,32,51,.07)}
 .src.encadre-retenue{outline:2px solid var(--sky);background:#fbfdff}
 .src h3{margin:0 0 .2rem;font-size:1.05rem;font-family:"Segoe UI",system-ui,sans-serif;font-weight:600}
 .meta{color:var(--mute);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.25rem .9rem;align-items:center}
 .open-src-link{color:var(--red);font-weight:700;text-decoration:none}
 .open-src-link:hover{text-decoration:underline;color:#b91c1c}
-.lang-badge{font-size:.78rem;font-weight:700;padding:.08rem .5rem;border-radius:4px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.lang-badge{font-size:.78rem;font-weight:700;padding:.08rem .5rem;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
 .lang-badge.fr{background:#eef6fc;border-color:#93c5fd;color:#1e40af}
-.trad-btn{font:inherit;font-size:.82rem;border:1px solid var(--sky);background:#eef6fc;color:#0369a1;padding:.15rem .65rem;border-radius:99px;cursor:pointer;font-weight:600}
+.trad-btn{font:inherit;font-size:.82rem;border:1px solid var(--sky);background:#eef6fc;color:#0369a1;padding:.15rem .65rem;border-radius:99px;cursor:pointer;font-weight:600;transition:background .15s}
 .trad-btn:hover{background:#dbeafe}
-.chip{font-size:.85rem;padding:.1rem .6rem;border-radius:99px;border:1px solid currentColor;margin-left:auto}
+.chip{font-size:.85rem;padding:.1rem .65rem;border-radius:99px;border:1px solid currentColor;margin-left:auto}
 .chip.gardee{color:var(--ok);font-weight:600}.chip.rejetee{color:var(--mute)}.chip.en_attente{color:var(--warn);font-weight:600}
 .fiab{display:inline-flex;gap:3px;vertical-align:middle;margin-right:.4rem}
-.fiab i{width:14px;height:6px;background:var(--line);display:block}
+.fiab i{width:14px;height:6px;background:var(--line);display:block;border-radius:2px}
 .fiab i.on{background:var(--ink)}
-.justif{margin:.6rem 0 0;padding:.55rem .85rem;background:var(--paper);border-left:3px solid var(--c);font-size:.92rem}
+.justif{margin:.6rem 0 0;padding:.6rem .9rem;background:var(--paper);border-left:3px solid var(--c);border-radius:0 8px 8px 0;font-size:.92rem}
+
 .kg{margin:0 0 2rem}
 .kg h3{border-bottom:1px solid var(--line);padding-bottom:.3rem}
-.k{display:grid;grid-template-columns:3.2em 1fr;gap:.2rem .8rem;padding:.7rem 0;border-bottom:1px dashed var(--line)}
+.k{display:grid;grid-template-columns:3.2em 1fr;gap:.2rem .8rem;padding:.75rem 0;border-bottom:1px dashed var(--line)}
 .k b{font-family:Georgia,serif}.k p{margin:.1rem 0}
 .k .t{color:var(--mute);font-size:.92rem}
 .step{display:grid;grid-template-columns:2.2em 1fr;gap:.2rem 1rem;margin:0 0 1.2rem}
 .step span{font:700 1.6rem Georgia,serif;color:var(--mute)}
-.schema-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin:2rem 0 1rem}
+
+/* Architecture du flux de veille : Stepper interactif style Flutter / Material */
+.schema-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;margin:2.2rem 0 1rem;box-shadow:0 4px 20px rgba(23,32,51,.05)}
+.schema-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:1.1rem}
 .schema-header h3{margin:0}
-.schema-controls{display:flex;gap:.5rem;flex-wrap:wrap}
-.schema-btn{font:inherit;font-size:.88rem;font-weight:600;padding:.4rem .9rem;border-radius:6px;cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink);transition:background .15s,color .15s}
-.schema-btn.primary{background:var(--ink);color:#fff}
-.schema-btn.primary:hover{background:#26334d}
-.schema-btn:hover:not(.primary){background:var(--paper)}
-.schema-btn:disabled{opacity:.45;cursor:default}
-.pipeline-flow{display:flex;flex-direction:column;align-items:center;margin:1rem 0 1.8rem}
-.pipe-node{width:100%;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.3rem;box-shadow:0 2px 6px rgba(23,32,51,.04);opacity:0;transform:translateY(10px);max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;margin:0;border-width:0;transition:opacity .35s ease,transform .35s ease,max-height .4s ease,padding .35s ease}
-.pipe-node.visible{opacity:1;transform:translateY(0);max-height:360px;padding:1.1rem 1.3rem;border-width:1px;border-left-width:5px}
-.pipe-node.active-step{border-left-color:var(--sky);box-shadow:0 4px 14px rgba(2,132,199,.12)}
-.pipe-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem}
-.pipe-badge{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sky);background:#eef6fc;padding:.15rem .6rem;border-radius:4px}
-.pipe-tool{font-size:.82rem;color:var(--mute);font-weight:600}
-.pipe-node h4{margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.1rem;color:var(--ink)}
+.schema-controls{display:flex;gap:.45rem;flex-wrap:wrap}
+.schema-btn{font:inherit;font-size:.86rem;font-weight:600;padding:.42rem .95rem;border-radius:99px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:all .2s var(--ease)}
+.schema-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.schema-btn.primary:hover:not(:disabled){background:#26334d;transform:translateY(-1px)}
+.schema-btn:hover:not(.primary):not(:disabled){background:#eaeff5}
+.schema-btn:active:not(:disabled){transform:scale(.96)}
+.schema-btn:disabled{opacity:.42;cursor:default}
+
+/* Barre de progression connectée (Stepper horizontal) */
+.stepper-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.3rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.rail-item{display:flex;align-items:center;gap:.55rem;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;font:inherit;transition:all .25s var(--ease)}
+.rail-item:hover{border-color:var(--sky)}
+.rail-num{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;background:var(--line);color:var(--ink);flex-shrink:0;transition:all .25s var(--ease)}
+.rail-txt{font-size:.82rem;font-weight:600;color:var(--mute);line-height:1.2}
+.rail-item.done{background:#f0fdf4;border-color:#bbf7d0}
+.rail-item.done .rail-num{background:var(--ok);color:#fff}
+.rail-item.done .rail-txt{color:var(--ink)}
+.rail-item.current{background:#eef6fc;border-color:var(--sky);box-shadow:0 2px 8px rgba(2,132,199,.12)}
+.rail-item.current .rail-num{background:var(--sky);color:#fff}
+.rail-item.current .rail-txt{color:var(--ink)}
+
+/* Cartes d'étapes & flèches animées */
+.pipeline-flow{display:flex;flex-direction:column;align-items:center}
+.pipe-node{width:100%;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:var(--radius);cursor:pointer;opacity:0;transform:translateY(12px) scale(.99);max-height:0;overflow:hidden;padding:0 1.3rem;margin:0;border-width:0;transition:opacity .38s var(--ease),transform .38s var(--ease),max-height .45s var(--ease),padding .38s var(--ease),background .25s,box-shadow .25s}
+.pipe-node.visible{opacity:1;transform:translateY(0) scale(1);max-height:420px;padding:1.15rem 1.35rem;border-width:1px;border-left-width:5px}
+.pipe-node.done-step{background:#fff;border-left-color:var(--ok)}
+.pipe-node.active-step{background:#fff;border-color:#bae6fd;border-left-color:var(--sky);box-shadow:0 6px 20px rgba(2,132,199,.12)}
+.pipe-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.45rem}
+.pipe-badge{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sky);background:#eef6fc;padding:.2rem .65rem;border-radius:99px}
+.pipe-node.done-step .pipe-badge{color:var(--ok);background:#dcfce7}
+.pipe-tool{font-size:.83rem;color:var(--mute);font-weight:600}
+.pipe-node h4{margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.12rem;color:var(--ink)}
 .pipe-node p{margin:0;font-size:.95rem;color:var(--mute)}
-.pipe-arrow{display:flex;flex-direction:column;align-items:center;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s ease,max-height .35s ease}
-.pipe-arrow.visible{opacity:1;max-height:90px;padding:.35rem 0}
-.pipe-arrow-label{font-size:.82rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:.18rem .75rem;border-radius:99px;margin-bottom:2px}
-.pipe-arrow svg{display:block}
-.note{background:var(--card);padding:1rem 1.2rem;border:1px solid var(--line);margin-bottom:1.2rem}
-.formula{margin-top:.6rem;padding:.6rem .9rem;background:#eef6fc;border-left:4px solid var(--sky);font-weight:600;font-size:.95rem}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.92rem}
+.pipe-card-footer{margin-top:.85rem;padding-top:.65rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--mute)}
+.pipe-inline-next{border:0;background:#eef6fc;color:#0369a1;font:inherit;font-weight:700;font-size:.84rem;padding:.32rem .85rem;border-radius:99px;cursor:pointer;transition:background .15s}
+.pipe-inline-next:hover{background:#dbeafe}
+
+/* Flèche verticale avec flux animé discret */
+.pipe-arrow{display:flex;flex-direction:column;align-items:center;opacity:0;max-height:0;overflow:hidden;transform:translateY(-4px);transition:opacity .35s var(--ease),max-height .4s var(--ease),transform .35s var(--ease)}
+.pipe-arrow.visible{opacity:1;max-height:95px;padding:.45rem 0;transform:translateY(0)}
+.pipe-arrow-label{font-size:.81rem;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:.2rem .85rem;border-radius:99px;margin-bottom:3px}
+.flow-line{stroke-dasharray:4 4;animation:dashFlow 1.1s linear infinite}
+@keyframes dashFlow{to{stroke-dashoffset:-16}}
+
+.note{background:var(--card);padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:1.2rem}
+.formula{margin-top:.6rem;padding:.6rem .9rem;background:#eef6fc;border-left:4px solid var(--sky);border-radius:0 8px 8px 0;font-weight:600;font-size:.95rem}
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:600px}
 th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--paper);font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
-.drop-btn{border:1px solid var(--ink);background:var(--card);padding:.3rem .7rem;border-radius:6px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.drop-btn{border:1px solid var(--ink);background:var(--card);padding:.32rem .75rem;border-radius:99px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:background .15s}
 .drop-btn:hover{background:var(--paper)}
 .week-sub{display:none;background:var(--paper)}
 .week-sub.open{display:table-row}
 footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-size:.9rem}
-@media(max-width:720px){.hero{grid-template-columns:1fr}h1{font-size:2rem}.theme dl{grid-template-columns:1fr}.search-box{margin-left:0;width:100%}}
+
+/* Responsive mobile & tablette */
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:1.5rem}
+  h1{font-size:1.95rem}
+  h2{font-size:1.45rem}
+  .theme dl{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .stepper-rail{grid-template-columns:repeat(2,1fr)}
+  .schema-box{padding:1rem}
+  nav{gap:.2rem;padding:.5rem .75rem}
+  nav b{width:100%;margin-bottom:.25rem}
+}
 </style>
 </head>
 <body>
@@ -130,87 +187,122 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   <div id="kpi-liste"></div>
   <h3 style="margin-top:2rem;">Suivi hebdomadaire sur 11 semaines (S41 à S52)</h3>
   <p class="lead" style="font-size:1rem;">Cliquez sur « Sources consultées ▾ » pour dérouler les sources exactes de chaque semaine (les retenues sont encadrées).</p>
-  <table>
-    <thead><tr><th>Semaine</th><th>Période (2026)</th><th>Sources consultées</th><th>Travail réalisé (H1, H2, H3)</th></tr></thead>
-    <tbody id="hebdo-body"></tbody>
-  </table>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Semaine</th><th>Période (2026)</th><th>Sources consultées</th><th>Travail réalisé (H1, H2, H3)</th></tr></thead>
+      <tbody id="hebdo-body"></tbody>
+    </table>
+  </div>
 </section>
 
 <section id="methode" hidden>
   <h2>Comment ça marche</h2>
   <div class="step"><span>1</span><div><h3>Je collecte via Inoreader (H1, H2, H3)</h3><p>Pour chaque thème (H1 Sécurité de l'IA, H2 Administration réseau, H3 Sécurité des infrastructures), j'ai structuré mes flux RSS officiels dans <strong>Inoreader</strong> en donnant la priorité aux sources francophones (ANSSI, CERT-FR, CNIL, LeMagIT, OSSIR) tout en conservant les références internationales majeures (OWASP, BSI, BEREC).</p></div></div>
   <div class="step"><span>2</span><div><h3>Je filtre selon 3 règles simples</h3><p><strong>Fiabilité (KPI K3 & K13) :</strong> privilégier les agences publiques et sources primaires. <strong>Périmètre (KPI K1) :</strong> garder uniquement ce qui répond directement à H1, H2 ou H3. <strong>Zéro doublon (KPI K14) :</strong> écarter les redites et alertes hors sujet.</p></div></div>
-  <div class="step"><span>3</span><div><h3>Je valide ou décline chaque article depuis mon e-mail (Gmail SMTP)</h3><p>Dès qu'un nouvel article est détecté, je reçois un e-mail Gmail avec <strong>3 boutons d'action</strong> : <em>Consulter l'article</em>, <em>Valider (Ajouter aux retenues)</em> ou <em>Décliner (Écarter)</em>. Mon clic met automatiquement à jour le statut de l'article sur ce site.</p></div></div>
-  <div class="step"><span>4</span><div><h3>Je mesure et j'automatise en continu</h3><p>Un script Python exécuté toutes les 2 heures par <strong>GitHub Actions</strong> synchronise mes flux Inoreader, envoie mes notifications par e-mail et met à jour ce tableau de bord <strong>GitHub Pages</strong>.</p></div></div>
+  <div class="step"><span>3</span><div><h3>Je valide ou décline chaque article depuis mon e-mail (Gmail SMTP)</h3><p>Dès qu'un nouvel article est détecté, je reçois un e-mail Gmail avec sa synthèse et <strong>3 boutons d'action</strong> : <em>Consulter l'article</em>, <em>Valider (Ajouter aux retenues)</em> ou <em>Décliner (Écarter)</em>. Mon clic met automatiquement à jour le statut de l'article sur ce site.</p></div></div>
+  <div class="step"><span>4</span><div><h3>Je mesure et j'automatise en continu</h3><p>Un script Python exécuté toutes les 2 heures par <strong>GitHub Actions</strong> synchronise mes flux Inoreader, extrait les synthèses des articles, envoie mes notifications par e-mail et met à jour ce tableau de bord <strong>GitHub Pages</strong>.</p></div></div>
 
-  <div class="schema-header">
-    <h3>Architecture du flux de veille (de la collecte à la publication)</h3>
-    <div class="schema-controls">
-      <button type="button" class="schema-btn primary" id="btn-next-step">Étape suivante ↓</button>
-      <button type="button" class="schema-btn" id="btn-all-steps">Tout afficher</button>
-      <button type="button" class="schema-btn" id="btn-reset-steps">Réinitialiser</button>
-    </div>
-  </div>
-
-  <div class="pipeline-flow" id="pipeline-flow">
-    <div class="pipe-node visible active-step" data-step="1">
-      <div class="pipe-top">
-        <span class="pipe-badge">Étape 1 • Point d'entrée</span>
-        <span class="pipe-tool">Agrégateur RSS : Inoreader</span>
+  <div class="schema-box">
+    <div class="schema-header">
+      <h3>Architecture interactive du flux de veille</h3>
+      <div class="schema-controls">
+        <button type="button" class="schema-btn primary" id="btn-next-step">Étape suivante ↓</button>
+        <button type="button" class="schema-btn" id="btn-all-steps">Tout afficher</button>
+        <button type="button" class="schema-btn" id="btn-reset-steps">Réinitialiser</button>
       </div>
-      <h4>Collecte et classement thématique dans Inoreader</h4>
-      <p>Tout démarre dans <strong>Inoreader</strong> : l'outil interroge en continu les flux RSS officiels que j'ai sélectionnés (ANSSI, CERT-FR, CNIL, LeMagIT, OWASP, ENISA) et classe automatiquement chaque nouvel article dans l'un de mes trois dossiers thématiques : <strong>H1 (Sécurité de l'IA)</strong>, <strong>H2 (Administration réseau)</strong> ou <strong>H3 (Sécurité des infrastructures)</strong>.</p>
     </div>
 
-    <div class="pipe-arrow" data-arrow="2">
-      <span class="pipe-arrow-label">Exposition des flux HTML Clip • Vérification automatique toutes les 2 heures</span>
-      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
-        <line x1="12" y1="0" x2="12" y2="22" stroke="#172033" stroke-width="2"/>
-        <polygon points="6,20 18,20 12,29" fill="#172033"/>
-      </svg>
+    <!-- Barre de navigation rapide entre étapes (Stepper) -->
+    <div class="stepper-rail" role="tablist" aria-label="Étapes de l'architecture">
+      <button type="button" class="rail-item current" data-jump="1"><span class="rail-num">1</span><span class="rail-txt">Collecte<br>Inoreader</span></button>
+      <button type="button" class="rail-item" data-jump="2"><span class="rail-num">2</span><span class="rail-txt">Script Python<br>& GitHub Actions</span></button>
+      <button type="button" class="rail-item" data-jump="3"><span class="rail-num">3</span><span class="rail-txt">Validation<br>E-mail Gmail</span></button>
+      <button type="button" class="rail-item" data-jump="4"><span class="rail-num">4</span><span class="rail-txt">Publication<br>GitHub Pages</span></button>
     </div>
 
-    <div class="pipe-node" data-step="2">
-      <div class="pipe-top">
-        <span class="pipe-badge">Étape 2 • Traitement & filtrage</span>
-        <span class="pipe-tool">GitHub Actions + Script Python</span>
+    <div class="pipeline-flow" id="pipeline-flow">
+      <!-- ÉTAPE 1 -->
+      <div class="pipe-node visible active-step" data-step="1">
+        <div class="pipe-top">
+          <span class="pipe-badge" id="badge-step-1">Étape 1 • En cours</span>
+          <span class="pipe-tool">Point d'entrée : Inoreader</span>
+        </div>
+        <h4>Collecte et classement thématique dans Inoreader</h4>
+        <p>Tout démarre dans <strong>Inoreader</strong> : l'outil interroge en continu les flux RSS officiels que j'ai sélectionnés (ANSSI, CERT-FR, CNIL, LeMagIT, OWASP, ENISA) et classe automatiquement chaque nouvel article dans l'un de mes trois dossiers thématiques : <strong>H1 (Sécurité de l'IA)</strong>, <strong>H2 (Administration réseau)</strong> ou <strong>H3 (Sécurité des infrastructures)</strong>.</p>
+        <div class="pipe-card-footer">
+          <span>Sortie : 3 flux thématiques structurés (H1, H2, H3)</span>
+          <button type="button" class="pipe-inline-next" data-next="2">Voir la suite : traitement automatique ↓</button>
+        </div>
       </div>
-      <h4>Extraction, tri anti-bruit et mise en file d'attente</h4>
-      <p>Toutes les 2 heures, <strong>GitHub Actions</strong> lance mon script Python (<code>sync_inoreader.py</code>). Celui-ci lit les flux Inoreader, écarte les liens parasites ou déjà traités, prépare la justification liée aux KPI et place les nouveaux articles en attente de validation dans <code>data.json</code>.</p>
-    </div>
 
-    <div class="pipe-arrow" data-arrow="3">
-      <span class="pipe-arrow-label">Envoi d'un e-mail interactif via serveur SMTP Gmail</span>
-      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
-        <line x1="12" y1="0" x2="12" y2="22" stroke="#172033" stroke-width="2"/>
-        <polygon points="6,20 18,20 12,29" fill="#172033"/>
-      </svg>
-    </div>
-
-    <div class="pipe-node" data-step="3">
-      <div class="pipe-top">
-        <span class="pipe-badge">Étape 3 • Contrôle humain</span>
-        <span class="pipe-tool">Alertes E-mail Gmail (Consulter / Valider / Décliner)</span>
+      <!-- FLÈCHE 1 -> 2 -->
+      <div class="pipe-arrow" data-arrow="2">
+        <span class="pipe-arrow-label">Exposition des flux HTML Clip • Vérification automatique toutes les 2 heures</span>
+        <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true">
+          <line class="flow-line" x1="13" y1="0" x2="13" y2="23" stroke="#0284c7" stroke-width="2.5"/>
+          <polygon points="7,21 19,21 13,31" fill="#0284c7"/>
+        </svg>
       </div>
-      <h4>Lecture de l'article et décision en un clic depuis Gmail</h4>
-      <p>Je reçois un e-mail sur ma messagerie <strong>Gmail</strong> avec trois boutons : <strong>Consulter l'article</strong>, <strong>Valider</strong> (ajoute l'article dans les <em>Retenues</em>) ou <strong>Décliner</strong> (classe l'article dans les <em>Écartées</em> avec la justification automatique du motif de rejet).</p>
-    </div>
 
-    <div class="pipe-arrow" data-arrow="4">
-      <span class="pipe-arrow-label">Synchronisation automatique du dépôt vers le site public</span>
-      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
-        <line x1="12" y1="0" x2="12" y2="22" stroke="#172033" stroke-width="2"/>
-        <polygon points="6,20 18,20 12,29" fill="#172033"/>
-      </svg>
-    </div>
-
-    <div class="pipe-node" data-step="4">
-      <div class="pipe-top">
-        <span class="pipe-badge">Étape 4 • Restitution & suivi KPI</span>
-        <span class="pipe-tool">GitHub Pages</span>
+      <!-- ÉTAPE 2 -->
+      <div class="pipe-node" data-step="2">
+        <div class="pipe-top">
+          <span class="pipe-badge" id="badge-step-2">Étape 2 • En cours</span>
+          <span class="pipe-tool">GitHub Actions + Script Python</span>
+        </div>
+        <h4>Extraction, tri anti-bruit, synthèse et mise en file d'attente</h4>
+        <p>Toutes les 2 heures, <strong>GitHub Actions</strong> lance mon script Python (<code>sync_inoreader.py</code>). Celui-ci lit les flux Inoreader, écarte les liens parasites ou déjà traités, extrait une synthèse de chaque article, prépare la justification liée aux KPI et place les nouveautés en attente de validation dans <code>data.json</code>.</p>
+        <div class="pipe-card-footer">
+          <span>Sortie : articles synthétisés prêts pour revue humaine</span>
+          <button type="button" class="pipe-inline-next" data-next="3">Voir la suite : notification Gmail ↓</button>
+        </div>
       </div>
-      <h4>Publication sur le tableau de bord et mise à jour des indicateurs</h4>
-      <p>Une fois ma décision enregistrée dans <code>data.json</code>, <strong>GitHub Pages</strong> actualise automatiquement ce site web : les compteurs (sources consultées, retenues, écartées), le suivi hebdomadaire et les indicateurs de qualité (KPI) sont immédiatement à jour, avec traduction instantanée en français.</p>
+
+      <!-- FLÈCHE 2 -> 3 -->
+      <div class="pipe-arrow" data-arrow="3">
+        <span class="pipe-arrow-label">Envoi d'un e-mail interactif via serveur SMTP Gmail</span>
+        <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true">
+          <line class="flow-line" x1="13" y1="0" x2="13" y2="23" stroke="#0284c7" stroke-width="2.5"/>
+          <polygon points="7,21 19,21 13,31" fill="#0284c7"/>
+        </svg>
+      </div>
+
+      <!-- ÉTAPE 3 -->
+      <div class="pipe-node" data-step="3">
+        <div class="pipe-top">
+          <span class="pipe-badge" id="badge-step-3">Étape 3 • En cours</span>
+          <span class="pipe-tool">Alertes E-mail Gmail (Consulter / Valider / Décliner)</span>
+        </div>
+        <h4>Lecture de la synthèse et décision en un clic depuis Gmail</h4>
+        <p>Je reçois un e-mail sur ma messagerie <strong>Gmail</strong> avec la synthèse de l'article et trois boutons : <strong>Consulter l'article</strong>, <strong>Valider</strong> (ajoute l'article dans les <em>Retenues</em>) ou <strong>Décliner</strong> (classe l'article dans les <em>Écartées</em> avec la justification automatique du motif de rejet).</p>
+        <div class="pipe-card-footer">
+          <span>Sortie : décision enregistrée automatiquement dans le dépôt</span>
+          <button type="button" class="pipe-inline-next" data-next="4">Voir la suite : mise à jour du site ↓</button>
+        </div>
+      </div>
+
+      <!-- FLÈCHE 3 -> 4 -->
+      <div class="pipe-arrow" data-arrow="4">
+        <span class="pipe-arrow-label">Synchronisation automatique du dépôt vers le site public</span>
+        <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true">
+          <line class="flow-line" x1="13" y1="0" x2="13" y2="23" stroke="#0284c7" stroke-width="2.5"/>
+          <polygon points="7,21 19,21 13,31" fill="#0284c7"/>
+        </svg>
+      </div>
+
+      <!-- ÉTAPE 4 -->
+      <div class="pipe-node" data-step="4">
+        <div class="pipe-top">
+          <span class="pipe-badge" id="badge-step-4">Étape 4 • Restitution finale</span>
+          <span class="pipe-tool">GitHub Pages</span>
+        </div>
+        <h4>Publication sur le tableau de bord et mise à jour des indicateurs</h4>
+        <p>Une fois ma décision enregistrée dans <code>data.json</code>, <strong>GitHub Pages</strong> actualise automatiquement ce site web : les compteurs (sources consultées, retenues, écartées), le suivi hebdomadaire et les indicateurs de qualité (KPI) sont immédiatement à jour, avec traduction instantanée en français.</p>
+        <div class="pipe-card-footer">
+          <span>Cycle complet terminé • Tableau de bord à jour pour le jury</span>
+          <button type="button" class="pipe-inline-next" data-next="1">Revenir au début ↑</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -473,32 +565,58 @@ function drawHebdo(){
   }).join("");
 }
 
+/* Stepper interactif de l'architecture (clic sur étape, barre horizontale, boutons ou clavier) */
 let currentPipelineStep=1;
 const totalPipelineSteps=4;
-function updatePipelineView(step){
+function updatePipelineView(step,shouldScroll=false){
   currentPipelineStep=Math.max(1,Math.min(totalPipelineSteps,step));
   document.querySelectorAll(".pipe-node").forEach(node=>{
     const s=Number(node.dataset.step);
-    node.classList.toggle("visible",s<=currentPipelineStep);
-    node.classList.toggle("active-step",s===currentPipelineStep);
+    const isVis=s<=currentPipelineStep;
+    const isCur=s===currentPipelineStep;
+    const isDone=s<currentPipelineStep;
+    node.classList.toggle("visible",isVis);
+    node.classList.toggle("active-step",isCur);
+    node.classList.toggle("done-step",isDone);
+    const badge=$("#badge-step-"+s);
+    if(badge){
+      badge.textContent=isDone?`Étape ${s} • Validée ✓`:(s===4?`Étape 4 • Restitution finale`:`Étape ${s} • En cours`);
+    }
   });
   document.querySelectorAll(".pipe-arrow").forEach(arr=>{
     const a=Number(arr.dataset.arrow);
     arr.classList.toggle("visible",a<=currentPipelineStep);
+  });
+  document.querySelectorAll(".rail-item").forEach(r=>{
+    const j=Number(r.dataset.jump);
+    r.classList.toggle("done",j<currentPipelineStep);
+    r.classList.toggle("current",j===currentPipelineStep);
   });
   const btnNext=$("#btn-next-step");
   if(btnNext){
     btnNext.disabled=currentPipelineStep>=totalPipelineSteps;
     btnNext.textContent=currentPipelineStep>=totalPipelineSteps?"Chaîne complète ✓":"Étape suivante ↓";
   }
+  if(shouldScroll){
+    const target=$(`.pipe-node[data-step="${currentPipelineStep}"]`);
+    if(target) target.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
 }
-$("#btn-next-step").onclick=()=>{
-  updatePipelineView(currentPipelineStep+1);
-  const target=$(`.pipe-node[data-step="${currentPipelineStep}"]`);
-  if(target) target.scrollIntoView({behavior:"smooth",block:"nearest"});
-};
-$("#btn-all-steps").onclick=()=>updatePipelineView(totalPipelineSteps);
-$("#btn-reset-steps").onclick=()=>updatePipelineView(1);
+
+$("#btn-next-step").onclick=()=>updatePipelineView(currentPipelineStep+1,true);
+$("#btn-all-steps").onclick=()=>updatePipelineView(totalPipelineSteps,false);
+$("#btn-reset-steps").onclick=()=>updatePipelineView(1,false);
+document.querySelectorAll(".rail-item").forEach(r=>r.onclick=()=>updatePipelineView(Number(r.dataset.jump),true));
+document.querySelectorAll(".pipe-inline-next").forEach(b=>b.onclick=e=>{
+  e.stopPropagation();
+  const nxt=Number(b.dataset.next);
+  updatePipelineView(nxt,nxt>1);
+});
+document.querySelectorAll(".pipe-node").forEach(node=>node.onclick=()=>{
+  const s=Number(node.dataset.step);
+  if(s<currentPipelineStep) updatePipelineView(s,false);
+  else if(s===currentPipelineStep && s<totalPipelineSteps) updatePipelineView(s+1,true);
+});
 
 async function boot(){
   let articles=[];
