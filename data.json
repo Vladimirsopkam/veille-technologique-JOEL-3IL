@@ -67,7 +67,7 @@
       "titre": "Vulnérabilité dans MongoDB Ops Manager (23 décembre 2026)",
       "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1752/",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Une vulnérabilité a été découverte dans MongoDB Ops Manager. Elle permet à un attaquant de provoquer un contournement de la politique de sécurité. Se référer au bulletin de sécurité de l'éditeur pour l'obtention des correctifs (cf. section Documentation).",
       "justification": "Retenue (H3 • KPI K3 Qualité & K13 Source primaire) : Alerte officielle de sécurité sur « Vulnérabilité dans MongoDB Ops Manager (23 décembre 2026) » permettant d'anticiper les correctifs critiques sur les infrastructures exposées."
     },
     {
@@ -79,7 +79,7 @@
       "titre": "Comment Back Market analyse l’empreinte environnementale de l’IA",
       "url": "https://www.lemagit.fr/etude/Comment-Back-Market-estime-lempreinte-environnementale-de-lIA",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Inquiet de l’impact de l’IA sur son bilan RSE, Back Market a fait appel à un expert de la mesure de l’empreinte environnementale pour « remettre l’église au milieu du village ». À défaut de certitudes absolues, la société a désormais un cadre méthodologique pour évaluer sereinement sa consommation des outils et, au passage, mieux gérer ses budgets.",
       "justification": "Retenue (H2 • KPI K1 Pertinence & K9 Utilisation) : Article consacré à « Comment Back Market analyse l’empreinte environnementale de l’IA », directement exploitable pour améliorer l'administration, la supervision ou l'automatisation réseau."
     },
     {
@@ -91,7 +91,7 @@
       "titre": "Le Ivanti Cloud ITSM reste à l'arrêt après un incident de sécurite",
       "url": "https://www.lemagit.fr/actualites/366656213/Le-Ivanti-Cloud-ITSM-reste-a-larret-apres-un-incident-de-securite",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Tout a commencé le 17 décembre, lorsqu'une activité suspecte a été détectée dans l'environnement cloud WAZ d'Ivanti, avant d'être identifiée dans d'autres environnements. L'éditeur a confirmé dans une mise à jour de statut du 23 décembre que les services restaient suspendus dans le cadre de ses efforts pour contenir l'incident. Il n'a pas fourni de...",
       "justification": "Retenue (H2 • KPI K1 Pertinence & K9 Utilisation) : Article consacré à « Le Ivanti Cloud ITSM reste à l'arrêt après un incident de sécurite », directement exploitable pour améliorer l'administration, la supervision ou l'automatisation réseau."
     },
     {
@@ -103,7 +103,7 @@
       "titre": "Infrastructure IA : Corbenic AI lance Galahad pour accélérer le cache",
       "url": "https://www.lemagit.fr/actualites/366656027/Infrastructure-IA-Corbenic-AI-lance-Galahad-pour-accelerer-le-cache",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Le système mis au point par la startup belge stocke sur SSD la mémoire brute d’un GPU. Au-delà du KV-cache qui sauvegardait déjà l’historique d’une conversation, Galahad permet de recharger plus rapidement les documents précédemment épinglés en RAG.",
       "justification": "Retenue (H2 • KPI K1 Pertinence & K9 Utilisation) : Article consacré à « Infrastructure IA : Corbenic AI lance Galahad pour accélérer le cache », directement exploitable pour améliorer l'administration, la supervision ou l'automatisation réseau."
     },
     {
@@ -115,7 +115,7 @@
       "titre": "2027 : la SaaSpocalypse s’éloigne pour les éditeurs",
       "url": "https://www.lemagit.fr/actualites/366656010/2027-la-SaaSpocalypse-seloigne-pour-les-editeurs-francais",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Selon le dernier Observatoire de conjoncture de Numeum et Xerfi, les éditeurs se sentent moins menacés par les agents IA dont certains pensaient qu’ils pouvaient les remplacer. Les gains de productivité qu’ils attendent de l’IA sont pourtant revus à la baisse, et sa facture commence à peser sur les marges.",
       "justification": "Retenue (H2 • KPI K1 Pertinence & K9 Utilisation) : Article consacré à « 2027 : la SaaSpocalypse s’éloigne pour les éditeurs », directement exploitable pour améliorer l'administration, la supervision ou l'automatisation réseau."
     },
     {
@@ -127,7 +127,7 @@
       "titre": "Liaison, espionnage et puces NVIDIA : la justice singapourienne poursuit Megaspeed",
       "url": "https://next.ink/275867/liaison-espionnage-et-puces-nvidia-la-justice-singapourienne-poursuit-megaspeed/",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "À Singapour, la justice poursuit Megaspeed pour son rôle présumé dans la revente frauduleuse de 576 serveurs NVIDIA. L’entreprise était autrefois dirigée…",
       "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Liaison, espionnage et puces NVIDIA : la justice singapourienne poursuit Megaspeed » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     },
     {
@@ -139,7 +139,7 @@
       "titre": "Les données des joueurs PlayStation pourront servir à entraîner l’IA de Sony",
       "url": "https://next.ink/275863/les-donnees-des-joueurs-playstation-pourront-servir-a-entrainer-lia-de-sony/",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Les joueurs PlayStation viennent d’apprendre, avec trois mois de retard, que Sony se réserve désormais le droit d’utiliser leurs données personnelles…",
       "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Les données des joueurs PlayStation pourront servir à entraîner l’IA de Sony » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     },
     {
@@ -151,7 +151,7 @@
       "titre": "Satya Nadella appelle à traiter les agents IA comme des risques internes",
       "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/satya-nadella-appelle-a-traiter-les-agents-ia-comme-des-risques-internes",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Le PDG de Microsoft préconise de dissocier les capacités des agents d'intelligence artificielle de leurs droits d'action sur les systèmes informatiques. Il plaide également pour une évaluation de l'IA fondée sur ses bénéfices concrets plutôt que sur les seuls benchmarks.",
       "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Satya Nadella appelle à traiter les agents IA comme des risques internes » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     },
     {
@@ -163,7 +163,7 @@
       "titre": "Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode",
       "url": "https://next.ink/275873/avec-codex-cloud-openai-permet-de-prototyper-une-app-iphone-sans-xcode/",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Les clients OpenAI qui disposent d’un accès à Codex Cloud peuvent désormais générer en quelques commandes un prototype interactif d’application iPhone ou…",
       "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Avec Codex Cloud, OpenAI permet de prototyper une app iPhone sans Xcode » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     },
     {
@@ -175,7 +175,7 @@
       "titre": "Google renforce les garde-fous de Gemini face aux risques liés à la cryptographie",
       "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-renforce-les-garde-fous-de-gemini-face-aux-risques-lies-a-la-cryptographie",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Google DeepMind déploie de nouvelles protections sur ses modèles Gemini Carbon et Neon afin d'empêcher leur utilisation pour affaiblir les systèmes de chiffrement. Cette décision intervient dans un contexte de préoccupations croissantes autour des capacités de l'IA à détecter des failles cryptographiques.",
       "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Google renforce les garde-fous de Gemini face aux risques liés à la cryptographie » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     },
     {
@@ -187,7 +187,7 @@
       "titre": "Citrix alerte sur un piratage de son service de gestion des terminaux",
       "url": "https://next.ink/275892/citrix-alerte-sur-un-piratage-de-son-service-de-gestion-des-terminaux/",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Citrix informe avoir été victime d’un piratage le 24 décembre dernier. L’attaquant a réussi à accéder à des données client issues de Citrix Endpoint…",
       "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Citrix alerte sur un piratage de son service de gestion des terminaux » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     },
     {
@@ -199,7 +199,7 @@
       "titre": "Le Monde Informatique – Sécurité",
       "url": "https://www.lemondeinformatique.fr/flux-rss/securite/rss.xml",
       "statut": "en_attente",
-      "resume": "Nouvel article remonté depuis ton dossier thématique Inoreader.",
+      "resume": "Résumé indisponible automatiquement (protection anti-robot sur le site source) — cliquez sur « Consulter l'article » pour le lire.",
       "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Le Monde Informatique – Sécurité » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
     },
     {
