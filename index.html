@@ -97,7 +97,7 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 
 .pipeline-flow{display:flex;flex-direction:column;align-items:center}
 .pipe-node{width:100%;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:var(--radius);cursor:pointer;opacity:0;transform:translateY(12px) scale(.99);max-height:0;overflow:hidden;padding:0 1.3rem;margin:0;border-width:0;transition:opacity .38s var(--ease),transform .38s var(--ease),max-height .45s var(--ease),padding .38s var(--ease),background .25s,box-shadow .25s}
-.pipe-node.visible{opacity:1;transform:translateY(0) scale(1);max-height:540px;padding:1.15rem 1.35rem;border-width:1px;border-left-width:5px}
+.pipe-node.visible{opacity:1;transform:translateY(0) scale(1);max-height:560px;padding:1.15rem 1.35rem;border-width:1px;border-left-width:5px}
 .pipe-node.done-step{background:#fff;border-left-color:var(--ok)}
 .pipe-node.active-step{background:#fff;border-color:#bae6fd;border-left-color:var(--sky);box-shadow:0 6px 20px rgba(2,132,199,.12)}
 .pipe-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.65rem}
@@ -253,7 +253,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   <h2>Comment ça marche</h2>
   <div class="step"><span>1</span><div><h3>Je collecte et je classe via Inoreader (H1, H2, H3)</h3><p><strong>Inoreader</strong> est mon point de collecte central. Il surveille en continu les flux RSS officiels que j'ai sélectionnés (ANSSI, CERT-FR, CNIL, LeMagIT, OSSIR, OWASP, BSI, BEREC) en donnant la priorité aux sources francophones, et range automatiquement chaque nouvel article dans l'un de mes 3 dossiers thématiques : <strong>H1 (Sécurité de l'IA)</strong>, <strong>H2 (Administration réseau)</strong> ou <strong>H3 (Sécurité des infrastructures)</strong>.</p></div></div>
   <div class="step"><span>2</span><div><h3>Je filtre selon 3 règles simples</h3><p><strong>Fiabilité (KPI K3 & K13) :</strong> privilégier les agences publiques et sources primaires. <strong>Périmètre (KPI K1) :</strong> garder uniquement ce qui répond directement à H1, H2 ou H3. <strong>Zéro doublon (KPI K14) :</strong> écarter les redites, pages de rubriques et alertes hors sujet.</p></div></div>
-  <div class="step"><span>3</span><div><h3>Je valide ou décline chaque article depuis Gmail</h3><p>Dès qu'un nouvel article pertinent est repéré, je reçois un e-mail sur ma messagerie <strong>Gmail</strong> contenant sa <strong>synthèse détaillée</strong> et <strong>3 boutons d'action</strong> : <em>Consulter l'article</em>, <em>Valider (Ajouter aux retenues)</em> ou <em>Décliner (Écarter)</em>. Un clic suffit pour enregistrer ma décision et mettre à jour le site.</p></div></div>
+  <div class="step"><span>3</span><div><h3>Je valide ou décline en un seul clic depuis Gmail (Passerelle Google Apps Script)</h3><p>Dès qu'un nouvel article pertinent est repéré, je reçois un e-mail sur <strong>Gmail</strong> avec sa <strong>synthèse détaillée</strong> et <strong>3 boutons d'action</strong> : <em>Consulter l'article</em>, <em>Valider (1 clic)</em> ou <em>Décliner (1 clic)</em>. Le clic appelle directement mon application web <strong>Google Apps Script</strong> qui transmet l'ordre à l'API GitHub (<code>repository_dispatch</code>) en arrière-plan : l'article bascule instantanément dans les <em>Retenues</em> ou les <em>Écartées</em> sans ouvrir GitHub ni exiger de confirmation supplémentaire.</p></div></div>
   <div class="step"><span>4</span><div><h3>J'automatise la synchronisation toutes les 30 minutes avec cron-job.org et GitHub Actions</h3><p>Pour que la veille tourne 24h/24 sans intervention manuelle, un déclencheur externe sur <strong>cron-job.org</strong> appelle toutes les <strong>30 minutes</strong> l'API de mon dépôt GitHub. Ce signal réveille mon workflow <strong>GitHub Actions</strong> qui lance le script Python, extrait les synthèses, envoie mes alertes Gmail et actualise ce site <strong>GitHub Pages</strong>. <em>(Voir l'onglet « Guide des outils » pour le pas-à-pas complet de configuration.)</em></p></div></div>
 
   <div class="schema-box">
@@ -269,7 +269,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
     <div class="stepper-rail" role="tablist" aria-label="Étapes de l'architecture">
       <button type="button" class="rail-item current" data-jump="1"><span class="rail-num">1</span><span class="rail-txt">Collecte<br>Inoreader</span></button>
       <button type="button" class="rail-item" data-jump="2"><span class="rail-num">2</span><span class="rail-txt">Cronjob, Python<br>& GitHub Actions</span></button>
-      <button type="button" class="rail-item" data-jump="3"><span class="rail-num">3</span><span class="rail-txt">Validation<br>E-mail Gmail</span></button>
+      <button type="button" class="rail-item" data-jump="3"><span class="rail-num">3</span><span class="rail-txt">Clic Gmail &<br>Apps Script</span></button>
       <button type="button" class="rail-item" data-jump="4"><span class="rail-num">4</span><span class="rail-txt">Publication<br>GitHub Pages</span></button>
     </div>
 
@@ -329,7 +329,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         <p><strong>Rôle de GitHub Actions & Python :</strong> une fois réveillé, le serveur GitHub exécute <code>sync_inoreader.py</code>. Le script lit les flux Inoreader, élimine les liens parasites ou déjà vus, récupère la synthèse de chaque article et l'enregistre en attente dans <code>data.json</code>.</p>
         <div class="pipe-card-footer">
           <span>Sortie : articles synthétisés prêts pour revue humaine</span>
-          <button type="button" class="pipe-inline-next" data-next="3">Voir la suite : notification Gmail ↓</button>
+          <button type="button" class="pipe-inline-next" data-next="3">Voir la suite : clic direct Gmail & Apps Script ↓</button>
         </div>
       </div>
 
@@ -344,7 +344,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
       <div class="pipe-node" data-step="3">
         <div class="pipe-top">
           <span class="pipe-badge" id="badge-step-3">Étape 3 • En cours</span>
-          <span class="pipe-tool">Alertes E-mail Gmail (Consulter / Valider / Décliner)</span>
+          <span class="pipe-tool">Gmail SMTP + Passerelle Web Google Apps Script</span>
         </div>
         <div class="pipe-head">
           <div class="anim-ico" aria-hidden="true">
@@ -354,11 +354,11 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
               <path class="ico-mail-check" d="M12.5 19.5l2.5 2.5 5-5" stroke="#1d7a3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h4>Lecture de la synthèse et décision en un clic depuis Gmail</h4>
+          <h4>Validation directe en 1 clic via Google Apps Script</h4>
         </div>
-        <p>Je reçois un e-mail sur ma messagerie <strong>Gmail</strong> (sur ordinateur ou téléphone) présentant la synthèse de chaque article et trois boutons : <strong>Consulter l'article</strong>, <strong>Valider</strong> (ajoute l'article dans les <em>Retenues</em>) ou <strong>Décliner</strong> (classe l'article dans les <em>Écartées</em> avec la justification automatique du motif de rejet).</p>
+        <p>Je reçois un e-mail sur <strong>Gmail</strong> avec la synthèse de chaque article et trois boutons : <strong>Consulter l'article</strong>, <strong>Valider (1 clic)</strong> ou <strong>Décliner (1 clic)</strong>. Le clic appelle directement mon application web <strong>Google Apps Script</strong> (<code>doGet</code>), qui affiche une confirmation immédiate et déclenche en arrière-plan l'événement <code>article_decision</code> sur l'API GitHub — sans ouvrir GitHub Issues ni demander un second clic.</p>
         <div class="pipe-card-footer">
-          <span>Sortie : décision enregistrée automatiquement dans le dépôt</span>
+          <span>Sortie : statut mis à jour automatiquement (gardee / rejetee)</span>
           <button type="button" class="pipe-inline-next" data-next="4">Voir la suite : mise à jour du site ↓</button>
         </div>
       </div>
@@ -448,7 +448,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         <h4>Où j'ai cliqué (Configuration GitHub)</h4>
         <ol>
           <li>Dans mon dépôt GitHub <span class="kbd">veille-technologique-JOEL-3IL</span>, j'ai créé le dossier <span class="kbd">.github/workflows/inoreader-sync.yml</span> (le chef d'orchestre) et <span class="kbd">scripts/sync_inoreader.py</span>.</li>
-          <li>Je suis allé dans <strong>Settings → Secrets and variables → Actions → New repository secret</strong> pour enregistrer mon mot de passe d'application Gmail (<span class="kbd">GMAIL_APP_PASSWORD</span>).</li>
+          <li>Je suis allé dans <strong>Settings → Secrets and variables → Actions → New repository secret</strong> pour enregistrer <span class="kbd">GMAIL_APP_PASSWORD</span> et <span class="kbd">WEBHOOK_DECISION_URL</span>.</li>
           <li>Dans <strong>Settings → Actions → General</strong>, j'ai coché <strong>Read and write permissions</strong> pour autoriser le robot à enregistrer les nouveaux articles dans <span class="kbd">data.json</span>.</li>
         </ol>
       </div>
@@ -483,24 +483,24 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
 
   <article class="tool-card" style="--accent:var(--ok)">
     <div class="tool-header">
-      <h3>4. Gmail SMTP & GitHub Issues — Validation humaine en un clic</h3>
-      <span class="tool-role">Décision & Publication sur GitHub Pages</span>
+      <h3>4. Gmail SMTP & Google Apps Script — Validation directe en 1 clic</h3>
+      <span class="tool-role">Passerelle Web Serverless & Publication GitHub Pages</span>
     </div>
-    <p><strong>Qu'est-ce que c'est ?</strong> C'est la boucle interactive qui me permet de garder le contrôle éditorial total depuis mon téléphone ou mon ordinateur, sans jamais éditer de code à la main.</p>
+    <p><strong>Qu'est-ce que c'est ?</strong> C'est la passerelle directe qui me permet de valider ou décliner chaque article en <strong>un seul clic</strong> depuis Gmail, sans jamais ouvrir l'interface GitHub.</p>
     <div class="tool-grid">
       <div class="tool-sub">
-        <h4>Comment fonctionne l'e-mail interactif</h4>
+        <h4>Comment fonctionne la passerelle Apps Script</h4>
         <ul>
-          <li>Le script Python se connecte au serveur sécurisé <span class="kbd">smtp.gmail.com</span> (port 465 SSL) et m'envoie un mail dès qu'un nouvel article est trouvé.</li>
-          <li>Chaque article comporte sa synthèse et 3 boutons : <strong>Consulter</strong>, <strong>Valider</strong> (ouvre un ticket pré-rempli <span class="kbd">[VALIDER]</span>) et <strong>Décliner</strong> (<span class="kbd">[DECLINER]</span>).</li>
+          <li>Le script Python envoie l'e-mail via <span class="kbd">smtp.gmail.com</span> (port 465 SSL) avec des liens pointant vers mon application web <strong>Google Apps Script</strong> (<span class="kbd">/exec</span>).</li>
+          <li>Dès que je clique sur <strong>Valider</strong> ou <strong>Décliner</strong>, la fonction <span class="kbd">doGet(e)</span> appelle l'API GitHub (<span class="kbd">event_type: "article_decision"</span>) via <span class="kbd">UrlFetchApp.fetch()</span> et affiche une confirmation instantanée.</li>
         </ul>
       </div>
       <div class="tool-sub">
-        <h4>Ce qui se passe quand je clique</h4>
+        <h4>Où j'ai cliqué (Déploiement Google Apps Script)</h4>
         <ol>
-          <li>Mon clic ouvre une <strong>GitHub Issue</strong> pré-remplie ; je clique simplement sur <strong>Submit new issue</strong>.</li>
-          <li>Le job <span class="kbd">decision</span> de GitHub Actions se déclenche instantanément, lit le bloc JSON du ticket et passe l'article à <span class="kbd">gardee</span> ou <span class="kbd">rejetee</span> dans <span class="kbd">data.json</span>.</li>
-          <li>Le ticket se referme tout seul et <strong>GitHub Pages</strong> met à jour ce site et ses indicateurs (KPI) en quelques secondes.</li>
+          <li>Sur <span class="kbd">script.google.com</span> : <strong>Nouveau projet</strong>, collage du script <span class="kbd">doGet(e)</span> avec mon jeton <span class="kbd">GITHUB_TOKEN</span>.</li>
+          <li>Clic sur <strong>Déployer → Nouveau déploiement → Application Web</strong>, en réglant <em>Exécuter en tant que</em> sur <strong>Moi</strong> et <em>Qui a accès</em> sur <strong>Tout le monde</strong>.</li>
+          <li>Enregistrement de l'URL générée (<span class="kbd">https://script.google.com/macros/s/.../exec</span>) dans le secret GitHub <span class="kbd">WEBHOOK_DECISION_URL</span>.</li>
         </ol>
       </div>
     </div>
@@ -510,7 +510,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
 <!-- ONGLET : DIFFICULTÉS RENCONTRÉES & SOLUTIONS APPORTÉES (UNIQUEMENT LES VRAIS BLOCAGES TECHNIQUES) -->
 <section id="difficultes" hidden>
   <h2>Difficultés rencontrées & solutions apportées</h2>
-  <p class="lead">La mise en place d'une infrastructure de veille entièrement automatisée a nécessité de résoudre plusieurs blocages techniques concrets (relais d'envoi d'e-mails, permissions GitHub et interruption des tâches planifiées). Voici les difficultés rencontrées et les solutions déployées.</p>
+  <p class="lead">La mise en place d'une infrastructure de veille entièrement automatisée a nécessité de résoudre plusieurs blocages techniques concrets (relais d'envoi d'e-mails, permissions GitHub, interruption des tâches planifiées et validation en un seul clic). Voici les difficultés rencontrées et les solutions déployées.</p>
 
   <article class="issue-card">
     <div class="issue-top">
@@ -588,6 +588,26 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
     <div class="screen-caption">Validation finale de l'appel API sur <code>cron-job.org</code> avec retour HTTP <code>204 No Content</code>.</div>
   </article>
 
+  <article class="issue-card">
+    <div class="issue-top">
+      <span class="issue-num">Difficulté n°5 • Double validation manuelle via GitHub Issues</span>
+      <span>Redirection GitHub & Notifications parasites</span>
+    </div>
+    <h3>Obligation de confirmer une deuxième fois sur GitHub Issues après le clic dans Gmail</h3>
+    <p>Dans la première version du circuit de validation, cliquer sur <em>Valider</em> ou <em>Décliner</em> dans Gmail redirigeait vers la page de création d'une <strong>GitHub Issue</strong> pré-remplie, obligeant à cliquer une seconde fois sur <em>Submit new issue</em> et générant à chaque fois un e-mail de clôture parasite (<span class="kbd">Closed #2 as completed</span>).</p>
+    <div class="screen-shot">
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Ancien comportement : Gmail → Redirection github.com/.../issues/new</span></div>
+      <div class="screen-body light">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+          <div><strong>[VALIDER] Red Hat met Ansible Galaxy hors ligne... #2</strong></div>
+          <span class="err-tag">2e clic requis sur GitHub + mail « Closed #2 »</span>
+        </div>
+        <div style="font-size:.85rem;color:#475569;margin-top:.4rem;">Limitation : GitHub ne permet pas de créer une Issue en simple requête HTTP GET ; une confirmation manuelle restait nécessaire.</div>
+      </div>
+    </div>
+    <div class="screen-caption">Ancien flux via GitHub Issues remplacé par la passerelle directe Google Apps Script.</div>
+  </article>
+
   <!-- SECTION SOLUTIONS APPORTÉES -->
   <h3 class="sol-section-title">Solutions apportées aux difficultés rencontrées</h3>
 
@@ -604,6 +624,11 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   <div class="sol-card">
     <h4>3. Remplacement du cron défaillant par un déclencheur externe sur <code>cron-job.org</code></h4>
     <p>Pour résoudre l'arrêt répété de l'automatisation sur GitHub Actions, j'ai ajouté le déclencheur <span class="kbd">repository_dispatch</span> dans le workflow, généré un <strong>Personal Access Token GitHub (<span class="kbd">repo</span>)</strong> et configuré une tâche gratuite sur <strong>cron-job.org</strong>. Toutes les <strong>30 minutes</strong>, <span class="kbd">cron-job.org</span> envoie une requête <span class="kbd">POST</span> authentifiée vers l'API <span class="kbd">/dispatches</span> du dépôt : le workflow démarre à la seconde près 24h/24, même ordinateur éteint, et envoie les nouveaux articles par mail sans aucune intervention manuelle.</p>
+  </div>
+
+  <div class="sol-card">
+    <h4>4. Déploiement d'une passerelle Web Google Apps Script pour la validation en 1 seul clic</h4>
+    <p>Pour supprimer le passage manuel par GitHub Issues, j'ai créé et déployé une application web serverless sur <strong>Google Apps Script</strong> (accès public « Tout le monde », exécutée sous mon identité). Lorsqu'un bouton <em>Valider</em> ou <em>Décliner</em> est cliqué dans Gmail, la fonction <span class="kbd">doGet(e)</span> reçoit les paramètres de l'article, envoie immédiatement une requête <span class="kbd">POST</span> authentifiée (<span class="kbd">event_type: "article_decision"</span>) à l'API GitHub via <span class="kbd">UrlFetchApp.fetch()</span> et affiche un écran de confirmation instantané. Le workflow GitHub Actions met alors à jour <span class="kbd">data.json</span> et redéploie le site automatiquement.</p>
   </div>
 </section>
 </main>
@@ -742,7 +767,7 @@ const weeklySchedule=[
   {sem:"S48",start:"2026-11-25",end:"2026-12-01",period:"25 nov. – 01 déc. 2026",detail:"1 source H3 retenue : rapport officiel des régulateurs européens BEREC sur la résilience des réseaux (30/11)."},
   {sem:"S49",start:"2026-12-02",end:"2026-12-08",period:"02 déc. – 08 déc. 2026",detail:"Lecture de 3 publications de début décembre 2026 (Packet Pushers Ep. 140/141, CERTFR-ACT-051) pour comparaison méthodologique."},
   {sem:"S50",start:"2026-12-09",end:"2026-12-15",period:"09 déc. – 15 déc. 2026",detail:"1 source H1 retenue : alerte CERT-FR recoupée avec BleepingComputer (14/12) + 3 actualités de décembre 2026 consultées."},
-  {sem:"S51–S52",start:"2026-12-16",end:"2027-06-30",period:"Depuis le 16 déc. 2026 (en continu)",detail:"Clôture du 1er trimestre et passage en collecte automatique continue via Inoreader, cron-job.org (toutes les 30 min) et validation par e-mail Gmail."}
+  {sem:"S51–S52",start:"2026-12-16",end:"2027-06-30",period:"Depuis le 16 déc. 2026 (en continu)",detail:"Clôture du 1er trimestre et passage en collecte automatique continue via Inoreader, cron-job.org (30 min) et validation directe en 1 clic via Google Apps Script."}
 ];
 
 let ALL_SOURCES=[];
@@ -786,7 +811,7 @@ function renderIndicators(){
     {groupe:"Utilité, Langue & Automatisation (Est-ce que ça me sert concrètement ?)",liste:[
       {n:"K9",nom:"Utilisation concrète",clair:"Réutilisations pratiques dans mes TP Bachelor 3 ASRC (Proxmox, Zabbix, Ansible, sécurisation d'architecture) et ma préparation au Cyber Show.",cible:"Objectif ≥ 1 / session • Réalisé : 1,4 / session (atteint)"},
       {n:"K10",nom:"Langue d'origine",clair:`Lecture directe dans la langue de publication sans traduction intermédiaire biaisée (${frKept} sources en français et ${enKept} en anglais parmi les ${kept.length} retenues).`,cible:`Objectif ≥ 80 % • Réalisé en direct : ${langOrigPct} % (${frKept} FR / ${enKept} EN)`},
-      {n:"K19",nom:"Automatisation de la collecte",clair:`Part des ${total} sources examinées remontées automatiquement par Inoreader, cron-job.org et le robot GitHub Actions avant ma validation par e-mail (${autoCount} sources automatisées).`,cible:`Objectif ≥ 40 % • Réalisé en direct : ${autoPct} % (${autoCount} ÷ ${total})`}
+      {n:"K19",nom:"Automatisation de la collecte",clair:`Part des ${total} sources examinées remontées automatiquement par Inoreader, cron-job.org et le robot GitHub Actions avant ma validation directe en 1 clic (${autoCount} sources automatisées).`,cible:`Objectif ≥ 40 % • Réalisé en direct : ${autoPct} % (${autoCount} ÷ ${total})`}
     ]}
   ];
   $("#kpi-liste").innerHTML=KPI_GROUPS.map(g=>`<div class="kg"><h3>${g.groupe}</h3>${g.liste.map(k=>`<div class="k"><b>${k.n}</b><div><p><b>${k.nom}.</b> ${k.clair}</p><p class="t">${k.cible}</p></div></div>`).join("")}</div>`).join("");
@@ -974,7 +999,7 @@ async function boot(){
     url:a.url||"#",
     resume:cleanResume(a),
     statut:a.statut||"gardee",
-    reason:a.statut==="en_attente"?"En attente de ma validation depuis l'e-mail Gmail (Consulter / Valider / Décliner).":resolveJustification(a)
+    reason:a.statut==="en_attente"?"En attente de ma validation directe en 1 clic depuis Gmail (Passerelle Google Apps Script).":resolveJustification(a)
   }));
   const rejectedStatic=other32Sources.map(o=>({
     date:o.date,axe:o.axe,langue:detectLang({titre:o.title,url:o.url,source:o.source}),titre:o.title,source:o.source,url:o.url,resume:"",statut:"rejetee",reason:o.reason
