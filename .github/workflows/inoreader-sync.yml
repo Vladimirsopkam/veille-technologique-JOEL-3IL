@@ -2,33 +2,92 @@ name: Synchronisation Veille Inoreader
 
 on:
   schedule:
-    - cron: '0 7,19 * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
+  issues:
+    types: [opened]
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sync:
+    if: github.event_name != 'issues'
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v4
-
-      - name: Configurer Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Synchroniser Inoreader et envoyer le mail Gmail
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python scripts/sync_inoreader.py
-
-      - name: Publier les nouvelles sources dans data.json
+      - name: Publier les mises à jour
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff --cached --quiet || git commit -m "Sync automatique Inoreader (H1, H2, H3)"
+          git diff --cached --quiet || git commit -m "Sync automatique Inoreader"
           git push
+
+  decision:
+    if: github.event_name == 'issues' && github.event.issue.user.login == 'Vladimirsopkam'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Appliquer Valider ou Décliner dans data.json
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python - << 'EOF'
+          import json, os, re
+
+          title = os.environ.get("ISSUE_TITLE", "")
+          body = os.environ.get("ISSUE_BODY", "")
+          m = re.search(r"```json\s*(\{.*?\})\s*```", body, re.S)
+          if not m:
+              raise SystemExit("Pas de JSON dans l'issue.")
+          info = json.loads(m.group(1))
+          url = info.get("url")
+          is_valid = title.startswith("[VALIDER]")
+          is_reject = title.startswith("[DECLINER]")
+          if not (is_valid or is_reject):
+              raise SystemExit("Issue non liée à la veille.")
+
+          with open("data.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          for art in data.get("articles", []):
+              if art.get("url") == url:
+                  if is_valid:
+                      art["statut"] = "gardee"
+                  else:
+                      art["statut"] = "rejetee"
+                      h = art.get("horizon", "H1")
+                      t = art.get("titre", "")
+                      art["justification"] = (
+                          f"Écartée après lecture (KPI K1 Périmètre & K14 Taux de rejet) : "
+                          f"L'article « {t} » a été décliné lors de la revue humaine car il est trop généraliste, "
+                          f"redondant avec une source primaire déjà retenue ou hors cible prioritaire pour l'axe {h}."
+                      )
+
+          with open("data.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          EOF
+      - name: Enregistrer la décision sur le site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "Décision veille : ${{ github.event.issue.title }}"
+          git push
+      - name: Fermer le ticket de validation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue close "${{ github.event.issue.number }}"
