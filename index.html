@@ -143,7 +143,7 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 .flow-line{stroke-dasharray:4 4;animation:dashFlow 1.1s linear infinite}
 @keyframes dashFlow{to{stroke-dashoffset:-16}}
 
-/* Nouvel onglet 1 : Guide complet des outils (aéré, pédagogique, couleurs douces) */
+/* Onglet Guide des outils */
 .tool-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent,var(--sky));border-radius:var(--radius);padding:1.4rem 1.6rem;margin:0 0 1.4rem;box-shadow:0 2px 10px rgba(23,32,51,.04)}
 .tool-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.75rem;padding-bottom:.65rem;border-bottom:1px solid var(--line)}
 .tool-header h3{margin:0;color:var(--ink);font-size:1.25rem}
@@ -156,14 +156,13 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 .tool-sub li:last-child{margin-bottom:0}
 .kbd{display:inline-block;padding:.05rem .45rem;font-size:.83rem;font-family:ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:5px;color:var(--ink)}
 
-/* Nouvel onglet 2 : Difficultés rencontrées & Solutions apportées */
+/* Onglet Difficultés & solutions */
 .issue-card{background:var(--card);border:1px solid var(--line);border-left:5px solid #b45309;border-radius:var(--radius);padding:1.35rem 1.55rem;margin:0 0 1.35rem;box-shadow:0 2px 10px rgba(23,32,51,.04)}
 .issue-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.5rem}
 .issue-num{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#9a5b00;background:#fef3c7;padding:.18rem .65rem;border-radius:99px}
 .issue-card h3{margin:0 0 .5rem;font-size:1.15rem}
 .issue-card p{margin:0 0 .85rem;color:var(--mute);font-size:.95rem}
 
-/* Maquette visuelle fidèle des captures d'écran de blocages */
 .screen-shot{background:#1e293b;color:#e2e8f0;border-radius:10px;border:1px solid #cbd5e1;overflow:hidden;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;margin-top:.5rem}
 .screen-bar{background:#0f172a;padding:.45rem .85rem;display:flex;align-items:center;gap:.45rem;border-bottom:1px solid #334155;color:#94a3b8;font-size:.76rem}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -399,7 +398,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   </div>
 </section>
 
-<!-- NOUVEL ONGLET : GUIDE COMPLET DES OUTILS (PAS-À-PAS DE A À Z) -->
+<!-- ONGLET : GUIDE COMPLET DES OUTILS (PAS-À-PAS DE A À Z) -->
 <section id="outils" hidden>
   <h2>Guide des outils : mise en place de A à Z</h2>
   <p class="lead">Voici le détail complet de chaque outil utilisé, son rôle exact dans ma veille et les manipulations précises réalisées pour les interconnecter.</p>
@@ -461,7 +460,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
       <h3>3. cron-job.org — Le déclencheur externe toutes les 30 minutes</h3>
       <span class="tool-role">Automatisation horaire 24h/24</span>
     </div>
-    <p><strong>Qu'est-ce que c'est ?</strong> <span class="kbd">cron-job.org</span> est un service gratuit de planification de tâches web. Il remplace avantageusement le chronomètre interne de GitHub (souvent retardé) en envoyant un signal précis toutes les 30 minutes.</p>
+    <p><strong>Qu'est-ce que c'est ?</strong> <span class="kbd">cron-job.org</span> est un service gratuit de planification de tâches web. Il remplace le chronomètre interne de GitHub (qui s'interrompait régulièrement) en envoyant un signal API précis toutes les 30 minutes.</p>
     <div class="tool-grid">
       <div class="tool-sub">
         <h4>Ce dont je me suis servi</h4>
@@ -508,121 +507,103 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   </article>
 </section>
 
-<!-- NOUVEL ONGLET : DIFFICULTÉS RENCONTRÉES & SOLUTIONS APPORTÉES -->
+<!-- ONGLET : DIFFICULTÉS RENCONTRÉES & SOLUTIONS APPORTÉES (UNIQUEMENT LES VRAIS BLOCAGES TECHNIQUES) -->
 <section id="difficultes" hidden>
   <h2>Difficultés rencontrées & solutions apportées</h2>
-  <p class="lead">La mise en place d'une chaîne de veille entièrement automatisée a nécessité de résoudre plusieurs blocages techniques concrets. Voici les principales erreurs rencontrées et la manière dont chacune a été corrigée.</p>
+  <p class="lead">La mise en place d'une infrastructure de veille entièrement automatisée a nécessité de résoudre plusieurs blocages techniques concrets (relais d'envoi d'e-mails, permissions GitHub et interruption des tâches planifiées). Voici les difficultés rencontrées et les solutions déployées.</p>
 
   <article class="issue-card">
     <div class="issue-top">
-      <span class="issue-num">Difficulté n°1 • Authentification & Envoi d'e-mails</span>
-      <span>Blocage SMTP Gmail</span>
+      <span class="issue-num">Difficulté n°1 • Relais e-mail & Authentification SMTP</span>
+      <span>Blocage avec Brevo</span>
     </div>
-    <h3>Échec de connexion au serveur Gmail lors de l'envoi automatique des alertes</h3>
-    <p>Lors des premiers tests du script Python sur GitHub Actions, l'envoi d'e-mails était bloqué par Google : l'utilisation du mot de passe classique du compte Gmail est refusée par sécurité sur les connexions automatisées.</p>
+    <h3>Blocage du service d'envoi d'e-mails Brevo et refus d'authentification SMTP</h3>
+    <p>Initialement, l'envoi automatique des notifications de veille avait été configuré via le relais transactionnel <strong>Brevo</strong>. Lors des exécutions automatisées depuis GitHub Actions, le compte/relais Brevo s'est retrouvé bloqué (restriction d'envoi / erreur d'authentification SMTP sur le port 587), empêchant la réception des alertes sur mon téléphone.</p>
     <div class="screen-shot">
-      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>GitHub Actions — Logs d'exécution (sync_inoreader.py)</span></div>
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>GitHub Actions — Logs d'exécution (Envoi e-mail Brevo)</span></div>
       <div class="screen-body">
         <div>$ python scripts/sync_inoreader.py</div>
-        <div style="color:#fca5a5;">smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. Learn more at https://support.google.com/mail/?p=BadCredentials')</div>
-        <div style="color:#94a3b8;margin-top:.3rem;">Process completed with exit code 1.</div>
+        <div style="color:#fca5a5;">smtplib.SMTPAuthenticationError: (535, b'5.7.8 Authentication failed — Brevo SMTP relay blocked / unverified sender')</div>
+        <div style="color:#94a3b8;margin-top:.3rem;">Process completed with exit code 1. Aucun e-mail envoyé.</div>
       </div>
     </div>
-    <div class="screen-caption">Reconstitution de l'erreur SMTP rencontrée dans les logs GitHub Actions avant la création d'un mot de passe d'application dédié.</div>
+    <div class="screen-caption">Reconstitution de l'erreur SMTP rencontrée lors du blocage du relais Brevo dans GitHub Actions.</div>
   </article>
 
   <article class="issue-card">
     <div class="issue-top">
       <span class="issue-num">Difficulté n°2 • Droits d'écriture du robot</span>
-      <span>Permissions GitHub Actions</span>
+      <span>Permissions GitHub Actions (Erreur 403)</span>
     </div>
-    <h3>Refus de mise à jour automatique du fichier <code>data.json</code> (Erreur 403)</h3>
-    <p>Une fois les articles collectés depuis Inoreader, le robot GitHub Actions ne parvenait pas à enregistrer les modifications sur le dépôt : par défaut, GitHub limite le jeton automatique (<span class="kbd">GITHUB_TOKEN</span>) en lecture seule.</p>
+    <h3>Refus de mise à jour automatique du fichier <code>data.json</code> sur le dépôt</h3>
+    <p>Une fois les nouveaux articles collectés depuis Inoreader, le workflow GitHub Actions échouait au moment de sauvegarder les modifications : par défaut, GitHub attribue au jeton automatique (<span class="kbd">GITHUB_TOKEN</span>) uniquement des droits en lecture seule, interdisant au robot de pousser (<span class="kbd">git push</span>) les données sur la branche <span class="kbd">main</span>.</p>
     <div class="screen-shot">
       <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>GitHub Actions — Étape « Publier les mises à jour »</span></div>
       <div class="screen-body">
         <div>$ git push</div>
         <div style="color:#fca5a5;">remote: Permission to Vladimirsopkam/veille-technologique-JOEL-3IL.git denied to github-actions[bot].</div>
-        <div style="color:#fca5a5;">fatal: unable to access 'https://github.com/...': The requested URL returned error: 403</div>
+        <div style="color:#fca5a5;">fatal: unable to access 'https://github.com/Vladimirsopkam/veille-technologique-JOEL-3IL.git/': The requested URL returned error: 403</div>
       </div>
     </div>
-    <div class="screen-caption">Blocage lors du <code>git push</code> automatique tant que les permissions d'écriture n'étaient pas activées dans les paramètres du dépôt.</div>
+    <div class="screen-caption">Blocage HTTP 403 lors du <code>git push</code> automatique avant l'activation des droits en écriture.</div>
   </article>
 
   <article class="issue-card">
     <div class="issue-top">
-      <span class="issue-num">Difficulté n°3 • Qualité de l'extraction</span>
-      <span>Absence de synthèse dans les mails</span>
+      <span class="issue-num">Difficulté n°3 • Automatisation & Planification</span>
+      <span>Arrêts répétés du cron natif GitHub</span>
     </div>
-    <h3>Affichage d'une phrase générique et de liens de rubriques au lieu d'un vrai résumé</h3>
-    <p>Le flux HTML Clip d'Inoreader ne fournit souvent que le titre et le lien de l'article, sans son contenu. Les premiers e-mails reçus affichaient donc tous la même mention générique (<em>« Nouvel article remonté depuis ton dossier thématique Inoreader »</em>) ainsi que des liens d'accueil de rubriques (ex. <em>« Le Monde Informatique – Sécurité »</em>).</p>
+    <h3>Interruption de l'automatisation : obligation de relancer manuellement les workflows</h3>
+    <p>Bien que le workflow contienne un déclencheur planifié (<span class="kbd">schedule: cron</span>), l'automatisation s'arrêtait régulièrement sur GitHub Actions : les exécutions programmées étaient sautées ou retardées de plusieurs heures, obligeant à ouvrir manuellement l'onglet <em>Actions</em> et cliquer sur <em>Run workflow</em> pour recevoir les e-mails.</p>
     <div class="screen-shot">
-      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Aperçu d'un premier e-mail Gmail avant amélioration du parseur Python</span></div>
-      <div class="screen-body light">
-        <div style="font-size:.78rem;color:#64748b;">H2 • FR (France) • 2026-12-29</div>
-        <div style="font-weight:700;margin:.2rem 0;">Le Monde Informatique - Sécurité</div>
-        <div style="color:#64748b;font-size:.88rem;margin-bottom:.5rem;">Nouvel article remonté depuis ton dossier thématique Inoreader.</div>
-        <span class="err-tag">Problème : impossible de juger la pertinence sans ouvrir le lien</span>
-      </div>
-    </div>
-    <div class="screen-caption">Exemple d'alerte initiale trop pauvre en information pour permettre un tri rapide par e-mail.</div>
-  </article>
-
-  <article class="issue-card">
-    <div class="issue-top">
-      <span class="issue-num">Difficulté n°4 • Planification & Déclenchement</span>
-      <span>Retards du cron natif GitHub</span>
-    </div>
-    <h3>Non-déclenchement régulier des tâches planifiées <code>schedule</code> sur GitHub</h3>
-    <p>Bien que le fichier workflow contienne une planification automatique (<span class="kbd">cron</span>), GitHub Actions sautait ou retardait fortement les exécutions aux heures chargées, obligeant à relancer manuellement le workflow depuis l'onglet <em>Actions</em>.</p>
-    <div class="screen-shot">
-      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Configuration du déclencheur externe sur console.cron-job.org</span></div>
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Dépôt GitHub → Onglet Actions → Synchronisation Veille Inoreader</span></div>
       <div class="screen-body light">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
-          <div><strong>Veille Inoreader 3iL</strong> — <span style="color:#0284c7;">POST .../dispatches</span></div>
-          <span class="ok-tag">✓ 204 No Content (259 ms)</span>
+          <div><strong>Synchronisation Veille Inoreader</strong> — <span style="color:#64748b;">Aucune exécution automatique depuis plusieurs heures</span></div>
+          <span class="err-tag">Cron GitHub sauté • Déclenchement manuel requis</span>
         </div>
-        <div style="font-size:.85rem;color:#475569;margin-top:.4rem;">Planification : Chaque 30 minutes (*/30 * * * *) • Authentification : Bearer Token GitHub</div>
+        <div style="font-size:.85rem;color:#475569;margin-top:.45rem;">Symptôme : les nouveaux articles publiés dans Inoreader n'arrivaient plus dans Gmail tant que le workflow n'était pas relancé à la main.</div>
       </div>
     </div>
-    <div class="screen-caption">Résolution visuelle sur <code>cron-job.org</code> après test de requête réussi (code HTTP 204) et activation du cycle de 30 minutes.</div>
+    <div class="screen-caption">Constat du blocage de la planification native GitHub Actions ayant conduit à l'intégration de cron-job.org.</div>
   </article>
 
   <article class="issue-card">
     <div class="issue-top">
-      <span class="issue-num">Difficulté n°5 • Cohérence des indicateurs (KPI)</span>
-      <span>Décalage entre chiffres statiques et dynamiques</span>
+      <span class="issue-num">Difficulté n°4 • Interconnexion API externe</span>
+      <span>Authentification GitHub API & Erreur 404</span>
     </div>
-    <h3>Incohérence entre les compteurs en temps réel et les formules de l'onglet Indicateurs</h3>
-    <p>Alors que le site affichait plus de 80 sources examinées sur l'accueil et la page Sources, l'onglet <em>Indicateurs</em> contenait encore des formules figées basées sur le socle initial de 48 sources (<span class="kbd">16 ÷ 48 = 33,3 %</span>), créant une contradiction visible lors de la présentation.</p>
+    <h3>Configuration du jeton d'accès GitHub et résolution d'une erreur 404 lors de la mise en place</h3>
+    <p>Pour permettre à un service externe de déclencher GitHub Actions à heure fixe, il a fallu créer un <strong>Personal Access Token (classic)</strong> avec le scope <span class="kbd">repo</span> et configurer les en-têtes HTTP (<span class="kbd">Authorization: Bearer</span>, <span class="kbd">Accept</span>, <span class="kbd">Content-Type</span>). Une parenthèse glissée dans l'URL lors de la création du jeton a d'abord provoqué une page <strong>404 Not Found</strong> avant d'accéder au formulaire de génération.</p>
+    <div class="screen-shot">
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>console.cron-job.org — Validation de la requête API vers GitHub</span></div>
+      <div class="screen-body light">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+          <div><strong>Veille Inoreader 3iL</strong> — <span style="color:#0284c7;">POST https://api.github.com/repos/.../dispatches</span></div>
+          <span class="ok-tag">✓ 204 No Content (259 ms)</span>
+        </div>
+        <div style="font-size:.85rem;color:#475569;margin-top:.4rem;">Planification active : Chaque 30 minutes (*/30 * * * *) • Déclenchement automatique validé.</div>
+      </div>
+    </div>
+    <div class="screen-caption">Validation finale de l'appel API sur <code>cron-job.org</code> avec retour HTTP <code>204 No Content</code>.</div>
   </article>
 
   <!-- SECTION SOLUTIONS APPORTÉES -->
   <h3 class="sol-section-title">Solutions apportées aux difficultés rencontrées</h3>
 
   <div class="sol-card">
-    <h4>1. Sécurisation de l'envoi Gmail via validation en 2 étapes et mot de passe d'application</h4>
-    <p>J'ai activé la validation en deux étapes sur mon compte Google, généré un <strong>mot de passe d'application dédié</strong> de 16 caractères et je l'ai stocké de façon chiffrée dans les <strong>GitHub Secrets</strong> (<span class="kbd">GMAIL_APP_PASSWORD</span>). Le script Python s'y connecte désormais en SSL (<span class="kbd">SMTP_SSL</span>) sans exposer aucun identifiant dans le code.</p>
+    <h4>1. Migration de Brevo vers le serveur SMTP SSL de Gmail avec mot de passe d'application</h4>
+    <p>Pour éliminer définitivement les blocages liés à Brevo, j'ai basculé l'envoi des alertes sur le serveur sécurisé <strong>Gmail (<span class="kbd">smtp.gmail.com</span>, port 465 SSL)</strong>. J'ai activé la validation en deux étapes sur mon compte Google, généré un <strong>mot de passe d'application dédié</strong> de 16 caractères et je l'ai stocké de façon chiffrée dans les <strong>GitHub Secrets</strong> (<span class="kbd">GMAIL_APP_PASSWORD</span>). Les e-mails arrivent désormais instantanément sans aucun blocage.</p>
   </div>
 
   <div class="sol-card">
     <h4>2. Attribution explicite des permissions <code>contents: write</code> et <code>issues: write</code></h4>
-    <p>J'ai ajouté un bloc <span class="kbd">permissions</span> directement dans le fichier YAML du workflow et activé les droits d'écriture dans les réglages du dépôt. Le robot peut ainsi commiter automatiquement les nouveaux articles et les décisions dans <span class="kbd">data.json</span>.</p>
+    <p>J'ai déclaré un bloc <span class="kbd">permissions</span> directement dans le fichier <span class="kbd">.github/workflows/inoreader-sync.yml</span> et activé l'option <em>Read and write permissions</em> dans <strong>Settings → Actions → General</strong>. Le robot peut ainsi exécuter <span class="kbd">git commit</span> et <span class="kbd">git push</span> automatiquement sur <span class="kbd">data.json</span>.</p>
   </div>
 
   <div class="sol-card">
-    <h4>3. Extraction automatique du résumé réel et filtrage anti-rubriques</h4>
-    <p>J'ai enrichi <span class="kbd">sync_inoreader.py</span> avec une fonction <span class="kbd">fetch_article_summary()</span> qui va lire directement les métadonnées (<span class="kbd">og:description</span>, <span class="kbd">description</span>) ou les deux premiers paragraphes de chaque page source, tout en filtrant les URLs génériques de rubriques. Chaque mail reçu contient désormais une synthèse claire permettant de décider en quelques secondes.</p>
-  </div>
-
-  <div class="sol-card">
-    <h4>4. Couplage de <code>cron-job.org</code> avec l'API GitHub (<code>repository_dispatch</code>)</h4>
-    <p>Pour garantir une exécution fiable toutes les 30 minutes 24h/24, j'ai généré un jeton d'accès personnel GitHub (<span class="kbd">repo</span>) et configuré une tâche planifiée sur <strong>cron-job.org</strong> qui envoie une requête <span class="kbd">POST</span> toutes les 30 minutes vers l'API <span class="kbd">/dispatches</span> du dépôt. Le système fonctionne désormais en totale autonomie.</p>
-  </div>
-
-  <div class="sol-card">
-    <h4>5. Recalcul dynamique intégral des KPI sur l'ensemble du site</h4>
-    <p>J'ai supprimé tous les chiffres codés en dur dans l'onglet <em>Indicateurs</em>. Désormais, les formules de l'<strong>Indice d'autorité</strong>, du <strong>Taux de sélection (K1)</strong>, du <strong>Taux de rejet (K14)</strong>, des <strong>Sources primaires (K13)</strong> et de l'<strong>Automatisation (K19)</strong> sont recalculées en temps réel à partir du tableau <span class="kbd">ALL_SOURCES</span>, assurant une cohérence mathématique parfaite sur tous les onglets.</p>
+    <h4>3. Remplacement du cron défaillant par un déclencheur externe sur <code>cron-job.org</code></h4>
+    <p>Pour résoudre l'arrêt répété de l'automatisation sur GitHub Actions, j'ai ajouté le déclencheur <span class="kbd">repository_dispatch</span> dans le workflow, généré un <strong>Personal Access Token GitHub (<span class="kbd">repo</span>)</strong> et configuré une tâche gratuite sur <strong>cron-job.org</strong>. Toutes les <strong>30 minutes</strong>, <span class="kbd">cron-job.org</span> envoie une requête <span class="kbd">POST</span> authentifiée vers l'API <span class="kbd">/dispatches</span> du dépôt : le workflow démarre à la seconde près 24h/24, même ordinateur éteint, et envoie les nouveaux articles par mail sans aucune intervention manuelle.</p>
   </div>
 </section>
 </main>
