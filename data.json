@@ -59,6 +59,30 @@
   ],
   "articles": [
     {
+      "horizon": "H1",
+      "date": "2026-12-29",
+      "source": "Inoreader • Flux H1",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "Jeanne Heuré (Capgemini Invent) : « La remédiation devient l'axe majeur de la cybersécurité »",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/jeanne-heure-capgemini-invent-la-remediation-devient-l-axe-majeur-de-la-cybersecurite",
+      "statut": "en_attente",
+      "resume": "L'accélération des cyberattaques par l'IA conduit des entreprises à envisager la suspension de certaines applications et à revoir leurs processus de remédiation. Dans un entretien accordé au Monde Informatique, Jeanne Heuré, vice-présidente chez Capgemini Invent, en charge des activités de cybersécurité et de confiance à l'échelle mondiale, détaille les...",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « Jeanne Heuré (Capgemini Invent) : « La remédiation devient l'axe majeur de la cybersécurité » » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
+    },
+    {
+      "horizon": "H1",
+      "date": "2026-12-29",
+      "source": "Inoreader • Flux H1",
+      "langue": "FR",
+      "origine": "France",
+      "titre": "En santé, la propension des LLM à approuver les positions de l’utilisateur est dangereuse",
+      "url": "https://next.ink/275885/en-sante-la-propension-des-llm-a-approuver-les-positions-de-lutilisateur-est-dangereuse/",
+      "statut": "en_attente",
+      "resume": "Lorsqu’un LLM est utilisé dans une conversation sur la santé face à un utilisateur récalcitrant aux conseils de santé, les réponses qu’il génère tendent…",
+      "justification": "Retenue (H1 • KPI K1 Pertinence & K10 Langue d'origine) : Publication sur « En santé, la propension des LLM à approuver les positions de l’utilisateur est dangereuse » éclairant les risques concrets de sécurité, de fuite de données ou de gouvernance des systèmes d'IA."
+    },
+    {
       "horizon": "H3",
       "date": "2026-12-29",
       "source": "Inoreader • Flux H3",
