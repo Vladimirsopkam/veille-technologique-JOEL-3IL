@@ -72,7 +72,7 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 .step{display:grid;grid-template-columns:2.2em 1fr;gap:.2rem 1rem;margin:0 0 1.2rem}
 .step span{font:700 1.6rem Georgia,serif;color:var(--mute)}
 
-/* Architecture du flux de veille : Stepper interactif style Flutter / Material */
+/* Architecture du flux de veille : Stepper interactif style Flutter / FlutterFlow */
 .schema-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;margin:2.2rem 0 1rem;box-shadow:0 4px 20px rgba(23,32,51,.05)}
 .schema-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:1.1rem}
 .schema-header h3{margin:0}
@@ -97,21 +97,48 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 .rail-item.current .rail-num{background:var(--sky);color:#fff}
 .rail-item.current .rail-txt{color:var(--ink)}
 
-/* Cartes d'étapes & flèches animées */
+/* Cartes d'étapes & icônes minimalistes animées */
 .pipeline-flow{display:flex;flex-direction:column;align-items:center}
 .pipe-node{width:100%;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:var(--radius);cursor:pointer;opacity:0;transform:translateY(12px) scale(.99);max-height:0;overflow:hidden;padding:0 1.3rem;margin:0;border-width:0;transition:opacity .38s var(--ease),transform .38s var(--ease),max-height .45s var(--ease),padding .38s var(--ease),background .25s,box-shadow .25s}
-.pipe-node.visible{opacity:1;transform:translateY(0) scale(1);max-height:420px;padding:1.15rem 1.35rem;border-width:1px;border-left-width:5px}
+.pipe-node.visible{opacity:1;transform:translateY(0) scale(1);max-height:440px;padding:1.15rem 1.35rem;border-width:1px;border-left-width:5px}
 .pipe-node.done-step{background:#fff;border-left-color:var(--ok)}
 .pipe-node.active-step{background:#fff;border-color:#bae6fd;border-left-color:var(--sky);box-shadow:0 6px 20px rgba(2,132,199,.12)}
-.pipe-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.45rem}
+.pipe-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.65rem}
 .pipe-badge{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sky);background:#eef6fc;padding:.2rem .65rem;border-radius:99px}
 .pipe-node.done-step .pipe-badge{color:var(--ok);background:#dcfce7}
 .pipe-tool{font-size:.83rem;color:var(--mute);font-weight:600}
-.pipe-node h4{margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.12rem;color:var(--ink)}
+
+.pipe-head{display:flex;align-items:center;gap:.85rem;margin-bottom:.45rem}
+.anim-ico{width:40px;height:40px;border-radius:10px;background:#eef6fc;border:1px solid #bae6fd;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s,border-color .25s}
+.pipe-node.done-step .anim-ico{background:#f0fdf4;border-color:#bbf7d0}
+.pipe-head h4{margin:0;font-family:Georgia,serif;font-size:1.12rem;color:var(--ink)}
 .pipe-node p{margin:0;font-size:.95rem;color:var(--mute)}
-.pipe-card-footer{margin-top:.85rem;padding-top:.65rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--mute)}
+.pipe-card-footer{margin-top:.85rem;padding-top:.65rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.84rem;color:var(--mute)}
 .pipe-inline-next{border:0;background:#eef6fc;color:#0369a1;font:inherit;font-weight:700;font-size:.84rem;padding:.32rem .85rem;border-radius:99px;cursor:pointer;transition:background .15s}
 .pipe-inline-next:hover{background:#dbeafe}
+
+/* Animations minimalistes SVG (style FlutterFlow) */
+.ico-drop-1{animation:dropItem 2.2s var(--ease) infinite}
+.ico-drop-2{animation:dropItem 2.2s var(--ease) .35s infinite}
+.ico-drop-3{animation:dropItem 2.2s var(--ease) .7s infinite}
+@keyframes dropItem{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(2px);opacity:1}}
+
+.ico-bot-head{transform-origin:16px 18px;animation:botFloat 2.6s ease-in-out infinite}
+.ico-bot-ping{transform-origin:16px 5px;animation:botPing 1.8s ease-out infinite}
+.ico-bot-eye{animation:botBlink 3.4s infinite}
+@keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}
+@keyframes botPing{0%{opacity:.95;transform:scale(.85)}70%{opacity:.2;transform:scale(1.35)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+
+.ico-mail-flap{transform-origin:16px 11px;animation:mailOpen 2.8s var(--ease) infinite}
+.ico-mail-check{stroke-dasharray:14;stroke-dashoffset:14;animation:checkDraw 2.8s var(--ease) infinite}
+@keyframes mailOpen{0%,100%{transform:rotateX(0deg)}35%,75%{transform:rotateX(32deg)}}
+@keyframes checkDraw{0%,20%{stroke-dashoffset:14;opacity:0}45%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+
+.ico-bar-1{transform-origin:10px 23px;animation:barGrow 2.4s ease-in-out infinite}
+.ico-bar-2{transform-origin:16px 23px;animation:barGrow 2.4s ease-in-out .3s infinite}
+.ico-bar-3{transform-origin:22px 23px;animation:barGrow 2.4s ease-in-out .6s infinite}
+@keyframes barGrow{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1.08)}}
 
 /* Flèche verticale avec flux animé discret */
 .pipe-arrow{display:flex;flex-direction:column;align-items:center;opacity:0;max-height:0;overflow:hidden;transform:translateY(-4px);transition:opacity .35s var(--ease),max-height .4s var(--ease),transform .35s var(--ease)}
@@ -227,7 +254,18 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
           <span class="pipe-badge" id="badge-step-1">Étape 1 • En cours</span>
           <span class="pipe-tool">Point d'entrée : Inoreader</span>
         </div>
-        <h4>Collecte et classement thématique dans Inoreader</h4>
+        <div class="pipe-head">
+          <div class="anim-ico" aria-hidden="true">
+            <!-- Icône animée : 3 flux qui se classent dans un dossier -->
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <circle class="ico-drop-1" cx="9" cy="9" r="2.3" fill="#7a3e9d"/>
+              <circle class="ico-drop-2" cx="16" cy="7.5" r="2.3" fill="#12766f"/>
+              <circle class="ico-drop-3" cx="23" cy="9" r="2.3" fill="#9a5b00"/>
+              <path d="M5 16h6l2 2.5h6L21 16h6v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9Z" stroke="#172033" stroke-width="2" stroke-linejoin="round" fill="#fff"/>
+            </svg>
+          </div>
+          <h4>Collecte et classement thématique dans Inoreader</h4>
+        </div>
         <p>Tout démarre dans <strong>Inoreader</strong> : l'outil interroge en continu les flux RSS officiels que j'ai sélectionnés (ANSSI, CERT-FR, CNIL, LeMagIT, OWASP, ENISA) et classe automatiquement chaque nouvel article dans l'un de mes trois dossiers thématiques : <strong>H1 (Sécurité de l'IA)</strong>, <strong>H2 (Administration réseau)</strong> ou <strong>H3 (Sécurité des infrastructures)</strong>.</p>
         <div class="pipe-card-footer">
           <span>Sortie : 3 flux thématiques structurés (H1, H2, H3)</span>
@@ -250,7 +288,22 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
           <span class="pipe-badge" id="badge-step-2">Étape 2 • En cours</span>
           <span class="pipe-tool">GitHub Actions + Script Python</span>
         </div>
-        <h4>Extraction, tri anti-bruit, synthèse et mise en file d'attente</h4>
+        <div class="pipe-head">
+          <div class="anim-ico" aria-hidden="true">
+            <!-- Icône animée : Robot minimaliste avec antenne pulsante et yeux actifs -->
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <circle class="ico-bot-ping" cx="16" cy="5.5" r="2.2" fill="#0284c7"/>
+              <g class="ico-bot-head">
+                <line x1="16" y1="7.5" x2="16" y2="11" stroke="#172033" stroke-width="2" stroke-linecap="round"/>
+                <rect x="7" y="11" width="18" height="14" rx="4" fill="#fff" stroke="#172033" stroke-width="2"/>
+                <rect class="ico-bot-eye" x="11" y="16" width="2.8" height="2.8" rx="1" fill="#0284c7"/>
+                <rect class="ico-bot-eye" x="18.2" y="16" width="2.8" height="2.8" rx="1" fill="#0284c7"/>
+                <line x1="12.5" y1="21.5" x2="19.5" y2="21.5" stroke="#172033" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <h4>Extraction, tri anti-bruit, synthèse et mise en file d'attente</h4>
+        </div>
         <p>Toutes les 2 heures, <strong>GitHub Actions</strong> lance mon script Python (<code>sync_inoreader.py</code>). Celui-ci lit les flux Inoreader, écarte les liens parasites ou déjà traités, extrait une synthèse de chaque article, prépare la justification liée aux KPI et place les nouveautés en attente de validation dans <code>data.json</code>.</p>
         <div class="pipe-card-footer">
           <span>Sortie : articles synthétisés prêts pour revue humaine</span>
@@ -273,7 +326,17 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
           <span class="pipe-badge" id="badge-step-3">Étape 3 • En cours</span>
           <span class="pipe-tool">Alertes E-mail Gmail (Consulter / Valider / Décliner)</span>
         </div>
-        <h4>Lecture de la synthèse et décision en un clic depuis Gmail</h4>
+        <div class="pipe-head">
+          <div class="anim-ico" aria-hidden="true">
+            <!-- Icône animée : Enveloppe Gmail avec coche de décision qui s'active -->
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="10" width="22" height="15" rx="2.5" fill="#fff" stroke="#172033" stroke-width="2"/>
+              <path class="ico-mail-flap" d="M5.5 11l10.5 7.5L26.5 11" stroke="#172033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="ico-mail-check" d="M12.5 19.5l2.5 2.5 5-5" stroke="#1d7a3e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h4>Lecture de la synthèse et décision en un clic depuis Gmail</h4>
+        </div>
         <p>Je reçois un e-mail sur ma messagerie <strong>Gmail</strong> avec la synthèse de l'article et trois boutons : <strong>Consulter l'article</strong>, <strong>Valider</strong> (ajoute l'article dans les <em>Retenues</em>) ou <strong>Décliner</strong> (classe l'article dans les <em>Écartées</em> avec la justification automatique du motif de rejet).</p>
         <div class="pipe-card-footer">
           <span>Sortie : décision enregistrée automatiquement dans le dépôt</span>
@@ -296,7 +359,19 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
           <span class="pipe-badge" id="badge-step-4">Étape 4 • Restitution finale</span>
           <span class="pipe-tool">GitHub Pages</span>
         </div>
-        <h4>Publication sur le tableau de bord et mise à jour des indicateurs</h4>
+        <div class="pipe-head">
+          <div class="anim-ico" aria-hidden="true">
+            <!-- Icône animée : Tableau de bord avec barres KPI vivantes -->
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <rect x="5" y="7" width="22" height="18" rx="3" fill="#fff" stroke="#172033" stroke-width="2"/>
+              <line x1="5" y1="12" x2="27" y2="12" stroke="#172033" stroke-width="1.6"/>
+              <rect class="ico-bar-1" x="9.5" y="16" width="2.6" height="6" rx="1" fill="#7a3e9d"/>
+              <rect class="ico-bar-2" x="14.7" y="14.5" width="2.6" height="7.5" rx="1" fill="#0284c7"/>
+              <rect class="ico-bar-3" x="19.9" y="15.5" width="2.6" height="6.5" rx="1" fill="#1d7a3e"/>
+            </svg>
+          </div>
+          <h4>Publication sur le tableau de bord et mise à jour des indicateurs</h4>
+        </div>
         <p>Une fois ma décision enregistrée dans <code>data.json</code>, <strong>GitHub Pages</strong> actualise automatiquement ce site web : les compteurs (sources consultées, retenues, écartées), le suivi hebdomadaire et les indicateurs de qualité (KPI) sont immédiatement à jour, avec traduction instantanée en français.</p>
         <div class="pipe-card-footer">
           <span>Cycle complet terminé • Tableau de bord à jour pour le jury</span>
@@ -565,7 +640,7 @@ function drawHebdo(){
   }).join("");
 }
 
-/* Stepper interactif de l'architecture (clic sur étape, barre horizontale, boutons ou clavier) */
+/* Stepper interactif de l'architecture */
 let currentPipelineStep=1;
 const totalPipelineSteps=4;
 function updatePipelineView(step,shouldScroll=false){
