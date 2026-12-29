@@ -15,9 +15,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
 
 header{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-nav{max-width:960px;margin:auto;display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem 1rem;align-items:center}
+nav{max-width:1040px;margin:auto;display:flex;flex-wrap:wrap;gap:.3rem;padding:.6rem 1rem;align-items:center}
 nav b{font-family:Georgia,serif;margin-right:auto;font-size:1.05rem}
-nav button{border:0;background:none;font:inherit;padding:.45rem .9rem;border-radius:99px;cursor:pointer;color:var(--mute);font-weight:500;transition:background .22s var(--ease),color .22s var(--ease),transform .12s ease}
+nav button{border:0;background:none;font:inherit;font-size:.93rem;padding:.42rem .8rem;border-radius:99px;cursor:pointer;color:var(--mute);font-weight:500;transition:background .22s var(--ease),color .22s var(--ease),transform .12s ease}
 nav button:hover{background:var(--paper);color:var(--ink)}
 nav button:active{transform:scale(.97)}
 nav button[aria-current=true]{background:var(--ink);color:#fff;font-weight:600;box-shadow:0 2px 6px rgba(23,32,51,.18)}
@@ -27,7 +27,7 @@ section[hidden]{display:none}
 section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 @keyframes pageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-.lead{font-size:1.2rem;color:var(--mute);max-width:36em}
+.lead{font-size:1.15rem;color:var(--mute);max-width:38em}
 .hero{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center}
 .hero svg{width:100%;height:auto;max-width:360px;margin:auto;display:block}
 .ring{cursor:pointer;transition:opacity .2s ease}.ring:hover{opacity:.85}
@@ -71,6 +71,7 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 .step{display:grid;grid-template-columns:2.2em 1fr;gap:.2rem 1rem;margin:0 0 1.2rem}
 .step span{font:700 1.6rem Georgia,serif;color:var(--mute)}
 
+/* Architecture du flux de veille */
 .schema-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;margin:2.2rem 0 1rem;box-shadow:0 4px 20px rgba(23,32,51,.05)}
 .schema-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:1.1rem}
 .schema-header h3{margin:0}
@@ -96,7 +97,7 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 
 .pipeline-flow{display:flex;flex-direction:column;align-items:center}
 .pipe-node{width:100%;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:var(--radius);cursor:pointer;opacity:0;transform:translateY(12px) scale(.99);max-height:0;overflow:hidden;padding:0 1.3rem;margin:0;border-width:0;transition:opacity .38s var(--ease),transform .38s var(--ease),max-height .45s var(--ease),padding .38s var(--ease),background .25s,box-shadow .25s}
-.pipe-node.visible{opacity:1;transform:translateY(0) scale(1);max-height:520px;padding:1.15rem 1.35rem;border-width:1px;border-left-width:5px}
+.pipe-node.visible{opacity:1;transform:translateY(0) scale(1);max-height:540px;padding:1.15rem 1.35rem;border-width:1px;border-left-width:5px}
 .pipe-node.done-step{background:#fff;border-left-color:var(--ok)}
 .pipe-node.active-step{background:#fff;border-color:#bae6fd;border-left-color:var(--sky);box-shadow:0 6px 20px rgba(2,132,199,.12)}
 .pipe-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.65rem}
@@ -142,6 +143,42 @@ section:not([hidden]){animation:pageEnter .35s var(--ease) both}
 .flow-line{stroke-dasharray:4 4;animation:dashFlow 1.1s linear infinite}
 @keyframes dashFlow{to{stroke-dashoffset:-16}}
 
+/* Nouvel onglet 1 : Guide complet des outils (aéré, pédagogique, couleurs douces) */
+.tool-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent,var(--sky));border-radius:var(--radius);padding:1.4rem 1.6rem;margin:0 0 1.4rem;box-shadow:0 2px 10px rgba(23,32,51,.04)}
+.tool-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.75rem;padding-bottom:.65rem;border-bottom:1px solid var(--line)}
+.tool-header h3{margin:0;color:var(--ink);font-size:1.25rem}
+.tool-role{font-size:.8rem;font-weight:700;padding:.2rem .75rem;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--mute)}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:.8rem}
+.tool-sub{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.95rem 1.1rem}
+.tool-sub h4{margin:0 0 .45rem;font-family:"Segoe UI",system-ui,sans-serif;font-size:.95rem;color:var(--ink)}
+.tool-sub ul,.tool-sub ol{margin:0;padding-left:1.2rem;font-size:.93rem;color:var(--mute)}
+.tool-sub li{margin-bottom:.38rem}
+.tool-sub li:last-child{margin-bottom:0}
+.kbd{display:inline-block;padding:.05rem .45rem;font-size:.83rem;font-family:ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:5px;color:var(--ink)}
+
+/* Nouvel onglet 2 : Difficultés rencontrées & Solutions apportées */
+.issue-card{background:var(--card);border:1px solid var(--line);border-left:5px solid #b45309;border-radius:var(--radius);padding:1.35rem 1.55rem;margin:0 0 1.35rem;box-shadow:0 2px 10px rgba(23,32,51,.04)}
+.issue-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.5rem}
+.issue-num{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#9a5b00;background:#fef3c7;padding:.18rem .65rem;border-radius:99px}
+.issue-card h3{margin:0 0 .5rem;font-size:1.15rem}
+.issue-card p{margin:0 0 .85rem;color:var(--mute);font-size:.95rem}
+
+/* Maquette visuelle fidèle des captures d'écran de blocages */
+.screen-shot{background:#1e293b;color:#e2e8f0;border-radius:10px;border:1px solid #cbd5e1;overflow:hidden;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;margin-top:.5rem}
+.screen-bar{background:#0f172a;padding:.45rem .85rem;display:flex;align-items:center;gap:.45rem;border-bottom:1px solid #334155;color:#94a3b8;font-size:.76rem}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.r{background:#ef4444}.dot.y{background:#f59e0b}.dot.g{background:#22c55e}
+.screen-body{padding:.95rem 1.1rem;line-height:1.5}
+.screen-body.light{background:#f8fafc;color:#1e293b;font-family:"Segoe UI",system-ui,sans-serif}
+.err-tag{display:inline-block;background:#fee2e2;color:#b91c1c;font-weight:700;padding:.1rem .5rem;border-radius:4px;font-size:.78rem}
+.ok-tag{display:inline-block;background:#dcfce7;color:#15803d;font-weight:700;padding:.1rem .5rem;border-radius:4px;font-size:.78rem}
+.screen-caption{font-size:.82rem;color:var(--mute);font-style:italic;margin-top:.45rem}
+
+.sol-section-title{margin:2.6rem 0 1rem;padding-top:1.5rem;border-top:2px solid var(--line)}
+.sol-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:0 0 1.15rem;box-shadow:0 2px 8px rgba(23,32,51,.04)}
+.sol-card h4{margin:0 0 .4rem;font-family:Georgia,serif;font-size:1.08rem;color:var(--ink)}
+.sol-card p{margin:0;color:var(--mute);font-size:.95rem}
+
 .note{background:var(--card);padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:1.2rem}
 .formula{margin-top:.65rem;padding:.65rem .95rem;background:#eef6fc;border-left:4px solid var(--sky);border-radius:0 8px 8px 0;font-weight:600;font-size:.95rem}
 .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
@@ -158,10 +195,10 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   .hero{grid-template-columns:1fr;gap:1.5rem}
   h1{font-size:1.95rem}
   h2{font-size:1.45rem}
-  .theme dl{grid-template-columns:1fr}
+  .theme dl,.tool-grid{grid-template-columns:1fr}
   .search-box{margin-left:0;width:100%}
   .stepper-rail{grid-template-columns:repeat(2,1fr)}
-  .schema-box{padding:1rem}
+  .schema-box,.tool-card,.issue-card,.sol-card{padding:1rem}
   nav{gap:.2rem;padding:.5rem .75rem}
   nav b{width:100%;margin-bottom:.25rem}
 }
@@ -218,7 +255,7 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
   <div class="step"><span>1</span><div><h3>Je collecte et je classe via Inoreader (H1, H2, H3)</h3><p><strong>Inoreader</strong> est mon point de collecte central. Il surveille en continu les flux RSS officiels que j'ai sélectionnés (ANSSI, CERT-FR, CNIL, LeMagIT, OSSIR, OWASP, BSI, BEREC) en donnant la priorité aux sources francophones, et range automatiquement chaque nouvel article dans l'un de mes 3 dossiers thématiques : <strong>H1 (Sécurité de l'IA)</strong>, <strong>H2 (Administration réseau)</strong> ou <strong>H3 (Sécurité des infrastructures)</strong>.</p></div></div>
   <div class="step"><span>2</span><div><h3>Je filtre selon 3 règles simples</h3><p><strong>Fiabilité (KPI K3 & K13) :</strong> privilégier les agences publiques et sources primaires. <strong>Périmètre (KPI K1) :</strong> garder uniquement ce qui répond directement à H1, H2 ou H3. <strong>Zéro doublon (KPI K14) :</strong> écarter les redites, pages de rubriques et alertes hors sujet.</p></div></div>
   <div class="step"><span>3</span><div><h3>Je valide ou décline chaque article depuis Gmail</h3><p>Dès qu'un nouvel article pertinent est repéré, je reçois un e-mail sur ma messagerie <strong>Gmail</strong> contenant sa <strong>synthèse détaillée</strong> et <strong>3 boutons d'action</strong> : <em>Consulter l'article</em>, <em>Valider (Ajouter aux retenues)</em> ou <em>Décliner (Écarter)</em>. Un clic suffit pour enregistrer ma décision et mettre à jour le site.</p></div></div>
-  <div class="step"><span>4</span><div><h3>J'automatise la synchronisation toutes les 30 minutes avec cron-job.org et GitHub Actions</h3><p>Pour que la veille tourne 24h/24 sans intervention manuelle et sans subir les retards des tâches planifiées natives de GitHub, j'ai mis en place un déclencheur externe gratuit sur <strong>cron-job.org</strong>. Toutes les <strong>30 minutes</strong>, <code>cron-job.org</code> envoie une requête sécurisée (<code>POST</code> authentifiée par un jeton d'accès personnel GitHub) vers l'API de mon dépôt (<code>repository_dispatch</code>). Ce signal réveille immédiatement mon robot <strong>GitHub Actions</strong> qui exécute le script Python (<code>sync_inoreader.py</code>), extrait les synthèses, envoie mes alertes Gmail et actualise ce tableau de bord <strong>GitHub Pages</strong>.</p></div></div>
+  <div class="step"><span>4</span><div><h3>J'automatise la synchronisation toutes les 30 minutes avec cron-job.org et GitHub Actions</h3><p>Pour que la veille tourne 24h/24 sans intervention manuelle, un déclencheur externe sur <strong>cron-job.org</strong> appelle toutes les <strong>30 minutes</strong> l'API de mon dépôt GitHub. Ce signal réveille mon workflow <strong>GitHub Actions</strong> qui lance le script Python, extrait les synthèses, envoie mes alertes Gmail et actualise ce site <strong>GitHub Pages</strong>. <em>(Voir l'onglet « Guide des outils » pour le pas-à-pas complet de configuration.)</em></p></div></div>
 
   <div class="schema-box">
     <div class="schema-header">
@@ -238,7 +275,6 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
     </div>
 
     <div class="pipeline-flow" id="pipeline-flow">
-      <!-- ÉTAPE 1 -->
       <div class="pipe-node visible active-step" data-step="1">
         <div class="pipe-top">
           <span class="pipe-badge" id="badge-step-1">Étape 1 • En cours</span>
@@ -262,7 +298,6 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         </div>
       </div>
 
-      <!-- FLÈCHE 1 -> 2 -->
       <div class="pipe-arrow" data-arrow="2">
         <span class="pipe-arrow-label">Réveil automatique par cron-job.org (requête API toutes les 30 minutes)</span>
         <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true">
@@ -271,7 +306,6 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         </svg>
       </div>
 
-      <!-- ÉTAPE 2 -->
       <div class="pipe-node" data-step="2">
         <div class="pipe-top">
           <span class="pipe-badge" id="badge-step-2">Étape 2 • En cours</span>
@@ -300,7 +334,6 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         </div>
       </div>
 
-      <!-- FLÈCHE 2 -> 3 -->
       <div class="pipe-arrow" data-arrow="3">
         <span class="pipe-arrow-label">Envoi automatique d'un e-mail interactif via serveur SMTP Gmail</span>
         <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true">
@@ -309,7 +342,6 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         </svg>
       </div>
 
-      <!-- ÉTAPE 3 -->
       <div class="pipe-node" data-step="3">
         <div class="pipe-top">
           <span class="pipe-badge" id="badge-step-3">Étape 3 • En cours</span>
@@ -332,7 +364,6 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         </div>
       </div>
 
-      <!-- FLÈCHE 3 -> 4 -->
       <div class="pipe-arrow" data-arrow="4">
         <span class="pipe-arrow-label">Synchronisation automatique du dépôt vers le site public</span>
         <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true">
@@ -341,7 +372,6 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
         </svg>
       </div>
 
-      <!-- ÉTAPE 4 -->
       <div class="pipe-node" data-step="4">
         <div class="pipe-top">
           <span class="pipe-badge" id="badge-step-4">Étape 4 • Restitution finale</span>
@@ -368,12 +398,247 @@ footer{max-width:960px;margin:auto;padding:0 1rem 2rem;color:var(--mute);font-si
     </div>
   </div>
 </section>
+
+<!-- NOUVEL ONGLET : GUIDE COMPLET DES OUTILS (PAS-À-PAS DE A À Z) -->
+<section id="outils" hidden>
+  <h2>Guide des outils : mise en place de A à Z</h2>
+  <p class="lead">Voici le détail complet de chaque outil utilisé, son rôle exact dans ma veille et les manipulations précises réalisées pour les interconnecter.</p>
+
+  <article class="tool-card" style="--accent:var(--t1)">
+    <div class="tool-header">
+      <h3>1. Inoreader — Agrégateur RSS et classement thématique</h3>
+      <span class="tool-role">Collecte & Structuration des flux</span>
+    </div>
+    <p><strong>Qu'est-ce que c'est ?</strong> Inoreader est un agrégateur de flux RSS en ligne qui interroge automatiquement des dizaines de sites officiels sans avoir à les visiter un par un.</p>
+    <div class="tool-grid">
+      <div class="tool-sub">
+        <h4>Ce dont je me suis servi</h4>
+        <ul>
+          <li>Un fichier d'importation <strong>OPML</strong> regroupant mes flux officiels francophones et internationaux (ANSSI, CERT-FR, CNIL, LeMagIT, OSSIR, OWASP, BSI, BEREC).</li>
+          <li>Trois dossiers thématiques : <span class="kbd">H1 – Sécurité de l'IA</span>, <span class="kbd">H2 – Administration réseau</span> et <span class="kbd">H3 – Securite infra</span>.</li>
+          <li>La fonction d'exportation publique <strong>HTML Clip</strong> pour exposer chaque dossier à mon script Python.</li>
+        </ul>
+      </div>
+      <div class="tool-sub">
+        <h4>Où j'ai cliqué (Manipulation pas-à-pas)</h4>
+        <ol>
+          <li>Dans le menu de gauche d'Inoreader, j'ai créé mes 3 dossiers thématiques (<span class="kbd">H1</span>, <span class="kbd">H2</span>, <span class="kbd">H3</span>).</li>
+          <li>Je suis allé dans <strong>Préférences → Importer / Exporter → Importer OPML</strong> pour charger d'un coup mes sources RSS francophones.</li>
+          <li>Sur chaque dossier, j'ai fait un <strong>clic droit → Propriétés du dossier → Onglet HTML Clip</strong>, puis j'ai activé le lien public (<span class="kbd">view/html?cs=m</span>) afin que GitHub puisse le lire sans mot de passe.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="tool-card" style="--accent:var(--t2)">
+    <div class="tool-header">
+      <h3>2. GitHub, GitHub Actions & Python — Le moteur de traitement</h3>
+      <span class="tool-role">Robot d'extraction, de filtrage et de synthèse</span>
+    </div>
+    <p><strong>Qu'est-ce que c'est ?</strong> GitHub héberge le code de mon site et la base de données JSON (<span class="kbd">data.json</span>). <strong>GitHub Actions</strong> est un serveur gratuit intégré à GitHub qui exécute automatiquement mon programme Python (<span class="kbd">scripts/sync_inoreader.py</span>).</p>
+    <div class="tool-grid">
+      <div class="tool-sub">
+        <h4>Ce que fait le script Python</h4>
+        <ul>
+          <li>Il télécharge les 3 pages HTML Clip d'Inoreader (<span class="kbd">H1</span>, <span class="kbd">H2</span>, <span class="kbd">H3</span>).</li>
+          <li>Il élimine les liens parasites (pages d'accueil de rubriques, doublons déjà présents dans <span class="kbd">data.json</span>).</li>
+          <li>Il visite chaque nouvel article pour extraire une <strong>synthèse réelle de 2 à 3 phrases</strong> (balises <span class="kbd">og:description</span> ou premiers paragraphes) et détecter la langue (<span class="kbd">FR</span> / <span class="kbd">EN</span>).</li>
+        </ul>
+      </div>
+      <div class="tool-sub">
+        <h4>Où j'ai cliqué (Configuration GitHub)</h4>
+        <ol>
+          <li>Dans mon dépôt GitHub <span class="kbd">veille-technologique-JOEL-3IL</span>, j'ai créé le dossier <span class="kbd">.github/workflows/inoreader-sync.yml</span> (le chef d'orchestre) et <span class="kbd">scripts/sync_inoreader.py</span>.</li>
+          <li>Je suis allé dans <strong>Settings → Secrets and variables → Actions → New repository secret</strong> pour enregistrer mon mot de passe d'application Gmail (<span class="kbd">GMAIL_APP_PASSWORD</span>).</li>
+          <li>Dans <strong>Settings → Actions → General</strong>, j'ai coché <strong>Read and write permissions</strong> pour autoriser le robot à enregistrer les nouveaux articles dans <span class="kbd">data.json</span>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="tool-card" style="--accent:var(--sky)">
+    <div class="tool-header">
+      <h3>3. cron-job.org — Le déclencheur externe toutes les 30 minutes</h3>
+      <span class="tool-role">Automatisation horaire 24h/24</span>
+    </div>
+    <p><strong>Qu'est-ce que c'est ?</strong> <span class="kbd">cron-job.org</span> est un service gratuit de planification de tâches web. Il remplace avantageusement le chronomètre interne de GitHub (souvent retardé) en envoyant un signal précis toutes les 30 minutes.</p>
+    <div class="tool-grid">
+      <div class="tool-sub">
+        <h4>Ce dont je me suis servi</h4>
+        <ul>
+          <li>Un <strong>Personal Access Token (classic)</strong> généré sur GitHub avec la permission <span class="kbd">repo</span>.</li>
+          <li>L'adresse de l'API GitHub : <span class="kbd">https://api.github.com/repos/Vladimirsopkam/veille-technologique-JOEL-3IL/dispatches</span>.</li>
+          <li>L'événement personnalisé <span class="kbd">{"event_type":"sync_inoreader"}</span> écouté par mon workflow GitHub.</li>
+        </ul>
+      </div>
+      <div class="tool-sub">
+        <h4>Où j'ai cliqué (Mise en place complète)</h4>
+        <ol>
+          <li>Sur GitHub : <strong>Avatar → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token</strong> (case <span class="kbd">repo</span> cochée).</li>
+          <li>Sur <span class="kbd">cron-job.org</span> : <strong>Cronjobs → Créer un cronjob</strong>, titre <span class="kbd">Veille Inoreader 3iL</span>, calendrier <strong>Chaque 30 minutes</strong>.</li>
+          <li>Dans l'onglet <strong>Avancé</strong> : méthode <span class="kbd">POST</span>, en-têtes <span class="kbd">Authorization: Bearer ghp_...</span> et <span class="kbd">Accept: application/vnd.github+json</span>, corps <span class="kbd">{"event_type":"sync_inoreader"}</span>, puis <strong>Tester la requête (204 No Content) → Créer</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="tool-card" style="--accent:var(--ok)">
+    <div class="tool-header">
+      <h3>4. Gmail SMTP & GitHub Issues — Validation humaine en un clic</h3>
+      <span class="tool-role">Décision & Publication sur GitHub Pages</span>
+    </div>
+    <p><strong>Qu'est-ce que c'est ?</strong> C'est la boucle interactive qui me permet de garder le contrôle éditorial total depuis mon téléphone ou mon ordinateur, sans jamais éditer de code à la main.</p>
+    <div class="tool-grid">
+      <div class="tool-sub">
+        <h4>Comment fonctionne l'e-mail interactif</h4>
+        <ul>
+          <li>Le script Python se connecte au serveur sécurisé <span class="kbd">smtp.gmail.com</span> (port 465 SSL) et m'envoie un mail dès qu'un nouvel article est trouvé.</li>
+          <li>Chaque article comporte sa synthèse et 3 boutons : <strong>Consulter</strong>, <strong>Valider</strong> (ouvre un ticket pré-rempli <span class="kbd">[VALIDER]</span>) et <strong>Décliner</strong> (<span class="kbd">[DECLINER]</span>).</li>
+        </ul>
+      </div>
+      <div class="tool-sub">
+        <h4>Ce qui se passe quand je clique</h4>
+        <ol>
+          <li>Mon clic ouvre une <strong>GitHub Issue</strong> pré-remplie ; je clique simplement sur <strong>Submit new issue</strong>.</li>
+          <li>Le job <span class="kbd">decision</span> de GitHub Actions se déclenche instantanément, lit le bloc JSON du ticket et passe l'article à <span class="kbd">gardee</span> ou <span class="kbd">rejetee</span> dans <span class="kbd">data.json</span>.</li>
+          <li>Le ticket se referme tout seul et <strong>GitHub Pages</strong> met à jour ce site et ses indicateurs (KPI) en quelques secondes.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- NOUVEL ONGLET : DIFFICULTÉS RENCONTRÉES & SOLUTIONS APPORTÉES -->
+<section id="difficultes" hidden>
+  <h2>Difficultés rencontrées & solutions apportées</h2>
+  <p class="lead">La mise en place d'une chaîne de veille entièrement automatisée a nécessité de résoudre plusieurs blocages techniques concrets. Voici les principales erreurs rencontrées et la manière dont chacune a été corrigée.</p>
+
+  <article class="issue-card">
+    <div class="issue-top">
+      <span class="issue-num">Difficulté n°1 • Authentification & Envoi d'e-mails</span>
+      <span>Blocage SMTP Gmail</span>
+    </div>
+    <h3>Échec de connexion au serveur Gmail lors de l'envoi automatique des alertes</h3>
+    <p>Lors des premiers tests du script Python sur GitHub Actions, l'envoi d'e-mails était bloqué par Google : l'utilisation du mot de passe classique du compte Gmail est refusée par sécurité sur les connexions automatisées.</p>
+    <div class="screen-shot">
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>GitHub Actions — Logs d'exécution (sync_inoreader.py)</span></div>
+      <div class="screen-body">
+        <div>$ python scripts/sync_inoreader.py</div>
+        <div style="color:#fca5a5;">smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. Learn more at https://support.google.com/mail/?p=BadCredentials')</div>
+        <div style="color:#94a3b8;margin-top:.3rem;">Process completed with exit code 1.</div>
+      </div>
+    </div>
+    <div class="screen-caption">Reconstitution de l'erreur SMTP rencontrée dans les logs GitHub Actions avant la création d'un mot de passe d'application dédié.</div>
+  </article>
+
+  <article class="issue-card">
+    <div class="issue-top">
+      <span class="issue-num">Difficulté n°2 • Droits d'écriture du robot</span>
+      <span>Permissions GitHub Actions</span>
+    </div>
+    <h3>Refus de mise à jour automatique du fichier <code>data.json</code> (Erreur 403)</h3>
+    <p>Une fois les articles collectés depuis Inoreader, le robot GitHub Actions ne parvenait pas à enregistrer les modifications sur le dépôt : par défaut, GitHub limite le jeton automatique (<span class="kbd">GITHUB_TOKEN</span>) en lecture seule.</p>
+    <div class="screen-shot">
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>GitHub Actions — Étape « Publier les mises à jour »</span></div>
+      <div class="screen-body">
+        <div>$ git push</div>
+        <div style="color:#fca5a5;">remote: Permission to Vladimirsopkam/veille-technologique-JOEL-3IL.git denied to github-actions[bot].</div>
+        <div style="color:#fca5a5;">fatal: unable to access 'https://github.com/...': The requested URL returned error: 403</div>
+      </div>
+    </div>
+    <div class="screen-caption">Blocage lors du <code>git push</code> automatique tant que les permissions d'écriture n'étaient pas activées dans les paramètres du dépôt.</div>
+  </article>
+
+  <article class="issue-card">
+    <div class="issue-top">
+      <span class="issue-num">Difficulté n°3 • Qualité de l'extraction</span>
+      <span>Absence de synthèse dans les mails</span>
+    </div>
+    <h3>Affichage d'une phrase générique et de liens de rubriques au lieu d'un vrai résumé</h3>
+    <p>Le flux HTML Clip d'Inoreader ne fournit souvent que le titre et le lien de l'article, sans son contenu. Les premiers e-mails reçus affichaient donc tous la même mention générique (<em>« Nouvel article remonté depuis ton dossier thématique Inoreader »</em>) ainsi que des liens d'accueil de rubriques (ex. <em>« Le Monde Informatique – Sécurité »</em>).</p>
+    <div class="screen-shot">
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Aperçu d'un premier e-mail Gmail avant amélioration du parseur Python</span></div>
+      <div class="screen-body light">
+        <div style="font-size:.78rem;color:#64748b;">H2 • FR (France) • 2026-12-29</div>
+        <div style="font-weight:700;margin:.2rem 0;">Le Monde Informatique - Sécurité</div>
+        <div style="color:#64748b;font-size:.88rem;margin-bottom:.5rem;">Nouvel article remonté depuis ton dossier thématique Inoreader.</div>
+        <span class="err-tag">Problème : impossible de juger la pertinence sans ouvrir le lien</span>
+      </div>
+    </div>
+    <div class="screen-caption">Exemple d'alerte initiale trop pauvre en information pour permettre un tri rapide par e-mail.</div>
+  </article>
+
+  <article class="issue-card">
+    <div class="issue-top">
+      <span class="issue-num">Difficulté n°4 • Planification & Déclenchement</span>
+      <span>Retards du cron natif GitHub</span>
+    </div>
+    <h3>Non-déclenchement régulier des tâches planifiées <code>schedule</code> sur GitHub</h3>
+    <p>Bien que le fichier workflow contienne une planification automatique (<span class="kbd">cron</span>), GitHub Actions sautait ou retardait fortement les exécutions aux heures chargées, obligeant à relancer manuellement le workflow depuis l'onglet <em>Actions</em>.</p>
+    <div class="screen-shot">
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Configuration du déclencheur externe sur console.cron-job.org</span></div>
+      <div class="screen-body light">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+          <div><strong>Veille Inoreader 3iL</strong> — <span style="color:#0284c7;">POST .../dispatches</span></div>
+          <span class="ok-tag">✓ 204 No Content (259 ms)</span>
+        </div>
+        <div style="font-size:.85rem;color:#475569;margin-top:.4rem;">Planification : Chaque 30 minutes (*/30 * * * *) • Authentification : Bearer Token GitHub</div>
+      </div>
+    </div>
+    <div class="screen-caption">Résolution visuelle sur <code>cron-job.org</code> après test de requête réussi (code HTTP 204) et activation du cycle de 30 minutes.</div>
+  </article>
+
+  <article class="issue-card">
+    <div class="issue-top">
+      <span class="issue-num">Difficulté n°5 • Cohérence des indicateurs (KPI)</span>
+      <span>Décalage entre chiffres statiques et dynamiques</span>
+    </div>
+    <h3>Incohérence entre les compteurs en temps réel et les formules de l'onglet Indicateurs</h3>
+    <p>Alors que le site affichait plus de 80 sources examinées sur l'accueil et la page Sources, l'onglet <em>Indicateurs</em> contenait encore des formules figées basées sur le socle initial de 48 sources (<span class="kbd">16 ÷ 48 = 33,3 %</span>), créant une contradiction visible lors de la présentation.</p>
+  </article>
+
+  <!-- SECTION SOLUTIONS APPORTÉES -->
+  <h3 class="sol-section-title">Solutions apportées aux difficultés rencontrées</h3>
+
+  <div class="sol-card">
+    <h4>1. Sécurisation de l'envoi Gmail via validation en 2 étapes et mot de passe d'application</h4>
+    <p>J'ai activé la validation en deux étapes sur mon compte Google, généré un <strong>mot de passe d'application dédié</strong> de 16 caractères et je l'ai stocké de façon chiffrée dans les <strong>GitHub Secrets</strong> (<span class="kbd">GMAIL_APP_PASSWORD</span>). Le script Python s'y connecte désormais en SSL (<span class="kbd">SMTP_SSL</span>) sans exposer aucun identifiant dans le code.</p>
+  </div>
+
+  <div class="sol-card">
+    <h4>2. Attribution explicite des permissions <code>contents: write</code> et <code>issues: write</code></h4>
+    <p>J'ai ajouté un bloc <span class="kbd">permissions</span> directement dans le fichier YAML du workflow et activé les droits d'écriture dans les réglages du dépôt. Le robot peut ainsi commiter automatiquement les nouveaux articles et les décisions dans <span class="kbd">data.json</span>.</p>
+  </div>
+
+  <div class="sol-card">
+    <h4>3. Extraction automatique du résumé réel et filtrage anti-rubriques</h4>
+    <p>J'ai enrichi <span class="kbd">sync_inoreader.py</span> avec une fonction <span class="kbd">fetch_article_summary()</span> qui va lire directement les métadonnées (<span class="kbd">og:description</span>, <span class="kbd">description</span>) ou les deux premiers paragraphes de chaque page source, tout en filtrant les URLs génériques de rubriques. Chaque mail reçu contient désormais une synthèse claire permettant de décider en quelques secondes.</p>
+  </div>
+
+  <div class="sol-card">
+    <h4>4. Couplage de <code>cron-job.org</code> avec l'API GitHub (<code>repository_dispatch</code>)</h4>
+    <p>Pour garantir une exécution fiable toutes les 30 minutes 24h/24, j'ai généré un jeton d'accès personnel GitHub (<span class="kbd">repo</span>) et configuré une tâche planifiée sur <strong>cron-job.org</strong> qui envoie une requête <span class="kbd">POST</span> toutes les 30 minutes vers l'API <span class="kbd">/dispatches</span> du dépôt. Le système fonctionne désormais en totale autonomie.</p>
+  </div>
+
+  <div class="sol-card">
+    <h4>5. Recalcul dynamique intégral des KPI sur l'ensemble du site</h4>
+    <p>J'ai supprimé tous les chiffres codés en dur dans l'onglet <em>Indicateurs</em>. Désormais, les formules de l'<strong>Indice d'autorité</strong>, du <strong>Taux de sélection (K1)</strong>, du <strong>Taux de rejet (K14)</strong>, des <strong>Sources primaires (K13)</strong> et de l'<strong>Automatisation (K19)</strong> sont recalculées en temps réel à partir du tableau <span class="kbd">ALL_SOURCES</span>, assurant une cohérence mathématique parfaite sur tous les onglets.</p>
+  </div>
+</section>
 </main>
 <footer>Dernière synchronisation des données : <span id="maj">29/12/2026</span>. Suivi de veille réalisé par <strong>Joel Mvaldini S.</strong> — Bachelor 3 ASRC (3iL Ingénieurs Limoges).</footer>
 
 <script>
 const $=s=>document.querySelector(s),COL={H1:"var(--t1)",H2:"var(--t2)",H3:"var(--t3)"};
-const TABS=[["accueil","Accueil"],["themes","Mes thèmes"],["sources","Sources"],["indicateurs","Indicateurs"],["methode","Méthode"]];
+const TABS=[
+  ["accueil","Accueil"],
+  ["themes","Mes thèmes"],
+  ["sources","Sources"],
+  ["indicateurs","Indicateurs"],
+  ["methode","Méthode"],
+  ["outils","Guide des outils"],
+  ["difficultes","Difficultés & solutions"]
+];
 const nav=$("nav");
 TABS.forEach(([id,t])=>{const b=document.createElement("button");b.textContent=t;b.dataset.id=id;b.onclick=()=>{location.hash=id};nav.append(b)});
 function show(){
